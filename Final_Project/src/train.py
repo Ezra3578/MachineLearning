@@ -1,4 +1,4 @@
-"""Run the first-phase fixed-policy integration check on ROCm."""
+"""Run the integration check or train the adversarial agents on ROCm."""
 
 from __future__ import annotations
 
@@ -44,7 +44,15 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--gpu-index", type=int, default=0)
-    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "output/phase1")
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--mode", choices=("smoke", "fixed", "dqn"), default="smoke")
+    parser.add_argument("--dataset", choices=("fashion", "pneumonia"), default="fashion")
+    parser.add_argument("--data-root", type=Path, help="folder containing the PneumoniaMNIST NPZ")
+    parser.add_argument("--detector", choices=("neural", "classical"), default="neural")
+    parser.add_argument("--detectors", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--generator", choices=("gan", "corruption"), default="gan")
+    parser.add_argument("--checkpoint-every", type=int, default=100)
+    parser.add_argument("--resume", type=Path)
     args = parser.parse_args()
     if args.rounds < 1:
         parser.error("--rounds must be positive")
@@ -54,10 +62,19 @@ def main() -> None:
         parser.error("a working ROCm PyTorch GPU is required; use the Workshop 2 ROCm environment")
     if not 0 <= args.gpu_index < torch.cuda.device_count():
         parser.error("--gpu-index is outside the available ROCm devices")
+    device = torch.device("cuda", args.gpu_index)
+    if args.mode != "smoke":
+        from .learning_run import run_training
+
+        torch.cuda.get_device_properties(device)
+        torch.cuda.reset_peak_memory_stats(device)
+        run_training(args, REPO_ROOT, PROJECT_ROOT, device)
+        return
+
+    args.out_dir = args.out_dir or PROJECT_ROOT / "output/phase1"
     if args.out_dir.exists():
         parser.error(f"--out-dir already exists: {args.out_dir}; choose a new path")
 
-    device = torch.device("cuda", args.gpu_index)
     properties = torch.cuda.get_device_properties(device)
     print(f"[phase1] {properties.name} | {device} | HIP {torch.version.hip}", flush=True)
     started = time.perf_counter()
