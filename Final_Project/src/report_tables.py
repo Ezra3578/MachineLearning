@@ -45,8 +45,9 @@ def build_fashion_tables(metrics: dict, destination: Path) -> None:
                 f"{values[key]['mean'] * 100:.1f}" if key in values else r"\textemdash"
                 for key in ("action_generator", "action_smallcnn", "action_vanilla", "action_evaluator")
             ]])
-    table(destination, "windows", ["Condition", "Window", r"Accepted (\%)", r"Detector BA (\%)", r"Audit precision (\%)"], windows)
-    table(destination, "actions", ["Condition", "Window", "Clipped", "SmallCNN replay", "Vanilla replay", "Top error"], actions)
+    table(destination, "windows", ["Condition", "Window", r"Accepted (\%)", r"BA (\%)", r"Audit (\%)"], windows)
+    table(destination, "actions", ["Condition", "Window", "Clipped", r"\shortstack{SmallCNN\\replay}",
+                                   r"\shortstack{Vanilla\\replay}", "Top error"], actions)
     table(destination, "audit", ["Condition", "1,000", "3,000", "6,000"], [
         [GROUP_NAMES[group], *[
             estimate(test["quality"][f"{group}/{step}/normal"]["audit_precision"], 1, 100)
@@ -103,7 +104,7 @@ def build_fashion_tables(metrics: dict, destination: Path) -> None:
         for seed, (early_vs_early, early_vs_late, late_vs_late) in zip(SEEDS, zip(*values)):
             recovery_rows.append([GROUP_NAMES[group], str(seed), f"{100 * (early_vs_early - early_vs_late):.1f}",
                                   f"{100 * (late_vs_late - early_vs_late):.1f}"])
-    table(destination, "noise", ["Condition", "Latent", r"Self accepted (\%)", r"W5 accepted (\%)", "FFD"], noise_rows)
+    table(destination, "noise", ["Condition", "Latent", r"Self (\%)", r"W5 (\%)", "FFD"], noise_rows)
     table(destination, "recovery", ["Condition", "Seed", "Detector gain (pp)", "Generator gain (pp)"], recovery_rows)
 
 
@@ -144,9 +145,9 @@ def build_macros(metrics: dict, destination: Path) -> None:
     macros = {
         "FashionAbstract": (
             f"With two learned detectors, online balanced accuracy rose from {100 * first:.1f}\\% to "
-            f"{100 * last:.1f}\\%. Cross-play revealed improvements by later detectors against earlier generators "
-            "and partial recovery by later generators against those detectors. The evaluator favored inspecting "
-            "the highest reconstruction errors, with a smaller precision advantage late in training. "
+            f"{100 * last:.1f}\\%. Later detectors rejected more outputs from early generators. Later generators "
+            "recovered some acceptance against those fixed detectors. The evaluator favored inspecting "
+            "the highest reconstruction errors, but its precision declined over training. "
             f"Fr\\'echet Fashion-MNIST distance rose from {initial_ffd:.2f} at initialization to {last_ffd:.2f} "
             "for the two-detector DQN at round 6,000."
         ),

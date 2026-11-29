@@ -20,7 +20,7 @@ $python = '.\.venv\Scripts\python.exe'
 & .\Final_Project\reproduce.ps1 -Python $python -Stage saved -Output Final_Project/output/rebuild
 ```
 
-El comando escribe figuras, métricas y tablas LaTeX en `output/rebuild`. Para ensamblar el PDF archivado a partir de las figuras y tablas ya versionadas, instala TeX Live o MiKTeX con `pdflatex` y `bibtex`, y ejecuta:
+El comando escribe figuras, métricas y tablas LaTeX en `output/rebuild`. Para compilar el informe a dos columnas a partir de las figuras y tablas versionadas, instala TeX Live o MiKTeX con `pdflatex`, `bibtex`, la clase `IEEEtran` y el paquete `stfloats`. Luego ejecuta:
 
 ```powershell
 & .\Final_Project\build_report.ps1

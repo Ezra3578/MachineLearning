@@ -1,8 +1,8 @@
 \section{System design}
 \subsection{Actors and information flow}
-Figure~\ref{fig:game} shows the three roles. The generator controls the distribution of examples. The discriminators update on real images paired with current or previous synthetic data. The evaluator tests how effectively a fixed number of inspections can identify intentionally damaged examples. It reads the outputs of the generator and autoencoder. Its audit decisions change its reward and policy updates. The audit reward has no direct path to the generator loss.
+The generator controls the supply of synthetic images. Each discriminator updates on real images paired with current or previous synthetic data. The evaluator ranks generated images for a fixed number of inspections using the autoencoder's reconstruction errors. Its reward updates only the evaluator policy. Figure~\ref{fig:game} shows how these roles share the previous round's summary.
 
-\begin{figure}[!h]
+\begin{figure*}[!t]
 \centering
 \renewcommand{\arraystretch}{1.5}
 \begin{tabular}{c}
@@ -16,12 +16,14 @@ $\downarrow$ all roles receive the previous round's seven summary values
 \end{tabular}
 \caption{Information flow in the two-detector game. The probe supplies images for scoring and receives no image-model updates. The evaluator updates its own Q-network.}
 \label{fig:game}
-\end{figure}
+\end{figure*}
 
 The one-detector game keeps the generator, evaluator and SmallCNN. The classical ablation replaces SmallCNN with logistic regression on image statistics. The no-GAN control replaces sampling and generator updates with a deterministic spatial transform of the real batch. The resulting game still has a detector and an evaluator.
 
 \subsection{Splits and sampling}
-\begin{center}
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Dataset partition sizes. The two internal subsets together form the training partition used for downstream pneumonia classifiers.}
 \begin{tabular}{lrr}
 \toprule
 Partition & Fashion-MNIST & PneumoniaMNIST\\
@@ -32,8 +34,7 @@ Validation & 10,500 & 524\\
 Test & 10,500 & 624\\
 \bottomrule
 \end{tabular}
-\captionof{table}{Dataset partition sizes. The two internal subsets together form the training partition used for downstream pneumonia classifiers.}
-\end{center}
+\end{table}
 
 Fashion-MNIST uses the coursework's stratified 70/15/15 indices generated with seed 42. Those indices refer to the concatenated original train and test files. PneumoniaMNIST uses the three splits distributed in its archive. The game partitions each training split with a random permutation fixed at seed 42, taking $\lfloor 0.1 N_{\rm train}\rfloor$ examples for the internal probe. The main seeds then govern initialization and independent random streams for training data, probe data, latent draws and audit choices. Real training and probe images are sampled with replacement. The duplicate penalty compares generated samples within the current probe batch.
 
@@ -42,19 +43,20 @@ Input intensities are mapped from integers in $[0,255]$ to $[-1,1]$. The autoenc
 \subsection{Observation and action spaces}
 At the beginning of a round, all actor policies read the same seven-dimensional vector from the previous round. In the first round, all seven values are zero. The vector contains the proportion of fake probe images accepted across detectors, near-repeat rate, average detector balanced accuracy, detector disagreement on fake images, mean reconstruction error, mean standard deviation across latent coordinates, and an indicator that prior synthetic data are available. The reconstruction metrics refer to the audit candidates after the insertion of controlled occlusions. Disagreement is zero in the one-detector game.
 
-\begin{center}
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Policies select one of two actions per role. Replay first becomes legal in round 2.}
 \small
-\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\begin{tabularx}{\columnwidth}{@{}l*{2}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
 Role & Actions & Reward \\
 \midrule
 Generator & Standard Gaussian or the same draws clipped to $[-1,1]$ & Synthetic acceptance minus fraction of near-repeat images \\
-Each discriminator & Update using the current generated batch or the batch from one round earlier & Change in probe balanced accuracy after the detector update \\
+Detector & Update with the current or previous synthetic batch & Change in probe balanced accuracy after the update \\
 Evaluator & Select a uniform audit or inspect the largest reconstruction errors & Fraction of audited candidates with a known occlusion \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Policies select one of two actions per role. Replay first becomes legal in round 2.}
-\end{center}
+\end{table}
 
 Clipping changes the marginal distribution while retaining the signs of latent coordinates. The action changes both the training and probe noise in that round. The generator still learns its weights using the detector gradients. A detector that selects replay pairs a current real subset with synthetic images generated before the prior round's model update. It has access to one previous batch. The audit actions inspect the same count of candidates. Their performance difference measures how much the ranking helps under the injected occlusion protocol.
 
@@ -68,16 +70,20 @@ On PneumoniaMNIST the class embedding is concatenated to the 100-dimensional lat
 
 The policy reward uses held-out training-probe images and latent inputs after the image-model update:
 \[
-r_G = \frac{1}{mB}\sum_{j,i}\mathbf{1}\{D_j(\tilde{x}_i)\geq0\}
- - \frac{1}{B}\sum_i\mathbf{1}\{\min_{k\neq i}\mathrm{MSE}(\tilde{x}_i,\tilde{x}_k)\le 0.01\}.
+\begin{aligned}
+r_G &= \frac{1}{mB}\sum_{j,i}\mathbf{1}\{D_j(\tilde{x}_i)\geq0\}\\
+ &\quad - \frac{1}{B}\sum_i\mathbf{1}\{\min_{k\neq i}\mathrm{MSE}(\tilde{x}_i,\tilde{x}_k)\le 0.01\}.
+\end{aligned}
 \]
-Acceptance is a detector decision. The penalty is sensitive to close pixel repeats in a single batch, including cases where the classifier would assign the same garment class to many distinct images. It is therefore possible for the penalty to be small while category coverage is poor. The evaluation measures both.
+The penalty counts close pixel repeats within a batch. A generator can therefore produce many distinct images from one class and incur a small penalty. We measure class coverage separately.
 
 \subsection{Detector updates and reward timing}
 The neural and classical detectors minimize a balanced logistic loss over $N=B/m$ real and $N$ synthetic examples. Let $X_j$ and $\tilde X_j$ denote their assigned real and synthetic subsets:
 \[
-L_{D_j}=\frac{1}{2N}\sum_{x\in X_j}\operatorname{softplus}(-D_j(x))+
-        \frac{1}{2N}\sum_{\tilde x\in\tilde X_j}\operatorname{softplus}(D_j(\tilde x)).
+\begin{aligned}
+L_{D_j} &= \frac{1}{2N}\sum_{x\in X_j}\operatorname{softplus}(-D_j(x))\\
+ &\quad + \frac{1}{2N}\sum_{\tilde x\in\tilde X_j}\operatorname{softplus}(D_j(\tilde x)).
+\end{aligned}
 \]
 One detector at batch size 32 sees 32 real and 32 synthetic images per update. Two detectors each see 16 and 16. Both cases consume the same total number of images. The two-detector system updates two sets of weights and requires two gradient paths for the generator. Budget equality applies to image exposures and training rounds. Processing time and parameter count can change.
 
@@ -103,25 +109,24 @@ y=r+0.9\,Q_{\rm target}(s',a^\star).
 \]
 Policies minimize smooth L1 error between $y$ and $Q_{\rm online}(s,a)$ and clip the gradient norm to 5. The target network is copied every 20 optimizer updates. The exploration rate before round $t$ is $\max(0.10,0.995^{t-1})$. It reaches its floor around round 461. The training game continues across checkpoint boundaries. A checkpoint interval does not signal a terminal state.
 
-\begin{center}
-\begin{minipage}{\linewidth}\centering
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Core optimization and run settings. Adam follows \cite{kingma2015adam}.}
 \small
-\begin{tabular}{ll}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 Component & Setting\\
 \midrule
 Image-model optimizer & Adam, $2\times10^{-4}$, $(\beta_1,\beta_2)=(0.5,0.999)$\\
 Policy optimizer & Adam, $10^{-3}$, default betas\\
 Update count & One per active model per round\\
-Probe and training batch size & 32 each\\
+Probe and training batch & 32 each\\
 Main runs & 6,000 rounds, save every 1,000\\
 Medical game & 3,000 rounds, save every 500\\
 Control runs & 1,000 rounds, save at 1,000\\
 \bottomrule
-\end{tabular}
-\captionof{table}{Core optimization and run settings. Adam follows \cite{kingma2015adam}.}
-\end{minipage}
-\end{center}
+\end{tabularx}
+\end{table}
 
 \subsection{Round order and checkpointing}
 \begin{enumerate}
