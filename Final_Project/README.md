@@ -2,7 +2,7 @@
 
 El sistema aprende a generar imágenes, distinguirlas de imágenes reales y priorizar una auditoría de reconstrucción. En Fashion-MNIST se comparan nueve corridas de 6.000 rondas con uno o dos discriminadores y políticas Double DQN o fijas. Se cruzan generadores y detectores de distintas etapas. PneumoniaMNIST pone a prueba la distinguibilidad de las radiografías generadas y su efecto al entrenar un clasificador de neumonía.
 
-[Informe final](group3_final_project.pdf) · [Resultados agregados](results/figures/metrics.json) · [Figuras](results/figures/) · [Corridas y checkpoints](results/runs/) · [Fuente del informe](report/main.tex)
+[Informe final](group3_final_project.pdf) · [Resultados agregados](results/figures/metrics.json) · [Figuras](results/figures/) · [Corridas y checkpoints](results/runs/) · [Repositorio del artículo](https://github.com/Jhojan98/tex-team3-machine-learning)
 
 ## Resultados
 
@@ -20,7 +20,9 @@ $python = '.\.venv\Scripts\python.exe'
 & .\Final_Project\reproduce.ps1 -Python $python -Stage saved -Output Final_Project/output/rebuild
 ```
 
-El comando escribe figuras, métricas y tablas LaTeX en `output/rebuild`. Para compilar el informe a dos columnas a partir de las figuras y tablas versionadas, instala TeX Live o MiKTeX con `pdflatex`, `bibtex`, la clase `IEEEtran` y el paquete `stfloats`. Luego ejecuta:
+El comando escribe figuras, métricas y tablas LaTeX en `output/rebuild`. El fuente del artículo está en `Final_Project/main.tex` del repositorio LaTeX, en la rama `codex/final-project-report` (commit `90dea76`). Ese repositorio contiene también la bibliografía, las tablas y las figuras usadas por el PDF. Para compilarlo necesitas ambos repositorios en local y TeX Live o MiKTeX con `pdflatex`, `bibtex`, `IEEEtran` y `stfloats`.
+
+Desde la raíz de MachineLearning, ejecuta el siguiente comando. El script busca el artículo en el repositorio LaTeX hermano o en su directorio de trabajo `tex-team3-machine-learning-final-project`. Si lo tienes en otra ruta, indica la carpeta que contiene `main.tex` mediante `-Source`.
 
 ```powershell
 & .\Final_Project\build_report.ps1
