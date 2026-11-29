@@ -13,6 +13,7 @@ from torchvision.utils import save_image
 
 from .environment.data import load_domain
 from .environment.learning import Game
+from .runtime import device_name
 
 
 def save_checkpoint(game: Game, out_dir: Path) -> Path:
@@ -81,14 +82,15 @@ def run_training(args, repo: Path, project: Path, device: torch.device) -> None:
         rows = []
 
     n_images = min(config["batch_size"], 8)
-    properties = torch.cuda.get_device_properties(device)
-    print(f"[learn] {config['dataset']} | {config['mode']} | {properties.name} | HIP {torch.version.hip}", flush=True)
+    accelerator = device_name(device)
+    print(f"[learn] {config['dataset']} | {config['mode']} | {accelerator} | HIP {torch.version.hip}", flush=True)
     started = time.perf_counter()
     with (out_dir / "rounds.jsonl").open("a", encoding="utf-8") as log:
         while game.round < args.rounds:
             round_start = time.perf_counter()
             row, images = game.step()
-            torch.cuda.synchronize(device)
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
             row["seconds"] = round(time.perf_counter() - round_start, 6)
             log.write(json.dumps(row, allow_nan=False) + "\n")
             log.flush()
@@ -101,12 +103,13 @@ def run_training(args, repo: Path, project: Path, device: torch.device) -> None:
 
     summary = {
         "config": config, "rounds": game.round, "checkpoint": checkpoint.name,
-        "device": str(device), "gpu": properties.name, "torch": torch.__version__, "hip": torch.version.hip,
+        "device": str(device), "gpu": accelerator, "torch": torch.__version__, "hip": torch.version.hip,
         "elapsed_this_session_seconds": round(time.perf_counter() - started, 4),
         "seconds_per_round": fmean(row["seconds"] for row in rows),
         "mean_rewards": {name: fmean(row["rewards"][name] for row in rows) for name in game.action_names},
         "policy_updates": {name: policy.updates for name, policy in game.policies.items()},
-        "peak_reserved_mib": round(torch.cuda.max_memory_reserved(device) / 2**20, 1),
+        "peak_reserved_mib": round(torch.cuda.max_memory_reserved(device) / 2**20, 1)
+        if device.type == "cuda" else None,
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, allow_nan=False, indent=2) + "\n", encoding="utf-8"

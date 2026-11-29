@@ -177,7 +177,8 @@ class Game:
     def state_dict(self) -> dict:
         return {
             "config": self.config, "round": self.round, "observation": self.observation,
-            "previous_fake": self.previous_fake, "cuda_rng": torch.cuda.get_rng_state(self.device),
+            "previous_fake": self.previous_fake, "cpu_rng": torch.get_rng_state(),
+            "cuda_rng": torch.cuda.get_rng_state(self.device) if self.device.type == "cuda" else None,
             "models": {name: model.state_dict() for name, model in self.models.items()},
             "optimizers": {name: opt.state_dict() for name, opt in self.optimizers.items()},
             "policies": {name: policy.state_dict() for name, policy in self.policies.items()},
@@ -185,6 +186,8 @@ class Game:
         }
 
     def load_state_dict(self, state: dict) -> None:
+        if (state["cuda_rng"] is None) != (self.device.type == "cpu"):
+            raise ValueError("Resume on the same backend as the checkpoint.")
         self.round = state["round"]
         self.observation.copy_(state["observation"])
         self.previous_fake = state["previous_fake"]
@@ -197,7 +200,10 @@ class Game:
             policy.load_state_dict(state["policies"][name])
         for name, rng in self.rngs.items():
             rng.set_state(state["rngs"][name].cpu())
-        torch.cuda.set_rng_state(state["cuda_rng"].cpu(), self.device)
+        if "cpu_rng" in state:
+            torch.set_rng_state(state["cpu_rng"].cpu())
+        if self.device.type == "cuda":
+            torch.cuda.set_rng_state(state["cuda_rng"].cpu(), self.device)
 
 
 def balanced_accuracy(real_logits: Tensor, fake_logits: Tensor) -> Tensor:

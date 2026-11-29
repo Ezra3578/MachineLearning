@@ -1,65 +1,71 @@
 # Proyecto final del Equipo 3
 
-El sistema entrena un generador de imágenes, uno o dos detectores real/sintético y un evaluador. En modo `dqn`, cada rol tiene una política Double DQN con su propia recompensa. El generador elige cómo muestrear el espacio latente, cada detector decide si entrena con muestras recientes o con las de la ronda anterior y el evaluador decide cómo repartir su presupuesto de auditoría. El modo `fixed` alterna decisiones predefinidas mientras las redes de imagen siguen entrenando.
+El sistema aprende a generar imágenes, distinguirlas de imágenes reales y priorizar una auditoría de reconstrucción. En Fashion-MNIST se comparan nueve corridas de 6.000 rondas con uno o dos discriminadores y políticas Double DQN o fijas. Se cruzan generadores y detectores de distintas etapas. PneumoniaMNIST pone a prueba la distinguibilidad de las radiografías generadas y su efecto al entrenar un clasificador de neumonía.
 
-## Entorno y datos
+[Informe final](group3_final_project.pdf) · [Resultados agregados](results/figures/metrics.json) · [Figuras](results/figures/) · [Corridas y checkpoints](results/runs/) · [Fuente del informe](report/main.tex)
 
-Ejecuta los comandos desde la raíz del repositorio en PowerShell. Reutilizan el entorno ROCm del Workshop 2, comprobado en Python 3.11 con PyTorch `2.16.0a0+rocm10.3.0a20261116` y torchvision `0.30.0a0+rocm10.3.0a20261116`. El entrenamiento y las métricas de modelos requieren una GPU ROCm. Si hay varias, `--gpu-index` elige el dispositivo.
+## Resultados
+
+- **Fashion-MNIST.** La exactitud balanceada de los dos discriminadores con DQN aumentó del 50,6 % al 61,5 % entre las primeras y las últimas 1.000 rondas. Los generadores tardíos recuperaron parte de la tasa de engaño ante detectores congelados. La distancia de Fréchet aumentó de 2,065 en el generador inicial de W5 a 4,689 en la condición de dos detectores con DQN. La precisión de auditoría también cayó, del 32,4 % al 27,5 % en esa condición.
+- **PneumoniaMNIST.** El detector independiente alcanzó 1,000 de ROC-AUC redondeada. Con el mismo presupuesto de entrenamiento, el AUC del clasificador fue 0,9757 con datos reales, 0,9625 al agregar sintéticos y 0,9698 al agregar remuestreo real con las mismas proporciones por clase. Las tres semillas de clasificación comparten el mismo generador médico entrenado.
+
+## Reproducir tablas y figuras a partir de las corridas guardadas
+
+Ejecuta desde la raíz del repositorio en PowerShell. Este paso usa Python 3.11 y los archivos versionados. Puede ejecutarse sin PyTorch, GPU ni descarga de datos.
 
 ```powershell
-$python = '.\Workshop_2\.venv-rocm\Scripts\python.exe'
-& $python -m Final_Project.src.train --help
+python -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r Final_Project/requirements.txt
+& .\Final_Project\reproduce.ps1 -Python $python -Stage saved -Output Final_Project/output/rebuild
 ```
 
-Fashion-MNIST se lee de los archivos IDX de W1 con los splits de W2. El entrenamiento reserva un 10 % de su split oficial para calcular recompensas. Los splits de validación y prueba quedan fuera de la actualización de los agentes. Para el dominio médico, el archivo `pneumoniamnist.npz` debe estar en `Workshop_6/data` o en la carpeta indicada mediante `--data-root`. El proyecto reutiliza los splits oficiales del archivo. [Preparación de PneumoniaMNIST en W6](../Workshop_6/README.md)
+El comando escribe figuras, métricas y tablas LaTeX en `output/rebuild`. Para ensamblar el PDF archivado a partir de las figuras y tablas ya versionadas, instala TeX Live o MiKTeX con `pdflatex` y `bibtex`, y ejecuta:
+
+```powershell
+& .\Final_Project\build_report.ps1
+```
+
+Para comprobar el origen de las cifras, `results/runs/experiments` contiene los logs y checkpoints de las nueve corridas principales y seis ablaciones. Las carpetas `fashion-val-*`, `fashion-test-*` y `ablation-test-*` contienen los resultados de los cruces entre generadores y detectores. `pneumonia` contiene el juego médico y `medical-*` guarda los resultados, pesos y puntuaciones reales de prueba de cada evaluación. Los checkpoints de entrenamiento incluyen las políticas y sus redes objetivo, optimizadores y estados aleatorios.
+
+## Repetir evaluación o entrenamiento
+
+Instala un par compatible de PyTorch y torchvision según el equipo. `--device auto` elige CUDA o ROCm cuando PyTorch detecta el acelerador, y usa CPU en los demás casos. Para un entorno de CPU, agrega PyTorch al entorno de la sección anterior:
+
+```powershell
+& $python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+Las corridas del informe usaron Windows, Radeon RX 6600 (`gfx1032`), Python 3.11.9, PyTorch `2.16.0a0+rocm10.3.0a20261116`, torchvision `0.30.0a0+rocm10.3.0a20261116`, NumPy 2.2.6, scikit-learn 1.9.1 y Matplotlib 3.11.2. Con el entorno ROCm del equipo se puede definir `$python = '.\Workshop_2\.venv-rocm\Scripts\python.exe'`. La [guía de TheRock](https://github.com/ROCm/TheRock/blob/main/RELEASES.md#installing-pytorch) describe la instalación en un equipo compatible y su [matriz de GPU](https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md#amd-radeon---windows) enumera el soporte de `gfx1032`. Las compilaciones nocturnas pueden rotar. Cambiar de backend puede cambiar el muestreo, los resultados numéricos y los tiempos.
+
+Fashion-MNIST se lee de los IDX de W1 con los índices estratificados 70/15/15 de W2. Los pesos de referencia de W2, W4 y W5 están versionados. Para el dominio médico, descarga el archivo de 28 × 28 en la carpeta esperada y verifica su huella. También puedes indicar otra carpeta con `-DataRoot`. [Distribución oficial en Zenodo](https://zenodo.org/records/10519652)
+
+```powershell
+New-Item -ItemType Directory -Force Workshop_6/data | Out-Null
+$medicalData = 'Workshop_6/data/pneumoniamnist.npz'
+if (-not (Test-Path $medicalData)) {
+    Invoke-WebRequest 'https://zenodo.org/records/10519652/files/pneumoniamnist.npz?download=1' -OutFile $medicalData
+}
+if ((Get-FileHash $medicalData -Algorithm MD5).Hash -ne '28209EDA62FECD6E6A2D98B1501BB15F') {
+    throw 'La huella del archivo PneumoniaMNIST no coincide.'
+}
+```
+
+Repite las evaluaciones con los modelos guardados o genera todas las corridas en directorios nuevos:
+
+```powershell
+& .\Final_Project\reproduce.ps1 -Python $python -Stage evaluate -Output Final_Project/output/reeval
+& .\Final_Project\reproduce.ps1 -Python $python -Stage full -Output Final_Project/output/full
+```
+
+`evaluate` repite los cruces de Fashion-MNIST para lotes de 1.024 imágenes reales, entrena los clasificadores médicos de cada semilla y calcula diferencias de AUC con bootstrap pareado. `full` también entrena las tres condiciones principales y dos ablaciones a semillas 42, 43 y 44, y el juego médico a semilla 42. En la RX 6600, una corrida principal tardó unos cinco minutos, y el bloque completo requiere cerca de una hora. Usa `-Device cpu` para comprobaciones cortas si no hay GPU.
 
 ## Prueba de integración y reanudación
 
 ```powershell
-& $python -m Final_Project.src.train --mode smoke --rounds 8 --out-dir Final_Project/output/check
-& $python -m Final_Project.src.train --mode dqn --rounds 24 --batch-size 32 --checkpoint-every 12 --out-dir Final_Project/output/pilot
-& $python -m Final_Project.src.train --mode dqn --rounds 48 --resume Final_Project/output/pilot/checkpoint_00000024.pt
+& $python -m Final_Project.src.train --mode smoke --rounds 8 --out-dir Final_Project/output/check-repro
+& $python -m Final_Project.src.train --device cpu --mode dqn --rounds 12 --checkpoint-every 12 --out-dir Final_Project/output/pilot-repro
+& $python -m Final_Project.src.train --device cpu --mode dqn --rounds 24 --resume Final_Project/output/pilot-repro/checkpoint_00000012.pt
 ```
 
-Cada entrenamiento escribe acciones, recompensas y pérdidas por ronda, muestras y checkpoints numerados. `--rounds` indica el total acumulado al reanudar. Usa el último checkpoint de la corrida. Guarda los pesos, los optimizadores, el estado de las políticas y del replay, y los estados aleatorios necesarios para continuar. Cada corrida nueva requiere una carpeta de salida propia.
-
-## Corridas completas de Fashion-MNIST
-
-El siguiente bloque ejecuta tres condiciones por semilla, con 6.000 rondas por corrida. En el piloto de 180 rondas con lote 32 y dos detectores, Double DQN tardó 14,9 segundos y el control fijo 11,8 segundos en la RX 6600. La mediana después del arranque fue 0,064 s por ronda con Double DQN. Eso proyecta entre seis y siete minutos por corrida comparable y decenas de minutos para el bloque completo. Los tiempos pueden variar con los checkpoints y la carga de la GPU.
-
-```powershell
-$base = 'Final_Project/output/experiments'
-foreach ($seed in 42,43,44) {
-    & $python -m Final_Project.src.train --mode dqn --detectors 1 --seed $seed --rounds 6000 --checkpoint-every 1000 --out-dir "$base/dqn-one-$seed"
-    if ($LASTEXITCODE -ne 0) { throw 'Falló dqn-one' }
-    & $python -m Final_Project.src.train --mode dqn --detectors 2 --seed $seed --rounds 6000 --checkpoint-every 1000 --out-dir "$base/dqn-two-$seed"
-    if ($LASTEXITCODE -ne 0) { throw 'Falló dqn-two' }
-    & $python -m Final_Project.src.train --mode fixed --detectors 2 --seed $seed --rounds 6000 --checkpoint-every 1000 --out-dir "$base/fixed-two-$seed"
-    if ($LASTEXITCODE -ne 0) { throw 'Falló fixed-two' }
-}
-```
-
-Las condiciones con uno y dos detectores emplean la misma cantidad total de imágenes de actualización por ronda. Con dos detectores, el lote se divide y cada red recibe su propia actualización. Los controles adicionales son `--detector classical --detectors 1`, que usa regresión logística con rasgos de intensidad y bordes, y `--generator corruption`, que sustituye el GAN por transformaciones fijas. Conserva el presupuesto y la semilla al usar esos controles.
-
-## Evaluación y figuras
-
-```powershell
-$checkpoints = @(
-    "$base/dqn-two-42/checkpoint_00001000.pt"
-    "$base/dqn-two-42/checkpoint_00006000.pt"
-    "$base/fixed-two-42/checkpoint_00006000.pt"
-)
-& $python -m Final_Project.src.evaluate @checkpoints --split val --examples 512 --out-dir Final_Project/output/analysis
-& $python -m Final_Project.src.plots Final_Project/output/analysis/cross_play.json --runs "$base/dqn-two-42" "$base/fixed-two-42"
-```
-
-El JSON muestra la tasa de engaño entre cada generador y cada detector, exactitud balanceada, cobertura de clases, distancia de Fréchet con el extractor de W2 y frecuencia de acciones. El crítico de W5 actúa como detector reservado en Fashion-MNIST. Las figuras muestran la matriz de enfrentamientos y las curvas de aprendizaje. Usa `--split test` después de elegir las configuraciones en validación.
-
-## Aplicación médica
-
-```powershell
-& $python -m Final_Project.src.train --dataset pneumonia --mode dqn --rounds 3000 --checkpoint-every 500 --out-dir Final_Project/output/pneumonia
-& $python -m Final_Project.src.medical Final_Project/output/pneumonia/checkpoint_00003000.pt --epochs 8 --out-dir Final_Project/output/medical
-```
-
-El generador médico se entrena condicionado a la etiqueta normal o neumonía. La evaluación compara dos clasificadores, uno entrenado con radiografías reales y otro con reales más sintéticas, con el mismo presupuesto. Selecciona cada umbral en validación y calcula sensibilidad, especificidad, valores predictivos y ROC-AUC sobre las 624 radiografías reales de prueba. También entrena un detector real/sintético independiente y mide el acuerdo con las etiquetas solicitadas al generador. Estas medidas corresponden al experimento de PneumoniaMNIST a 28 × 28.
+`--rounds` indica el total acumulado al reanudar. Usa el último checkpoint de la corrida y el mismo backend. La prueba `smoke` usa componentes congelados de los talleres para revisar el flujo. Las corridas de entrenamiento reservan un 10 % interno para recompensas. Las particiones oficiales de validación y prueba quedan fuera de las actualizaciones del juego. Consulta la sección de implementación del informe para ver las recompensas, los hiperparámetros y el orden de las actualizaciones.

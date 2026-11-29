@@ -1,0 +1,427 @@
+{
+  "dataset": "fashion",
+  "split": "test",
+  "seed": 42,
+  "examples": 1024,
+  "device": "AMD Radeon RX 6600",
+  "hip": "7.18.26455",
+  "real_acceptance": {
+    "dqn-one-43/checkpoint_00001000/smallcnn": 0.3818359375,
+    "classical-one-43/checkpoint_00001000/classical": 0.46875,
+    "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+    "reserved_w5_critic": 0.611328125
+  },
+  "cross_play": [
+    {
+      "generator": "warm_start_w5",
+      "round": 0,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.2998046875,
+        "classical-one-43/checkpoint_00001000/classical": 0.4619140625,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.447265625
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.541015625,
+        "classical-one-43/checkpoint_00001000/classical": 0.50341796875,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.5,
+        "reserved_w5_critic": 0.58203125
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.5397472381591797,
+        "classical-one-43/checkpoint_00001000/classical": 0.5051593780517578,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.49329376220703125,
+        "reserved_w5_critic": 0.6241540908813477
+      },
+      "training_actions": {},
+      "ffd": 2.064664907266689,
+      "predicted_class_counts": [
+        64,
+        101,
+        87,
+        121,
+        101,
+        123,
+        117,
+        81,
+        105,
+        124
+      ],
+      "feature_spread": 0.5326479077339172
+    },
+    {
+      "generator": "warm_start_w5",
+      "round": 0,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.498046875,
+        "classical-one-43/checkpoint_00001000/classical": 0.4208984375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.4560546875
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.44189453125,
+        "classical-one-43/checkpoint_00001000/classical": 0.52392578125,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.5,
+        "reserved_w5_critic": 0.57763671875
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4031543731689453,
+        "classical-one-43/checkpoint_00001000/classical": 0.5362420082092285,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.5598516464233398,
+        "reserved_w5_critic": 0.6169638633728027
+      },
+      "training_actions": {},
+      "ffd": 2.2394646276491414,
+      "predicted_class_counts": [
+        82,
+        84,
+        116,
+        125,
+        87,
+        104,
+        98,
+        98,
+        99,
+        131
+      ],
+      "feature_spread": 0.5289691686630249
+    },
+    {
+      "generator": "dqn-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.3759765625,
+        "classical-one-43/checkpoint_00001000/classical": 0.4482421875,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.9990234375,
+        "reserved_w5_critic": 0.380859375
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.5029296875,
+        "classical-one-43/checkpoint_00001000/classical": 0.51025390625,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.50048828125,
+        "reserved_w5_critic": 0.615234375
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.46336841583251953,
+        "classical-one-43/checkpoint_00001000/classical": 0.5284147262573242,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.4967498779296875,
+        "reserved_w5_critic": 0.6702251434326172
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 419,
+          "replay": 581
+        },
+        "evaluator": {
+          "uniform": 111,
+          "highest_error": 889
+        },
+        "generator": {
+          "normal": 425,
+          "clipped": 575
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.40625,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 3.100835914263058,
+      "predicted_class_counts": [
+        82,
+        123,
+        115,
+        127,
+        46,
+        135,
+        89,
+        76,
+        89,
+        142
+      ],
+      "feature_spread": 0.5095424056053162
+    },
+    {
+      "generator": "dqn-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.5908203125,
+        "classical-one-43/checkpoint_00001000/classical": 0.3642578125,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.9970703125,
+        "reserved_w5_critic": 0.40234375
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.3955078125,
+        "classical-one-43/checkpoint_00001000/classical": 0.55224609375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.50146484375,
+        "reserved_w5_critic": 0.6044921875
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.3359870910644531,
+        "classical-one-43/checkpoint_00001000/classical": 0.5627460479736328,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.560978889465332,
+        "reserved_w5_critic": 0.653895378112793
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 419,
+          "replay": 581
+        },
+        "evaluator": {
+          "uniform": 111,
+          "highest_error": 889
+        },
+        "generator": {
+          "normal": 425,
+          "clipped": 575
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.421875,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 3.7138905160493323,
+      "predicted_class_counts": [
+        103,
+        102,
+        124,
+        130,
+        33,
+        125,
+        68,
+        91,
+        98,
+        150
+      ],
+      "feature_spread": 0.5071330070495605
+    },
+    {
+      "generator": "classical-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "classical-one-43/checkpoint_00001000/classical": 0.0,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.0,
+        "reserved_w5_critic": 1.0
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.19091796875,
+        "classical-one-43/checkpoint_00001000/classical": 0.734375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.3056640625
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.0,
+        "classical-one-43/checkpoint_00001000/classical": 0.8925399780273438,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.1919083595275879
+      },
+      "training_actions": {
+        "classical": {
+          "current": 379,
+          "replay": 621
+        },
+        "evaluator": {
+          "uniform": 828,
+          "highest_error": 172
+        },
+        "generator": {
+          "normal": 532,
+          "clipped": 468
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.91796875,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 79.58649765933471,
+      "predicted_class_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1024,
+        0,
+        0
+      ],
+      "feature_spread": 0.0007307215128093958
+    },
+    {
+      "generator": "classical-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "classical-one-43/checkpoint_00001000/classical": 0.0,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.0,
+        "reserved_w5_critic": 1.0
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.19091796875,
+        "classical-one-43/checkpoint_00001000/classical": 0.734375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.3056640625
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.0,
+        "classical-one-43/checkpoint_00001000/classical": 0.8925199508666992,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.19196128845214844
+      },
+      "training_actions": {
+        "classical": {
+          "current": 379,
+          "replay": 621
+        },
+        "evaluator": {
+          "uniform": 828,
+          "highest_error": 172
+        },
+        "generator": {
+          "normal": 532,
+          "clipped": 468
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.9921875,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 79.58428579599047,
+      "predicted_class_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1024,
+        0,
+        0
+      ],
+      "feature_spread": 0.0007425332441926003
+    },
+    {
+      "generator": "corruption-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4072265625,
+        "classical-one-43/checkpoint_00001000/classical": 0.3037109375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.001953125,
+        "reserved_w5_critic": 0.384765625
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4873046875,
+        "classical-one-43/checkpoint_00001000/classical": 0.58251953125,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.9990234375,
+        "reserved_w5_critic": 0.61328125
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4839358329772949,
+        "classical-one-43/checkpoint_00001000/classical": 0.6950149536132812,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.6736555099487305
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 586,
+          "replay": 414
+        },
+        "evaluator": {
+          "uniform": 444,
+          "highest_error": 556
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.234375,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 29.307445196377493,
+      "predicted_class_counts": [
+        55,
+        58,
+        6,
+        139,
+        5,
+        105,
+        79,
+        0,
+        534,
+        43
+      ],
+      "feature_spread": 0.30348309874534607
+    },
+    {
+      "generator": "corruption-one-43/checkpoint_00001000",
+      "round": 1000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4072265625,
+        "classical-one-43/checkpoint_00001000/classical": 0.3037109375,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.001953125,
+        "reserved_w5_critic": 0.384765625
+      },
+      "balanced_accuracy": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4873046875,
+        "classical-one-43/checkpoint_00001000/classical": 0.58251953125,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 0.9990234375,
+        "reserved_w5_critic": 0.61328125
+      },
+      "auc": {
+        "dqn-one-43/checkpoint_00001000/smallcnn": 0.4839358329772949,
+        "classical-one-43/checkpoint_00001000/classical": 0.6950149536132812,
+        "corruption-one-43/checkpoint_00001000/smallcnn": 1.0,
+        "reserved_w5_critic": 0.6736555099487305
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 586,
+          "replay": 414
+        },
+        "evaluator": {
+          "uniform": 444,
+          "highest_error": 556
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.234375,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 29.307445196377493,
+      "predicted_class_counts": [
+        55,
+        58,
+        6,
+        139,
+        5,
+        105,
+        79,
+        0,
+        534,
+        43
+      ],
+      "feature_spread": 0.30348309874534607
+    }
+  ],
+  "sample_rows": [
+    "real",
+    "warm_start_w5",
+    "dqn-one-43/checkpoint_00001000",
+    "classical-one-43/checkpoint_00001000",
+    "corruption-one-43/checkpoint_00001000"
+  ]
+}

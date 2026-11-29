@@ -23,3 +23,7 @@ Code, checkpoints, training logs, and reports for the Machine Learning course pr
 | [`Workshop_4/`](Workshop_4/) | Autoencoders and VAEs | `ConvAE`, `ConvVAE` ($\beta \in \{0.5, 1.0, 4.0\}$), and `DenoisingConvAE`. The best reconstruction reached `26.11 dB` PSNR, and the best anomaly score reached `0.9530` ROC-AUC. Latent features are compared with W2 using t-SNE and UMAP. See the [report](Workshop_4/group3_workshop4.pdf). |
 | [`Workshop_5/`](Workshop_5/) | Generative adversarial networks | `VanillaGAN` and `WGAN-GP` ($\lambda=10, n_{\text{critic}}=5$), evaluated with domain Fréchet distance and Inception Score. Adding vanilla GAN samples to the W2 classifier's training data improved accuracy by `0.32` percentage points over the 25-epoch real-only run. See the [report](Workshop_5/group3_workshop5.pdf). |
 | [`Workshop_6/`](Workshop_6/) | Medical image classification | We adapt the W2 `SmallCNN` to PneumoniaMNIST and compare frozen feature reuse, fine-tuning, and training from scratch. The class-weighted model selected on validation reached `0.9770` test ROC-AUC. See the [report](Workshop_6/group3_medical_final_report.pdf). |
+
+## Final project
+
+Team 3 trained generator, discriminator, and evaluator agents on Fashion-MNIST and tested whether synthetic PneumoniaMNIST images improve a pneumonia classifier. The final project includes the report, 15 Fashion-MNIST training runs, medical experiments, checkpoints, logs, and reproduction commands. [Project README](Final_Project/README.md) · [Final report](Final_Project/group3_final_project.pdf)

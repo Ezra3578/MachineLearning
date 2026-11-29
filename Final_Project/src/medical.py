@@ -7,6 +7,7 @@ import json
 from math import ceil
 from pathlib import Path
 
+import numpy as np
 import torch
 from torch import Tensor
 from torch.nn import functional as F
@@ -16,8 +17,9 @@ from Workshop_6.src.transfer import SmallCNN
 
 from .agents.models import ConvolutionalDetector, detector_loss
 from .environment.data import Batch, load_domain
-from .evaluate import generator_from_checkpoint, model_scores, select_gpu
-from .metrics import clinical
+from .evaluate import generator_from_checkpoint, model_scores
+from .metrics import clinical, roc
+from .runtime import device_name, select_device
 from .train import PROJECT_ROOT, REPO_ROOT
 
 
@@ -61,6 +63,39 @@ def scores_on(model, dataset: Batch) -> Tensor:
     return model_scores(model.eval(), dataset.images).sigmoid()
 
 
+def matched_real_examples(real: Batch, labels: Tensor, seed: int) -> Batch:
+    rng = torch.Generator(device=labels.device).manual_seed(seed)
+    images = torch.empty((len(labels), *real.images.shape[1:]), device=labels.device)
+    for label in (0, 1):
+        mask = labels == label
+        candidates = real.images[real.labels == label]
+        indices = torch.randint(len(candidates), (int(mask.sum()),), device=labels.device, generator=rng)
+        images[mask] = candidates[indices]
+    return Batch(images, labels)
+
+
+def paired_auc_intervals(labels: Tensor, scores: dict[str, Tensor], seed: int) -> dict:
+    """Stratified bootstrap with the same sampled test images in every arm."""
+    rng = np.random.default_rng(seed)
+    labels = labels.cpu()
+    groups = [torch.where(labels == label)[0].numpy() for label in (0, 1)]
+    scores = {name: values.cpu() for name, values in scores.items()}
+    comparisons = {
+        "synthetic_minus_real_only": "real_only",
+        "synthetic_minus_matched_real": "real_and_resampled_real",
+    }
+    deltas = {name: [] for name in comparisons}
+    for _ in range(2000):
+        idx = np.concatenate([rng.choice(group, len(group), replace=True) for group in groups])
+        aucs = {}
+        for arm, values in scores.items():
+            fpr, tpr, _ = roc(labels[idx], values[idx])
+            aucs[arm] = torch.trapezoid(tpr, fpr).item()
+        for name, baseline in comparisons.items():
+            deltas[name].append(aucs["real_and_synthetic"] - aucs[baseline])
+    return {name: np.percentile(values, [2.5, 97.5]).tolist() for name, values in deltas.items()}
+
+
 def evaluate_medical(args, device: torch.device) -> None:
     if args.out_dir.exists():
         raise ValueError(f"--out-dir already exists: {args.out_dir}")
@@ -77,8 +112,11 @@ def evaluate_medical(args, device: torch.device) -> None:
     balanced_classes = torch.arange(args.generated_examples, device=device) % 2
     synthetic = synthesize(generator, balanced_classes, args.seed + 1)
     mixed = concatenate(real, synthetic)
-    outcomes, weights = {}, {}
-    for name, train in (("real_only", real), ("real_and_synthetic", mixed)):
+    matched = concatenate(real, matched_real_examples(real, balanced_classes, args.seed + 5))
+    outcomes, weights, test_predictions = {}, {}, {}
+    for name, train in (
+        ("real_only", real), ("real_and_synthetic", mixed), ("real_and_resampled_real", matched)
+    ):
         torch.manual_seed(args.seed)
         classifier = SmallCNN(num_classes=1).to(device)
         history = fit(classifier, train, None, args, steps)
@@ -93,6 +131,7 @@ def evaluate_medical(args, device: torch.device) -> None:
                 for label in (0, 1)
             }
         outcomes[name] = result
+        test_predictions[name] = test_scores
         weights[name] = {key: value.cpu() for key, value in classifier.state_dict().items()}
 
     torch.manual_seed(args.seed)
@@ -111,18 +150,27 @@ def evaluate_medical(args, device: torch.device) -> None:
         *realism_split(data.test, test_fake), *realism_split(data.val, val_fake)
     )
     outcomes["independent_realism_detector"]["loss_by_epoch"] = history
+    for label in (0, 1):
+        genuine = test_fake.labels == label
+        labels, scores = realism_split(data.test[genuine], test_fake[genuine])
+        fpr, tpr, _ = roc(labels, scores)
+        outcomes["independent_realism_detector"][f"class_{label}_auc"] = torch.trapezoid(tpr, fpr).item()
     weights["independent_realism_detector"] = {key: value.cpu() for key, value in independent.state_dict().items()}
 
     args.out_dir.mkdir(parents=True, exist_ok=False)
     report = {
-        "checkpoint": str(args.checkpoint), "gpu": torch.cuda.get_device_name(device), "hip": torch.version.hip,
+        "checkpoint": str(args.checkpoint), "device": device_name(device), "hip": torch.version.hip,
         "seed": args.seed, "epochs": args.epochs, "batch_size": args.batch_size, "steps_per_epoch": steps,
         "real_train": len(real), "synthetic_train": len(synthetic), "real_validation": len(data.val),
         "real_test": len(data.test), "results": outcomes,
+        "paired_test_auc_difference_95ci": paired_auc_intervals(data.test.labels, test_predictions, args.seed),
     }
     (args.out_dir / "medical.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     torch.save(weights, args.out_dir / "downstream.pt")
-    save_image(torch.cat((data.test.images[:8], test_fake.images[:8])), args.out_dir / "samples.png",
+    np.savez_compressed(args.out_dir / "test_scores.npz", labels=data.test.labels.cpu().numpy(),
+                        **{name: score.cpu().numpy() for name, score in test_predictions.items()})
+    example_idx = torch.cat([torch.where(data.test.labels == label)[0][:4] for label in (0, 1)])
+    save_image(torch.cat((data.test.images[example_idx], test_fake.images[example_idx])), args.out_dir / "samples.png",
                nrow=8, normalize=True, value_range=(-1, 1))
 
 
@@ -135,6 +183,7 @@ def main() -> None:
     parser.add_argument("--generated-examples", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--gpu-index", type=int, default=0)
+    parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--data-root", type=Path)
     parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "output/medical")
     args = parser.parse_args()
@@ -142,7 +191,7 @@ def main() -> None:
         parser.error("use at least 1 epoch, a batch of 2 and 2 generated examples")
     if args.steps_per_epoch is not None and args.steps_per_epoch < 1:
         parser.error("--steps-per-epoch must be positive")
-    evaluate_medical(args, select_gpu(args.gpu_index))
+    evaluate_medical(args, select_device(args.gpu_index, args.device))
     print(f"[medical] {args.out_dir / 'medical.json'}")
 
 

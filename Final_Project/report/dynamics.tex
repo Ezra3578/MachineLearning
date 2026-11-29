@@ -1,0 +1,72 @@
+\section{Multi-agent dynamics}
+\subsection{Frozen opponents reveal adaptation in both directions}
+\fignote{0.99}{cross_play.pdf}{Within-condition cross-play using normal latents. Each cell gives mean synthetic acceptance across seeds, averaging both opponents where present. W5 denotes the separately trained reserved critic.}
+
+In DQN $\times 2$, the round-1,000 generator fooled the round-1,000 detectors on 63.7\% of examples. That figure dropped to 33.4\% against the round-6,000 detectors. Holding the final detectors fixed, acceptance rose from 33.4\% for the early generator to 42.9\% for the final generator. The corresponding early-to-late generator contrast for DQN $\times 1$ was 11.5\% to 19.3\%. The detectors' improvement against the old generator and the late generator's recovery against the final detectors are observable in the same grid. Thus, the falling online reward understates the improvements the generator made against particular opponents.
+
+The same two comparisons under the fixed schedule are 62.9\% to 32.6\% for the early generator across detector times, and 32.6\% to 36.7\% for the early-to-late generator against final detectors. Weight updates alone can produce this pattern. The grid supports co-adaptation at the level of the image models. The larger recovery in DQN $\times 2$ is an observed difference within this experiment. The fixed and learned conditions have very similar final probe accuracy.
+
+\subsection{Detector architecture changes the payoff}
+\fignote{0.93}{opponents.pdf}{AUC of neural detectors in DQN $\times 2$ against the same synthetic test batches. The authenticity positive class is real. The two columns of panels use identical latent and real samples.}
+
+The final SmallCNN in the two-detector game reached AUC 0.893 on early generators and 0.755 on final generators. The final strided detector reached 0.605 and 0.621 on those same comparisons. Both detectors experienced the other role's updates and the same number of examples. Their ranking of which generator overcomes them more often can differ. SmallCNN became much more effective at sorting real images ahead of old fakes. The strided architecture stayed closer to chance across much of this grid. It did improve against the final generator relative to its round-1,000 counterpart.
+
+The result explains why the mean AUC of a two-detector pair can hide substantial differences. Training exposure and architectural inductive biases are both candidates for the asymmetry. We would need a replicated design with swapped budgets, policies and opponents to attribute the gap to a particular shortcut or convolutional block. We can establish that the detectors ended with distinct discrimination performance, rather than infer their internal features from disagreement alone.
+
+\subsection{Shared held-out critic and distribution drift}
+\resulttable{external}{Same reserved critic, same authentic test sample and normal latent draw. Lower synthetic acceptance and higher AUC indicate that the critic separates the given generator outputs more easily.}
+
+The W5 critic accepted 44.7\% of samples from the warm-start generator. It accepted 24.5\% from the final one-detector generator and 26.1\% from the final two-detector DQN generator. AUC rose from 0.624 for the warm start to 0.769 and 0.755, respectively. The final fixed-schedule generator reached 29.8\% acceptance and AUC 0.726. These measurements point to weakening transfer against this critic while contemporaneous opponents co-adapt. Validation preserves this direction and the relative ranking at round 6,000 for normal latent sampling.
+
+The critic shares Fashion-MNIST training history with the system through W5. Its set of weights, score calculation, and capstone exposure differ from the active opponents. Thus, the result tests one opponent outside the game, within the same image domain. We would need more separately trained critics to estimate how reliably the effect carries across detector families.
+
+\subsection{Diversity shift inside garment classes}
+\fignote{0.98}{garment_mix.pdf}{Frozen garment-classifier predictions at the beginning and end of training. Each condition uses its Gaussian latent draws. The dotted line marks a share of 0.10.}
+
+DQN $\times 1$ shifted the predicted shirt share from 11.4\% to 16.2\%, while the predicted bag share went from 10.3\% to 8.2\%. DQN $\times 2$ ended with about 15.1\% shirts and 6.7\% pullovers. The origin of these shifts may include real differences in generated kinds of garment and ambiguous examples near the clothing classifier's decision boundaries. Both processes change the feature distribution used by FFD. The most common predicted class can vary by seed, so the mean of the individual maxima in the quality table may exceed the largest class average in the plot.
+
+\fignote{0.86}{fashion_samples.pdf}{Representative rows from seed 42 on test, retaining the first eight evaluation examples without visual selection. Identical latent draws are used for synthetic rows.}
+
+The sample grid documents what the models produce at the benchmark's native resolution. Real and synthetic rows share the same pixel scale. Silhouette variability can remain visible even when feature dispersion decreases. Rendered patterns and approximate garment shape give qualitative context for the detector metrics. The numeric comparison uses every image in the evaluation draw, not only the pictured eight.
+
+\subsection{Why the interaction is a mixed game}
+Nash equilibrium describes a joint strategy in which unilateral deviations cannot improve any player's expected payoff \cite{nash1950}. The training problem here combines opposition over authenticity with roles that use different payoffs. If a detector accepts more fake images, the generator's acceptance term improves. The detector's balanced accuracy can improve when the detector also accepts enough additional real examples, and its policy reward depends on accuracy before the update. The repeat penalty has no matching term in the detector payoff. The evaluator receives higher reward by identifying occlusions, which the procedure injects on a copy after the other model updates.
+
+Consequently, the game is neither fully cooperative nor strictly zero-sum. Discriminators share pressure from the same generator but each optimizes its own policy. The way their model gradients combine affects the generator; their policies do not optimize a team reward. The evaluator's action alters its own future policy, and the reconstruction summaries read by other policies are computed over all candidates independent of which candidates were selected. This limits the causal feedback path from the evaluator to its peers.
+
+The frozen matrix estimates selected metrics for populations of learned image weights. Treating these checkpoints as an empirical game can uncover weaknesses of single-opponent selection \cite{lanctot2017}. To estimate exploitability, one would need all payoff components for the same opponent populations, plus legal unilateral policy deviations or approximate best responses. In the present setup, cross-play involves no updates and does not yield a detector's improvement reward. We claim evidence of changes in relative opponent strength and reserve equilibrium analysis as a possible extension.
+
+\subsection{Pareto trade-offs and convergence}
+The late one-detector system has the highest online accuracy and the highest distance from authentic examples. The two-detector DQN retains better FFD and higher synthetic acceptance against its own opponents in the late window. The fixed schedule's final FFD lies between those conditions, and it achieves higher synthetic acceptance against the common W5 critic than the other final setups. The starting generator has the best FFD and reserved acceptance on this grid. A user of a synthetic source and a user who wants strong detection can therefore rank the same states differently.
+
+The two-detector models' late online accuracy changes more slowly than in early training. The policy exploration floor is still active. The differences between diagonal and off-diagonal payoffs also persist at the final checkpoint. We define convergence operationally as stabilization within the observed window. Simultaneous convergence of model weights, policies and all payoffs would require a stronger analysis. The checkpoints sample a continuing game at three times and permit comparisons across those times. They leave intermediate opponent cycles unresolved.
+
+A comparison of rewards across architectures also requires keeping units straight. The rate of accepting synthetic is an absolute level. The discriminator reward is the marginal effect of its next minibatch. The audit precision is a fraction of a separate controlled sample. Summing these raw values would impose arbitrary exchange rates among objectives. We examine metric-by-metric trade-offs rather than assigning a global score.
+
+\subsection{Scaling and robustness}
+\resulttable{timing}{Original training times on the RX 6600. Means and sample standard deviations are computed across the three complete runs. Memory refers to the PyTorch allocator's peak reserve.}
+
+Moving from the one-detector to the two-detector DQN took about 16\% more time per round. The probe retains 32 examples for each opponent, and generator gradients pass through both detectors. Allocator-reserved memory differed by about 2 MiB in these runs. That measurement includes the Fashion-MNIST tensor partitions. It is specific to these network widths and the implementation's memory reuse. Four or more models could require different batch size, accumulation or sampling to remain comparable.
+
+We test robustness across time, detector architecture, latent inputs and another dataset. Normal sampling gave lower held-out FFD than clipping for all final systems. The learned one-detector policy nevertheless used clipping in 90\% of its final rounds. This is consistent with the policy optimizing current game reward while the outside quality criterion depends on the real reference features. It also illustrates why a successful action preference cannot be used as a standalone quality certificate.
+
+\subsection{Failure modes and limits of generalization}
+The near-repeat penalty misses semantic concentration when pixel geometry still varies. The auditor's top-error selection loses precision even though its policy frequently chooses it. The two detectors' cross-play performances differ, so an average can obscure weak detection by one member. The reserved critic exposes the generator's reduced generalization to at least one outside opponent. These observations are supported by different measurements and can coexist in the same saved run.
+
+Fashion-MNIST profiles everyday garments in grayscale. No image labels inform the generator's policy, and the sample budgets are small enough to leave rare within-class features unmeasured. Shape and texture shifts outside Fashion-MNIST remain open. In PneumoniaMNIST, we adapt the architecture and train new weights. This evaluates the portability of the experimental design to a medical image domain. It provides no measurement of zero-shot fashion-policy transfer. The next section compares class fidelity, distinguishability and downstream utility directly on radiographs.
+
+\clearpage
+\subsection{Agreement across seeds}
+\fignote{0.99}{seed_trajectories.pdf}{All nine trajectories shown separately. Each point summarizes one 250-round window. The dotted audit line marks the uniform expectation for that protocol.}
+
+The main one-detector effect is visible in each seed. Its late accuracy estimates were 72.8\%, 71.2\% and 73.7\%. By comparison, the three DQN $\times 2$ runs ended at 62.8\%, 60.4\% and 61.3\%, close to the fixed schedule's 62.3\%, 59.9\% and 62.0\%. The data support stronger average late detection with the one-detector budget. The comparison changes both the number of opponents and how the training examples are divided. With one detector, the architecture is SmallCNN, which outperformed the other architecture in much of the two-detector grid.
+
+Seed-level plots also show short swings in acceptance after detector accuracy has begun to rise. Averages reduce the visibility of these swings. Consistency of the early-to-late detector improvements, together with different generator recovery across opponents, gives stronger evidence than an interpretation of any single inflection point. The evaluator's spread is narrower in late windows than its early gains from ranking.
+
+\clearpage
+\subsection{Paired changes with the opposing checkpoint fixed}
+\resulttable{recovery}{Within-seed cross-play contrasts. Detector gain is the early generator's acceptance by early detectors minus its acceptance by late detectors. Generator gain is the late generator's acceptance by late detectors minus the early generator's acceptance by those same late detectors. Both columns use percentage points.}
+
+The direction of each contrast is positive in all nine trajectories when using normal latents, though the changes vary in size. The largest detector contrast, 91.1 points, occurs in DQN $\times 1$ seed 44. Early real acceptance and detector calibration influence a difference this large. ROC-AUC comparisons in the main matrix provide additional evidence beyond the fixed decision cutoff. The one-detector case still gives the strongest late probe performance of the compared systems.
+
+Against the final two-detector opponents, generator recovery spans 6.4 to 14.0 points in the learned schedule and 0.8 to 8.1 points in the fixed schedule. The paired differences between these ranges depend on the same seeds, the frozen weights and the selected latent distribution. Three runs per condition support a descriptive contrast. Measuring preference for a single action at all possible states would require interrogating the policy value functions or collecting additional controlled rollouts.

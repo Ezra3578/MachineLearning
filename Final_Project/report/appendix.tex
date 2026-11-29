@@ -1,0 +1,41 @@
+\section{Reading the saved artifacts}
+\subsection{Round-level records}
+Each \texttt{rounds.jsonl} line represents one complete transition and starts with a round number indexed from 1. The entries are processed in order. A run of 6,000 rounds has 6,000 lines and six checkpoint files. A fixed-schedule run has no policy weights or policy-update counts, since its decisions are derived from parity. A learned run of 6,000 rounds has 5,993 updates per Q-network, reflecting its first eight recorded transitions before the first update.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Field & Interpretation\\
+\midrule
+\texttt{actions} & One realized action per active role, including exploration.\\
+\texttt{rewards} & Generator acceptance minus repeat penalty, detector gain or audit precision.\\
+\texttt{metrics} & The resulting state vector, including observations that come from different times in the round.\\
+\texttt{model\_losses} & Minibatch losses for models updated in that round.\\
+\texttt{policy\_losses} & Smooth L1 losses for active Q-networks, with null before update warm-up completes.\\
+\texttt{seconds} & Synchronized time for one round. Checkpoint serialization happens after this timing.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Fields used to reconstruct the learning and action-frequency curves.}
+\end{center}
+
+Each summary stores the seed, condition, data-root override if used, round count, final checkpoint name, device, library build and timing. The checkpoint contains configuration and random state in addition to the learned weights. The three medical classifier evaluations store their confusion counts and training losses for every arm. A compressed NumPy archive retains their shared real test labels and individual scores. Those scores reproduce the ROC curves and support roll-up comparisons without fitting new models.
+
+\subsection{Cross-play artifact map}
+The real acceptance vector has one entry per detector and one for the reserved W5 critic. The generator-action records contain synthetic acceptance, balanced accuracy and AUC indexed by those same detector names. FFD, latent choice, W2 predicted-class counts and feature spread belong to a generator-action record. The file records which entries appear in the sample grid. Occlusion audit precision is associated with the autoencoder from each generator's own checkpoint. The warm-start row provides a generator-only reference and does not carry a capstone audit result.
+
+\clearpage
+\subsection{Rebuild and verification sequence}
+The saved-results command uses the nine principal Fashion-MNIST logs, six ablations, validation and test cross-play results, and the three medical evaluation directories. It verifies the round numbering, then builds the summaries with the same seed and condition ordering as this report. A full regeneration starts from the inherited Workshop 4 autoencoder and Workshop 5 generator for Fashion-MNIST. The medical game starts with new weights. Held-out evaluation then reuses the trained checkpoints and loads the same calibration and feature models.
+
+\begin{enumerate}
+\item Follow the README environment and data instructions. Verify the official PneumoniaMNIST archive if running a medical experiment. The saved-results path needs neither data downloads nor an available accelerator.
+\item Run the saved-results command to regenerate \texttt{metrics.json}, the report's quantitative figures and the table sources. Compare summaries at fixed seeds before using new training hardware.
+\item Use the evaluation path to load the archived checkpoint populations with the supplied data. The training path creates an independent output tree and additionally fits both domains' models before the evaluations.
+\item Rebuild the PDF using the versioned LaTeX source and bibliography. The report combines the derived numerical tables with text grounded in the archived runs.
+\end{enumerate}
+
+Distribution comparisons use the same split indices and reference extractor. Performance measurements on different accelerators can diverge because of different random number streams or reductions. The training and evaluation scripts offer CPU execution for smaller checks, while the original release used ROCm. Recompute accelerator memory and timing when migrating hardware. Original timing values describe the measured hardware, not a portability guarantee.
+
+\subsection{Answering the course evaluation questions from evidence}
+Probe means and action shares document learning for every role. Held-out cross-play quantifies co-adaptation and specialization, with the independent W5 critic testing sensitivity to a new opponent. The medical evaluation adds an independent detector and a downstream utility test with class matching. Every cited numerical comparison traces to the recorded seeds and configurations described above.

@@ -1,0 +1,35 @@
+\section{Conclusions and future work}
+The Fashion-MNIST game produced measurable detector improvement. Late checkpoints caught early synthetic batches more readily and late generators regained some acceptance against those stronger opponents. Similar directionality appeared under fixed and DQN policies. Double DQN changed sampling and audit selection, with the clearest persistent action preference in the one-detector generator. Detector architecture influenced how well an opponent adapted, and the early reconstruction-based audit advantage diminished over training.
+
+Overall image quality declined relative to the starting GAN under the held-out garment features. The drop in generator reward, reduced reserved-critic acceptance and increased Fréchet distance show different effects of the same training process. Cross-play confirms that a generator can improve against a contemporaneous detector without improving its distribution match or portability. A log of only diagonal matches or only reward would miss that divergence.
+
+The PneumoniaMNIST realism detector separated the generated examples nearly perfectly under the matched-label protocol. The downstream comparison showed lower AUC with synthetic images, including when the alternative arm used the same extra class counts from real data. Substantial label disagreement on normal-condition samples offers one measurable clue for the augmentation failure. That proxy and the detector agreement apply to the selected generator and image resolution.
+
+Future work could add multiple independently trained external opponents and a reward tied to stable feature coverage against the original distribution. A second evaluator comparison could vary occlusion size, area and type while matching the audit budget. A structured game experiment with frozen opponent populations and best-response updates would enable an estimate of exploitability. For medical augmentation, a label-aware discriminator, multiple independently trained generators, and evaluation across native-resolution external sites would address limitations of class fidelity and population coverage. Repeating the test with a fixed real-image exposure budget would help isolate the substitution effect of the synthetic source.
+
+\clearpage
+\section*{Reproduction and artifact index}
+\addcontentsline{toc}{section}{Reproduction and artifact index}
+The Team 3 repository contains experiment source, data-loading instructions, the seed-level run outputs, resumable checkpoints, derived JSON metrics and the LaTeX report source. The saved-results workflow rebuilds the report figures and result tables without training. The full workflow reproduces the sequence of experiments from the inherited Workshop 2, 4 and 5 checkpoints, using newly computed game and classifier weights. The large data source for medical trials is distributed by MedMNIST.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Path under \texttt{Final\_Project} & Contents\\
+\midrule
+\texttt{src/agents/} & Detector models, Double DQN and replay.\\
+\texttt{src/environment/} & Split loading, integration environment and game updates.\\
+\texttt{src/train.py} & Training, fixed schedule and checkpoint resumption.\\
+\texttt{src/evaluate.py} & Offline Fashion-MNIST cross-play, coverage, Fréchet and audit.\\
+\texttt{src/medical.py} & Authenticity detection and medical augmentation experiment.\\
+\texttt{src/analyze.py} & Seed-level aggregation, plots and report data.\\
+\texttt{results/runs/} & Raw training, evaluation and model artifacts.\\
+\texttt{results/figures/} & Report figures and aggregate metrics.\\
+\texttt{report/} & LaTeX sources, generated tables and bibliography.\\
+\texttt{reproduce.ps1} & Commands to regenerate results from saved evidence or train again.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\url{https://github.com/Ezra3578/MachineLearning}

@@ -1,0 +1,33 @@
+{
+  "config": {
+    "dataset": "pneumonia",
+    "mode": "dqn",
+    "seed": 42,
+    "batch_size": 32,
+    "detector": "neural",
+    "detectors": 2,
+    "generator": "gan",
+    "data_root": null
+  },
+  "rounds": 3000,
+  "checkpoint": "checkpoint_00003000.pt",
+  "device": "cuda:0",
+  "gpu": "AMD Radeon RX 6600",
+  "torch": "2.16.0a0+rocm10.3.0a20261116",
+  "hip": "7.18.26455",
+  "elapsed_this_session_seconds": 201.3866,
+  "seconds_per_round": 0.06679012566666666,
+  "mean_rewards": {
+    "smallcnn": 0.017447916666666667,
+    "vanilla": 0.030552083333333334,
+    "evaluator": 0.947125,
+    "generator": 0.08386458333333334
+  },
+  "policy_updates": {
+    "smallcnn": 2993,
+    "vanilla": 2993,
+    "evaluator": 2993,
+    "generator": 2993
+  },
+  "peak_reserved_mib": 124.0
+}

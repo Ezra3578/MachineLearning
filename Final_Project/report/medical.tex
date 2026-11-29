@@ -1,0 +1,67 @@
+\section{Domain integration and medical validation}
+\subsection{Task definition and data provenance}
+PneumoniaMNIST derives from a public collection of pediatric chest radiographs \cite{kermany2018identifying,yang2023medmnistv2}. It presents grayscale images at $28\times28$ and one binary label per image. Label 0 is normal and label 1 is pneumonia. We use the dataset's published splits. The realism task labels authenticity. The downstream classifier labels pneumonia. Each test has a separate positive class and answers a different question.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Split & Normal & Pneumonia & Total\\
+\midrule
+Official training & 1,214 & 3,494 & 4,708\\
+Official validation & 135 & 389 & 524\\
+Official test & 234 & 390 & 624\\
+\bottomrule
+\end{tabular}
+\captionof{table}{PneumoniaMNIST counts measured from the experiment archive. Positive prevalence is 74.2\% in training and 62.5\% in test.}
+\end{center}
+
+The generator starts from randomly initialized weights on this domain and receives the requested diagnosis as a learned embedding. Both discriminators and the autoencoder also train from scratch. The capstone uses one two-detector game of 3,000 rounds with seed 42. The official validation and test images never enter this training loop. The downstream study repeats classifier initialization and synthetic sampling at seeds 42, 43 and 44, using the same generator weights across those evaluations.
+
+Domain adaptation in Workshop 6 studied feature reuse from Fashion-MNIST, class weighting and enhanced contrast. Its selected model reached test AUC 0.9770 under its own protocol. The present experiment inherits the SmallCNN architecture and validation-based threshold selection. A real-only classifier trained in the same experiment is the relevant baseline for measuring augmentation. The earlier Workshop 6 result supplies course context.
+
+\subsection{Independent real/synthetic challenge}
+The authenticity detector uses the strided CNN architecture with newly initialized weights. It learns from the official real training split and a fresh synthetic counterpart generated from labels with the same counts. Its optimizer sees equal numbers of real and synthetic images within every update. The validation and test sets each contain one independently generated example for each real image, using that image's diagnosis only to match the two class mixtures. The realism test contains 624 real and 624 synthetic images. Matching diagnosis prevalence prevents a method that simply predicts the common diagnostic label from separating the two sets by prevalence.
+
+For each seed, the detector trains for eight epochs with 148 steps of 32 real and 32 synthetic samples per epoch. It uses Adam at $10^{-3}$. The score is the sigmoid of its real logit. A validation-selected threshold yields binary predictions. We calculate test AUC, real acceptance, synthetic rejection and within-diagnosis AUC for both requested labels. Those within-label results check whether separation persists when the requested category is held fixed.
+
+\resulttable{realism}{Independent detector test results. The authenticity positive class is real. The class columns compare authentic images with generated images requested for that diagnosis.}
+
+The detector reached AUC 1.000 to three decimals in all seeds. At each validation threshold it rejected all 624 synthetic test images. It rejected one real image in seeds 42 and 43, and three in seed 44. ROC-AUC rounded to 1.000 in the normal and pneumonia groups separately. This supports near-perfect distinguishability to a new model trained on samples from this generator. Evaluating a new detector trained on this checkpoint's outputs is different from testing human observers or a detector transferred to a different generator. Our conclusion is specific to the trained conditional GAN and the sampled authenticity challenge.
+
+\subsection{Image appearance and label fidelity}
+\begin{center}
+\includegraphics[width=.94\linewidth]{medical_samples.png}
+\captionof{figure}{PneumoniaMNIST test examples at seed 42. The first row shows real images. The second row shows samples requested for the corresponding labels. The first four columns request normal and the last four request pneumonia. The generator sees labels and latent draws.}
+\end{center}
+
+The generated examples in the second row look more alike than the real examples in the first. Several show a coarse repeated texture and similar illumination in the lower field. These are visual observations at the native resolution. Attributing the detector's decisions to a particular visual cue would require perturbing that cue or comparing models across generators.
+
+To inspect the conditioning, we apply each real-only classifier and its validation threshold to the corresponding batch of 500 normal and 500 pneumonia requests. The classifier agrees with 0.53\% of the normal requests and 97.0\% of the pneumonia requests on average. A classifier trained on real inputs can respond to synthetic artifacts and distribution shift, so these values measure the agreement of a proxy. The asymmetry is consistent with the two requested classes yielding overlapping outputs in the classifier's score space. The discriminator receives images without labels. A generator can therefore learn a plausible marginal appearance despite weak class control. Training class imbalance adds a plausible route to emphasizing pneumonia-like features. These results motivate labeling checks when training on conditional generation.
+
+\subsection{Controlled comparison of augmentation}
+We fit three SmallCNN classifiers from scratch per seed. The real-only arm uses all 4,708 training radiographs. The synthetic arm adds 1,000 generated examples, with 500 label requests per class. The matched real arm adds 1,000 draws from the training set with replacement, also 500 per class. Matching the last two arms in size and labels controls the effective diagnosed class mix. It distinguishes changing class frequencies from changing the source of the added examples. Neither augmented arm adds more optimizer steps.
+
+Each arm resets the model initialization and training seeds. It runs for eight epochs, using $\lceil4708/32\rceil=148$ batches per epoch. Every step samples 32 examples with replacement from the specified pool and optimizes binary cross-entropy using Adam at $10^{-3}$. An epoch represents a fixed number of draws. The larger training pools change the expected real exposure per step.
+
+For each arm, we select the score threshold on validation by maximizing Youden's $J=\mathrm{sensitivity}+\mathrm{specificity}-1$ \cite{youden1950}. We then apply that threshold unchanged to the 624 real test images. Sensitivity is the fraction of pneumonia cases flagged and specificity the fraction of normals left unflagged. PPV and NPV describe correctness among flagged and unflagged cases at the benchmark prevalence. ROC-AUC evaluates score ranking over thresholds. The comparison uses the same images in every arm. We quantify uncertainty with 2,000 stratified, paired test bootstraps per seed, drawing the same test indices for the compared arms. This preserves score pairing, a consideration also shared by analytic tests of correlated ROC areas \cite{delong1988}.
+
+\subsection{Clinical classification results}
+\resulttable{medical}{Test performance of the three pneumonia classifiers. Performance is averaged across seeds with sample standard deviations. Thresholded measures apply the operating point selected independently for each arm on official validation.}
+\fignote{0.98}{medical_deltas.pdf}{Differences in test AUC with 95\% paired bootstrap intervals. The two series use the real-only and matched-real controls. Each interval reflects the particular trained pair and the finite test set.}
+
+Adding synthetic samples reduced mean AUC from 0.9757 to 0.9625, a change of $-0.0132$. AUC declined in all three seeds. The difference compared with the matched real arm was $-0.0073$. The interval crossed zero in seed 42 for both comparisons and stayed below zero in seeds 43 and 44. The three evaluations share their test cases and generator weights. They describe sensitivity to classifier initialization and generated draws within this experimental setup.
+
+At the validation-selected thresholds, mean sensitivity was 98.5\% in the real-only and synthetic arms. Mean specificity fell from 76.6\% to 69.4\% with synthetics. The synthetic arm produced 66--75 false positives among 234 normal cases, while the real-only arm produced 54--55. The matched real arm's specificity varied from 60.7\% to 76.9\% across seeds. The effect on the number of false positives depends on model scores and threshold selection under the validation and test prevalence differences. Reporting AUC alongside the thresholded metrics shows that the mean loss extends beyond the choice of cutoff.
+
+\resulttable{confusion}{Test confusion counts for each classifier seed and training condition, evaluated at its own validation-selected threshold.}
+
+\fignote{0.97}{medical_roc.pdf}{Pneumonia discrimination curves in the high-sensitivity region, with validation-selected operating points marked on test. The full curves are used for AUC.}
+
+For seed 43, the matched-real threshold gave high sensitivity but flagged 92 of 234 normal cases. Its operating point is farther to the right on the ROC plot than the corresponding synthetic condition. The real-only model shows how a higher overall AUC can coexist with a choice of different sensitivity at the validation-derived operating point. This comparison makes the operating cost visible in case counts rather than just a percentage.
+
+\subsection{Applicability and deployment constraints}
+GAN augmentation has been studied for medical classification \cite{fridadar2018ganbased}, where more images can be useful when they add valid, relevant variation. In this experiment the labeled synthetic images hurt the classifiers on average and are highly distinguishable to a new authenticity detector. The disagreement on normal requests also makes it hard to justify treating labels from the generator as verified examples. The real-only classifier is the stronger choice under the tested training budgets and population.
+
+Reduced resolution and a narrow source population limit clinical interpretation. Tests across institutions have shown that chest-radiograph classifiers can exploit acquisition context and lose accuracy when moved \cite{zech2018variable,degrave2021ai}. A realistic deployment assessment would include external-site data, repeated validation of the operating point and slices by age, site, severity and acquisition process where metadata permit. Aggregate AUC can conceal weaker performance on a rare or unlabeled subgroup \cite{oakdenrayner2020hidden,gianfrancesco2018potential}. Here the benchmark's labels and resolution limit these analyses.
+
+An evaluation workflow could use a worklist simulator, with clinicians reviewing native radiographs and clinical information. It would specify the required sensitivity, review workload, escalation path and monitoring responsibilities \cite{char2018implementing}. Workshop 6 used Grad-CAM \cite{selvaraju2017gradcam}. A reader study could compare clinician-annotated failure categories with model inspections, using randomization checks for attribution maps \cite{adebayo2018sanity}.

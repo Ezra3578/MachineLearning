@@ -13,19 +13,15 @@ from torchvision.utils import save_image
 
 from Workshop_2.src.data import FMNIST_MEAN, FMNIST_STD
 from Workshop_2.src.model import SmallCNN
-from Workshop_5.src.gan import Critic, Generator
+from Workshop_4.src.autoencoder import ConvAE
+from Workshop_5.src.gan import Critic, Generator, load_generator_checkpoint
 
 from .agents.models import generate, make_detectors
 from .environment.data import load_domain
 from .environment.fashion import CHECKPOINTS
-from .metrics import frechet
+from .metrics import frechet, roc
+from .runtime import device_name, select_device
 from .train import PROJECT_ROOT, REPO_ROOT
-
-
-def select_gpu(index: int) -> torch.device:
-    if not torch.version.hip or not torch.cuda.is_available() or not 0 <= index < torch.cuda.device_count():
-        raise SystemExit("A working ROCm PyTorch GPU is required.")
-    return torch.device("cuda", index)
 
 
 def generator_from_checkpoint(state: dict, device: torch.device) -> Generator | None:
@@ -62,6 +58,27 @@ def strategy_counts(path: Path, limit: int) -> dict:
             for role, action in row["actions"].items():
                 counts.setdefault(role, Counter())[action] += 1
     return counts
+
+
+def audit_reconstruction(state: dict, images: Tensor, seed: int) -> dict[str, float]:
+    model = ConvAE(z_dim=64).to(images.device).eval()
+    model.load_state_dict(state["models"]["autoencoder"])
+    rng = torch.Generator(device=images.device).manual_seed(seed)
+    hits = count = 0
+    expected_uniform_hits = 0.0
+    for batch in images.split(32):
+        budget = max(1, len(batch) // 4)
+        mask = torch.zeros(len(batch), dtype=torch.bool, device=batch.device)
+        mask[torch.randperm(len(batch), device=batch.device, generator=rng)[:budget]] = True
+        candidates = (batch + 1) / 2
+        candidates[mask, :, 7:21, 7:21] = 0
+        reconstructed, _ = model(candidates)
+        errors = (candidates - reconstructed).square().flatten(1).mean(1)
+        hits += int(mask[errors.topk(budget).indices].sum())
+        count += budget
+        expected_uniform_hits += budget * budget / len(batch)
+    return {"precision_highest_error": hits / count, "uniform_expected": expected_uniform_hits / count,
+            "audited": count}
 
 
 @torch.inference_mode()
@@ -111,26 +128,45 @@ def evaluate(paths: list[Path], device: torch.device, split: str, examples: int,
                      + model_scores(reference, calibration_fake).mean()).div(2).item()
         detectors["reserved_w5_critic"] = (reference, threshold)
 
+    real_scores = {key: model_scores(model, real.images) for key, (model, _) in detectors.items()}
     real_rates = {
-        key: (model_scores(model, real.images) >= cutoff).float().mean().item()
+        key: (real_scores[key] >= cutoff).float().mean().item()
         for key, (model, cutoff) in detectors.items()
     }
+    score_target = torch.cat((torch.ones_like(real.labels), torch.zeros_like(real.labels)))
     comparisons = []
-    sample_rows = [real.images[:8]]
-    for name, path, state in zip(names, paths, states):
-        generator = generator_from_checkpoint(state, device)
+    sample_indices = torch.arange(min(len(real), 8), device=device)
+    sample_rows = [real.images[sample_indices]]
+    candidates = [(name, path, state) for name, path, state in zip(names, paths, states)]
+    if extractor is not None:
+        candidates.insert(0, ("warm_start_w5", None, None))
+    sample_labels = ["real"]
+    for name, path, state in candidates:
+        if state is None:
+            generator, _ = load_generator_checkpoint(str(REPO_ROOT / CHECKPOINTS["vanilla"]))
+            generator = generator.to(device).eval()
+        else:
+            generator = generator_from_checkpoint(state, device)
         for action, latent in latents.items():
             fake = torch.cat([
                 generate(generator, z, batch.labels, batch.images)
                 for z, batch in zip(latent.split(128), (real[i:i+128] for i in range(0, len(real), 128)))
             ])
-            fool = {key: (model_scores(model, fake) >= cutoff).float().mean().item()
+            fake_scores = {key: model_scores(model, fake) for key, (model, _) in detectors.items()}
+            fool = {key: (fake_scores[key] >= cutoff).float().mean().item()
                     for key, (model, cutoff) in detectors.items()}
+            auc = {}
+            for key in detectors:
+                fpr, tpr, _ = roc(score_target, torch.cat((real_scores[key], fake_scores[key])))
+                auc[key] = torch.trapezoid(tpr, fpr).item()
             result = {
-                "generator": name, "round": state["round"], "action": action, "fool_rate": fool,
+                "generator": name, "round": state["round"] if state else 0, "action": action, "fool_rate": fool,
                 "balanced_accuracy": {key: (rate + 1 - fool[key]) / 2 for key, rate in real_rates.items()},
-                "training_actions": strategy_counts(path, state["round"]),
+                "auc": auc,
+                "training_actions": strategy_counts(path, state["round"]) if state else {},
             }
+            if state is not None:
+                result["reconstruction_audit"] = audit_reconstruction(state, fake, seed + 1)
             if extractor is not None:
                 features, labels = fashion_features(extractor, fake)
                 result["ffd"] = frechet(real_features, features)
@@ -138,13 +174,14 @@ def evaluate(paths: list[Path], device: torch.device, split: str, examples: int,
                 result["feature_spread"] = features.std(dim=0).mean().item()
             comparisons.append(result)
             if action == "normal":
-                sample_rows.append(fake[:8])
+                sample_rows.append(fake[sample_indices])
+                sample_labels.append(name)
 
     output.mkdir(parents=True, exist_ok=False)
     payload = {
         "dataset": dataset, "split": split, "seed": seed, "examples": len(real),
-        "gpu": torch.cuda.get_device_name(device), "hip": torch.version.hip,
-        "real_acceptance": real_rates, "cross_play": comparisons,
+        "device": device_name(device), "hip": torch.version.hip,
+        "real_acceptance": real_rates, "cross_play": comparisons, "sample_rows": sample_labels,
     }
     (output / "cross_play.json").write_text(json.dumps(payload, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     save_image(torch.cat(sample_rows), output / "samples.png", nrow=min(len(real), 8),
@@ -158,12 +195,13 @@ def main() -> None:
     parser.add_argument("--examples", type=int, default=512)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--gpu-index", type=int, default=0)
+    parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--data-root", type=Path)
     parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "output/cross-play")
     args = parser.parse_args()
     if args.examples < 2:
         parser.error("--examples must be at least 2")
-    evaluate(args.checkpoints, select_gpu(args.gpu_index), args.split, args.examples,
+    evaluate(args.checkpoints, select_device(args.gpu_index, args.device), args.split, args.examples,
              args.seed, args.data_root, args.out_dir)
     print(f"[evaluate] {args.out_dir / 'cross_play.json'}")
 

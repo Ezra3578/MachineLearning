@@ -1,4 +1,4 @@
-"""Run the integration check or train the adversarial agents on ROCm."""
+"""Run the integration check or train the adversarial agents."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from .environment.fashion import (
     Observation,
     RoundActions,
 )
+from .runtime import device_name, select_device
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PROJECT_ROOT.parent
@@ -43,6 +44,7 @@ def main() -> None:
     parser.add_argument("--rounds", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--gpu-index", type=int, default=0)
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--mode", choices=("smoke", "fixed", "dqn"), default="smoke")
@@ -58,16 +60,13 @@ def main() -> None:
         parser.error("--rounds must be positive")
     if args.batch_size < 2:
         parser.error("--batch-size must be at least 2")
-    if not torch.version.hip or not torch.cuda.is_available():
-        parser.error("a working ROCm PyTorch GPU is required; use the Workshop 2 ROCm environment")
-    if not 0 <= args.gpu_index < torch.cuda.device_count():
-        parser.error("--gpu-index is outside the available ROCm devices")
-    device = torch.device("cuda", args.gpu_index)
+    device = select_device(args.gpu_index, args.device)
+    if device.type == "cuda":
+        torch.cuda.get_device_properties(device)
+        torch.cuda.reset_peak_memory_stats(device)
     if args.mode != "smoke":
         from .learning_run import run_training
 
-        torch.cuda.get_device_properties(device)
-        torch.cuda.reset_peak_memory_stats(device)
         run_training(args, REPO_ROOT, PROJECT_ROOT, device)
         return
 
@@ -75,13 +74,12 @@ def main() -> None:
     if args.out_dir.exists():
         parser.error(f"--out-dir already exists: {args.out_dir}; choose a new path")
 
-    properties = torch.cuda.get_device_properties(device)
-    print(f"[phase1] {properties.name} | {device} | HIP {torch.version.hip}", flush=True)
+    print(f"[phase1] {device_name(device)} | {device} | HIP {torch.version.hip}", flush=True)
     started = time.perf_counter()
-    torch.cuda.reset_peak_memory_stats(device)
     env = FashionEnvironment.from_workshops(REPO_ROOT, device, args.batch_size)
     observation = env.reset(args.seed)
-    torch.cuda.synchronize(device)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
     setup_seconds = time.perf_counter() - started
 
     args.out_dir.mkdir(parents=True, exist_ok=False)
@@ -122,12 +120,13 @@ def main() -> None:
         "thresholds": env.thresholds,
         "mean_rewards": {role: fmean(values) for role, values in rewards.items()},
         "device": str(device),
-        "gpu": properties.name,
+        "gpu": device_name(device),
         "torch": torch.__version__,
         "hip": torch.version.hip,
         "setup_seconds": round(setup_seconds, 4),
         "rollout_seconds": round(rollout_seconds, 4),
-        "peak_reserved_mib": round(torch.cuda.max_memory_reserved(device) / 2**20, 1),
+        "peak_reserved_mib": round(torch.cuda.max_memory_reserved(device) / 2**20, 1)
+        if device.type == "cuda" else None,
     }
     (args.out_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8"

@@ -1,0 +1,88 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,caption,microtype}
+\usepackage[hidelinks,plainpages=false]{hyperref}
+\usepackage{fancyhdr}
+\definecolor{navy}{HTML}{19355A}
+\definecolor{teal}{HTML}{116B63}
+\hypersetup{pdftitle={Multi-agent adversarial image generation and detection},
+  pdfauthor={Jhojan Stiven Aragón Ramírez, Santiago Reyes Gómez, Juan Andrés Jiménez Palomino},
+  pdfsubject={Team 3 final project for Machine Learning, 2026-III}}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize TEAM 3 \quad MACHINE LEARNING}
+\rhead{\footnotesize FINAL PROJECT}
+\cfoot{\thepage}
+\graphicspath{{../results/figures/}}
+\captionsetup{font=small,labelfont=bf,hypcap=false}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{2}
+\emergencystretch=2em
+\newcommand{\DQN}{Double DQN}
+\newcommand{\fignote}[3]{\begin{center}\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#1\linewidth]{#2}\captionof{figure}{#3}\end{minipage}\end{center}}
+\newcommand{\resulttable}[2]{\begin{center}\begin{minipage}{\linewidth}\centering
+  \small\input{generated/#1}\captionof{table}{#2}\end{minipage}\end{center}}
+\input{generated/macros}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\raggedright
+{\color{teal}\large UNIVERSIDAD DISTRITAL FRANCISCO JOSÉ DE CALDAS\par}
+\smallskip
+Faculty of Engineering \enspace $\cdot$ \enspace Computer Engineering\par
+\vspace{3cm}
+{\color{navy}\Huge\bfseries Multi-agent adversarial image\\[0.18em] generation and detection\par}
+\bigskip
+{\Large Learning dynamics on Fashion-MNIST\\ and synthetic augmentation on PneumoniaMNIST\par}
+\vfill
+{\large Jhojan Stiven Aragón Ramírez \quad 20221020060\par
+Santiago Reyes Gómez \quad 20221020068\par
+Juan Andrés Jiménez Palomino \quad 20221020087\par}
+\bigskip
+Machine Learning \enspace $\cdot$ \enspace Team 3\par
+Eng. Carlos Andrés Sierra, M.Sc.\par
+Semester 2026-III
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+We trained generator, discriminator and evaluator agents in an adversarial image game. Double DQN chose latent sampling, recent versus previous synthetic data, and the allocation of a reconstruction-based audit. The image networks continued to learn under both Double DQN and fixed schedules. We analyzed nine Fashion-MNIST runs of 6,000 rounds and crossed held-out generators and detectors at rounds 1,000, 3,000 and 6,000. A one-detector comparison with classical image features and a fixed corruption isolated two architectural choices at 1,000 rounds. \FashionAbstract
+
+For PneumoniaMNIST, we trained a label-conditioned generator and evaluated a separate real/synthetic detector. We trained the same pneumonia classifier with real images, with real and synthetic images, and with real images plus class-matched resampling. Each classifier used the same number of optimizer updates, and clinical operating points were selected on validation. \MedicalAbstract
+
+\medskip
+\textbf{Keywords}\quad multi-agent reinforcement learning, adversarial image generation, detector cross-play, reconstruction audit, PneumoniaMNIST
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{background}
+\clearpage
+\input{design}
+\clearpage
+\input{experiments}
+\clearpage
+\input{dynamics}
+\clearpage
+\input{medical}
+\clearpage
+\input{conclusions}
+\clearpage
+\appendix
+\input{appendix}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\begingroup
+\raggedright
+\bibliography{references}
+\endgroup
+\end{document}
