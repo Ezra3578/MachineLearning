@@ -1,0 +1,812 @@
+[
+  {
+    "id": "experiments/classical-one-42",
+    "name": "classical-one-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/classical-one-43",
+    "name": "classical-one-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/classical-one-44",
+    "name": "classical-one-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/classical-scaled-one-42",
+    "name": "classical-scaled-one-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/classical-scaled-one-43",
+    "name": "classical-scaled-one-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/classical-scaled-one-44",
+    "name": "classical-scaled-one-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/corruption-one-42",
+    "name": "corruption-one-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/corruption-one-43",
+    "name": "corruption-one-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/corruption-one-44",
+    "name": "corruption-one-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-four-42",
+    "name": "dqn-four-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-four-43",
+    "name": "dqn-four-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-four-44",
+    "name": "dqn-four-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-one-42",
+    "name": "dqn-one-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-one-43",
+    "name": "dqn-one-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-one-44",
+    "name": "dqn-one-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-42",
+    "name": "dqn-two-42",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-43",
+    "name": "dqn-two-43",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-44",
+    "name": "dqn-two-44",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-45",
+    "name": "dqn-two-45",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-46",
+    "name": "dqn-two-46",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/dqn-two-47",
+    "name": "dqn-two-47",
+    "dataset": "fashion",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-42",
+    "name": "fixed-two-42",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-43",
+    "name": "fixed-two-43",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-44",
+    "name": "fixed-two-44",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-45",
+    "name": "fixed-two-45",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-46",
+    "name": "fixed-two-46",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "experiments/fixed-two-47",
+    "name": "fixed-two-47",
+    "dataset": "fashion",
+    "mode": "fixed",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      },
+      {
+        "round": 4000,
+        "file": "samples_00004000.png"
+      },
+      {
+        "round": 5000,
+        "file": "samples_00005000.png"
+      },
+      {
+        "round": 6000,
+        "file": "samples_00006000.png"
+      }
+    ]
+  },
+  {
+    "id": "pneumonia",
+    "name": "pneumonia",
+    "dataset": "pneumonia",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 500,
+        "file": "samples_00000500.png"
+      },
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 1500,
+        "file": "samples_00001500.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 2500,
+        "file": "samples_00002500.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      }
+    ]
+  },
+  {
+    "id": "pneumonia-43",
+    "name": "pneumonia-43",
+    "dataset": "pneumonia",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 500,
+        "file": "samples_00000500.png"
+      },
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 1500,
+        "file": "samples_00001500.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 2500,
+        "file": "samples_00002500.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      }
+    ]
+  },
+  {
+    "id": "pneumonia-44",
+    "name": "pneumonia-44",
+    "dataset": "pneumonia",
+    "mode": "dqn",
+    "batchSize": 32,
+    "samples": [
+      {
+        "round": 500,
+        "file": "samples_00000500.png"
+      },
+      {
+        "round": 1000,
+        "file": "samples_00001000.png"
+      },
+      {
+        "round": 1500,
+        "file": "samples_00001500.png"
+      },
+      {
+        "round": 2000,
+        "file": "samples_00002000.png"
+      },
+      {
+        "round": 2500,
+        "file": "samples_00002500.png"
+      },
+      {
+        "round": 3000,
+        "file": "samples_00003000.png"
+      }
+    ]
+  }
+]

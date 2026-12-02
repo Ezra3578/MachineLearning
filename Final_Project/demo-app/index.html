@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora una ronda del experimento Fashion-MNIST con datos reales y muestras guardadas del generador DCGAN.">
+  <title>Anatomía de una ronda</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="origen.js" defer></script>
+  <script src="carga-registro.js" defer></script>
+  <script src="simulacion.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Laboratorio visual</span>
+      <span class="run-name">Simulación DCGAN</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Anatomía de una ronda</h1>
+      <p>Elige un run y recorre sus ocho pasos. Compara las imágenes reales y sintéticas guardadas durante el entrenamiento.</p>
+    </div>
+
+    <section class="data-control" aria-label="Registro de origen">
+      <div class="data-toolbar">
+        <div class="data-source">
+          <label for="run-select">Run archivado</label>
+          <select id="run-select" disabled><option value="">Cargando catálogo…</option></select>
+        </div>
+        <div class="data-buttons">
+          <input id="data-file" type="file" accept=".json,.jsonl,application/json,application/x-ndjson" hidden>
+          <input id="run-folder" type="file" webkitdirectory multiple hidden>
+          <button type="button" class="minor" id="load-data" aria-describedby="data-help">Cargar JSON</button>
+          <button type="button" class="minor" id="load-folder" aria-describedby="data-help">Abrir carpeta</button>
+        </div>
+      </div>
+      <p id="data-help">Abre una carpeta para cargar juntos su <code>rounds.jsonl</code> y sus <code>samples_*.png</code>.</p>
+      <p id="data-active" hidden>Registro activo <code id="data-name"></code></p>
+      <p id="import-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="round-control" aria-label="Selección de ronda" hidden>
+      <form class="round-number" id="round-form" novalidate>
+        <label for="round-input">Ronda</label>
+        <input id="round-input" type="number" min="1" max="6000" step="1" value="6000" inputmode="numeric">
+        <span class="round-total" id="round-total">de 6000</span>
+        <button type="submit" class="go-round">Ir</button>
+      </form>
+      <div class="timeline">
+        <label class="sr-only" for="round-range">Explorar las rondas del registro</label>
+        <input id="round-range" type="range" min="1" max="6000" step="1" value="6000">
+        <div class="checkpoints" id="checkpoints" aria-label="Saltar a un checkpoint"></div>
+      </div>
+      <p id="round-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="workbench" aria-label="Simulación paso a paso" hidden>
+      <nav class="steps" aria-label="Pasos de la ronda">
+        <div class="steps-header"><h2>La ronda</h2><span id="step-counter"></span></div>
+        <ol id="steps"></ol>
+        <div class="transport">
+          <button type="button" class="minor" id="previous">Anterior</button>
+          <button type="button" class="minor" id="play" aria-pressed="false">Reproducir</button>
+          <button type="button" class="primary" id="next">Siguiente</button>
+        </div>
+      </nav>
+
+      <div class="specimen">
+        <div class="specimen-header">
+          <h2>Visor de imágenes</h2>
+          <span class="checkpoint-label" id="sample-badge"></span>
+        </div>
+        <div class="monitors">
+          <figure>
+            <div class="screen"><canvas id="real-image" width="28" height="28" role="img" aria-label="Ejemplo guardado de una prenda real de Fashion-MNIST"></canvas></div>
+            <figcaption><span class="dot real-dot" aria-hidden="true"></span> Imagen real</figcaption>
+          </figure>
+          <figure>
+            <div class="screen"><canvas id="generated-image" width="28" height="28" role="img" aria-label="Ejemplo de una prenda generada"></canvas><span id="occlusion" aria-hidden="true" hidden></span></div>
+            <figcaption id="generated-caption"></figcaption>
+          </figure>
+        </div>
+        <div class="sample-controls">
+          <span id="sample-status">Ejemplo 1 de 8</span>
+          <div>
+            <button type="button" class="ghost" id="sample-previous" aria-label="Ejemplo anterior">Anterior</button>
+            <button type="button" class="ghost" id="sample-next" aria-label="Ejemplo siguiente">Siguiente</button>
+          </div>
+        </div>
+        <p class="sample-source" id="sample-note"></p>
+      </div>
+
+      <section class="explainer" aria-labelledby="step-title" data-family="gan">
+        <div class="step-model" id="step-model"></div>
+        <h2 id="step-title"></h2>
+        <p id="step-description"></p>
+        <dl class="evidence" id="step-evidence"></dl>
+      </section>
+    </section>
+
+    <section class="metrics" aria-labelledby="metrics-title" hidden>
+      <div class="metrics-heading"><h2 id="metrics-title">Registro de la ronda</h2><span id="metrics-round"></span></div>
+      <dl>
+        <div><dt>Exactitud balanceada</dt><dd id="accuracy"></dd></div>
+        <div><dt>Sintéticas aceptadas</dt><dd id="fooled"></dd></div>
+        <div><dt>Precisión de auditoría</dt><dd id="audit-precision"></dd></div>
+        <div><dt>Tiempo registrado</dt><dd id="duration"></dd></div>
+      </dl>
+    </section>
+
+    <footer>
+      <p>Las imágenes son muestras de <code>probe</code> guardadas durante el entrenamiento.</p>
+      <a id="source-link" href="https://github.com/Ezra3578/MachineLearning/tree/demoApp/Final_Project/demo-app" target="_blank" rel="noopener">Ver el código en GitHub</a>
+    </footer>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript>Activa JavaScript para recorrer la simulación.</noscript>
+  </main>
+</body>
+</html>

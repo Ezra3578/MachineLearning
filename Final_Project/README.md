@@ -11,6 +11,10 @@ The system learns to generate images, to tell them from real images and to prior
 
 The four documents that make up the report are in [`documents/`](documents/): [1. System design](documents/group3_1_system_design.pdf), [2. Experimental results and analysis](documents/group3_2_experimental_results.pdf), [3. Multi-agent analysis](documents/group3_3_multiagent_analysis.pdf) and [4. Domain integration and validation](documents/group3_4_domain_integration.pdf). All five PDFs are built from the same LaTeX sections, so they agree.
 
+## Interactive demo
+
+The browser demo follows each training round and loads the log and image mosaics of the selected run. [Run the demo locally](demo-app/README.md) or [open the hosted version](https://simulacion-ronda-dcgan.piledcove8.chatgpt.site/).
+
 ## Results
 
 - **Fashion-MNIST.** The balanced accuracy of the two DQN detectors rose from 50.6% to 61.5% between the first and the last 1,000 rounds. Late generators recovered part of the fooling rate against frozen detectors. The Fréchet distance rose from 2.065 for the initial W5 generator to 4.689 in the two-detector DQN condition. Audit precision also fell in that condition, from 32.4% to 27.5%.
