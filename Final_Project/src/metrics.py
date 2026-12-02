@@ -46,3 +46,8 @@ def frechet(real: Tensor, fake: Tensor) -> float:
     overlap = torch.linalg.eigvalsh((product + product.T) / 2).clamp_min(0).sqrt().sum()
     distance = (ma - mb).square().sum() + ca.trace() + cb.trace() - 2 * overlap
     return distance.clamp_min(0).item()
+
+
+def balanced_accuracy(real_logits: Tensor, fake_logits: Tensor) -> Tensor:
+    """Mean of the real acceptance and the synthetic rejection rates (logit >= 0 accepts)."""
+    return ((real_logits >= 0).float().mean() + (fake_logits < 0).float().mean()) / 2

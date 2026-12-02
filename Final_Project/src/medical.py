@@ -20,7 +20,7 @@ from .environment.data import Batch, load_domain
 from .evaluate import generator_from_checkpoint, model_scores
 from .metrics import clinical, roc
 from .runtime import device_name, select_device
-from .train import PROJECT_ROOT, REPO_ROOT
+from .runtime import PROJECT_ROOT, REPO_ROOT
 
 
 @torch.no_grad()

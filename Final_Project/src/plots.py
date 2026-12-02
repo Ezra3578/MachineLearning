@@ -1,4 +1,8 @@
-"""Render learning curves and detector cross-play from saved logs."""
+"""Debugging plots of one cross-play file and of raw round logs (PNG).
+
+The report does not use this module. Its figures come from analyze.py and
+game_analysis.py, which aggregate the nine runs and the three seeds.
+"""
 
 from __future__ import annotations
 

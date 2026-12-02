@@ -1,0 +1,1010 @@
+{
+  "examples": 1024,
+  "perturbations": [
+    "none",
+    "noise_0.1",
+    "noise_0.2",
+    "noise_0.4",
+    "blur_0.5",
+    "blur_1.0"
+  ],
+  "groups": {
+    "dqn-one": {
+      "42": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.74609375,
+            "fool_rate": 0.201171875,
+            "balanced_accuracy": 0.7724609375,
+            "auc": 0.8569555282592773
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.2509765625,
+            "balanced_accuracy": 0.67822265625,
+            "auc": 0.7643966674804688
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.2998046875,
+            "fool_rate": 0.078125,
+            "balanced_accuracy": 0.61083984375,
+            "auc": 0.6752557754516602
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2294921875,
+            "balanced_accuracy": 0.6669921875,
+            "auc": 0.7543058395385742
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.244140625,
+            "fool_rate": 0.1494140625,
+            "balanced_accuracy": 0.54736328125,
+            "auc": 0.5695858001708984
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.1962890625,
+            "balanced_accuracy": 0.65283203125,
+            "auc": 0.7421150207519531
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.3095703125,
+            "fool_rate": 0.2998046875,
+            "balanced_accuracy": 0.5048828125,
+            "auc": 0.5226764678955078
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.15234375,
+            "balanced_accuracy": 0.61474609375,
+            "auc": 0.7114953994750977
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.0546875,
+            "fool_rate": 0.0029296875,
+            "balanced_accuracy": 0.52587890625,
+            "auc": 0.7743568420410156
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.2001953125,
+            "balanced_accuracy": 0.66357421875,
+            "auc": 0.7533702850341797
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0078125,
+            "fool_rate": 0.0068359375,
+            "balanced_accuracy": 0.50048828125,
+            "auc": 0.5488452911376953
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.1591796875,
+            "balanced_accuracy": 0.59521484375,
+            "auc": 0.6891155242919922
+          }
+        }
+      },
+      "43": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.7265625,
+            "fool_rate": 0.2265625,
+            "balanced_accuracy": 0.75,
+            "auc": 0.8372964859008789
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.2734375,
+            "balanced_accuracy": 0.6669921875,
+            "auc": 0.738306999206543
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.20703125,
+            "fool_rate": 0.0166015625,
+            "balanced_accuracy": 0.59521484375,
+            "auc": 0.7364568710327148
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2548828125,
+            "balanced_accuracy": 0.654296875,
+            "auc": 0.7274646759033203
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.05078125,
+            "fool_rate": 0.0068359375,
+            "balanced_accuracy": 0.52197265625,
+            "auc": 0.5846548080444336
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.2294921875,
+            "balanced_accuracy": 0.63623046875,
+            "auc": 0.71490478515625
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.0546875,
+            "fool_rate": 0.0400390625,
+            "balanced_accuracy": 0.50732421875,
+            "auc": 0.5280094146728516
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.1884765625,
+            "balanced_accuracy": 0.5966796875,
+            "auc": 0.6865501403808594
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.07421875,
+            "fool_rate": 0.0,
+            "balanced_accuracy": 0.537109375,
+            "auc": 0.7736339569091797
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.2294921875,
+            "balanced_accuracy": 0.64892578125,
+            "auc": 0.7290916442871094
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0,
+            "fool_rate": 0.0,
+            "balanced_accuracy": 0.5,
+            "auc": 0.5778942108154297
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.1806640625,
+            "balanced_accuracy": 0.58447265625,
+            "auc": 0.6697559356689453
+          }
+        }
+      },
+      "44": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.666015625,
+            "fool_rate": 0.1416015625,
+            "balanced_accuracy": 0.76220703125,
+            "auc": 0.8505449295043945
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.2275390625,
+            "balanced_accuracy": 0.68994140625,
+            "auc": 0.7766437530517578
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.2548828125,
+            "fool_rate": 0.0615234375,
+            "balanced_accuracy": 0.5966796875,
+            "auc": 0.6616277694702148
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2060546875,
+            "balanced_accuracy": 0.6787109375,
+            "auc": 0.7680997848510742
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.0810546875,
+            "fool_rate": 0.03125,
+            "balanced_accuracy": 0.52490234375,
+            "auc": 0.5312089920043945
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.177734375,
+            "balanced_accuracy": 0.662109375,
+            "auc": 0.7579832077026367
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.017578125,
+            "fool_rate": 0.0205078125,
+            "balanced_accuracy": 0.49853515625,
+            "auc": 0.505340576171875
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.1240234375,
+            "balanced_accuracy": 0.62890625,
+            "auc": 0.7324414253234863
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.0712890625,
+            "fool_rate": 0.005859375,
+            "balanced_accuracy": 0.53271484375,
+            "auc": 0.7838935852050781
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.18359375,
+            "balanced_accuracy": 0.671875,
+            "auc": 0.7682952880859375
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0107421875,
+            "fool_rate": 0.0078125,
+            "balanced_accuracy": 0.50146484375,
+            "auc": 0.5543041229248047
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.140625,
+            "balanced_accuracy": 0.6044921875,
+            "auc": 0.7162418365478516
+          }
+        }
+      }
+    },
+    "dqn-two": {
+      "42": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.666015625,
+            "fool_rate": 0.333984375,
+            "balanced_accuracy": 0.666015625,
+            "auc": 0.7381429672241211
+          },
+          "vanilla": {
+            "real_acceptance": 0.548828125,
+            "fool_rate": 0.4140625,
+            "balanced_accuracy": 0.5673828125,
+            "auc": 0.609133243560791
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.2294921875,
+            "balanced_accuracy": 0.68896484375,
+            "auc": 0.7777619361877441
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.2177734375,
+            "fool_rate": 0.1337890625,
+            "balanced_accuracy": 0.5419921875,
+            "auc": 0.5945038795471191
+          },
+          "vanilla": {
+            "real_acceptance": 0.5400390625,
+            "fool_rate": 0.4072265625,
+            "balanced_accuracy": 0.56640625,
+            "auc": 0.6011219024658203
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2099609375,
+            "balanced_accuracy": 0.6767578125,
+            "auc": 0.769984245300293
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.1806640625,
+            "fool_rate": 0.171875,
+            "balanced_accuracy": 0.50439453125,
+            "auc": 0.5241146087646484
+          },
+          "vanilla": {
+            "real_acceptance": 0.53125,
+            "fool_rate": 0.4189453125,
+            "balanced_accuracy": 0.55615234375,
+            "auc": 0.5870237350463867
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.1826171875,
+            "balanced_accuracy": 0.65966796875,
+            "auc": 0.7605390548706055
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.1767578125,
+            "fool_rate": 0.2197265625,
+            "balanced_accuracy": 0.478515625,
+            "auc": 0.48984336853027344
+          },
+          "vanilla": {
+            "real_acceptance": 0.58984375,
+            "fool_rate": 0.525390625,
+            "balanced_accuracy": 0.5322265625,
+            "auc": 0.5643510818481445
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.1259765625,
+            "balanced_accuracy": 0.6279296875,
+            "auc": 0.7397022247314453
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.1591796875,
+            "fool_rate": 0.0693359375,
+            "balanced_accuracy": 0.544921875,
+            "auc": 0.6641931533813477
+          },
+          "vanilla": {
+            "real_acceptance": 0.4052734375,
+            "fool_rate": 0.30078125,
+            "balanced_accuracy": 0.55224609375,
+            "auc": 0.5862388610839844
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.1904296875,
+            "balanced_accuracy": 0.66845703125,
+            "auc": 0.7679481506347656
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.1357421875,
+            "fool_rate": 0.1953125,
+            "balanced_accuracy": 0.47021484375,
+            "auc": 0.48168468475341797
+          },
+          "vanilla": {
+            "real_acceptance": 0.1650390625,
+            "fool_rate": 0.158203125,
+            "balanced_accuracy": 0.50341796875,
+            "auc": 0.4917125701904297
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.1455078125,
+            "balanced_accuracy": 0.60205078125,
+            "auc": 0.7163028717041016
+          }
+        }
+      },
+      "43": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.5302734375,
+            "fool_rate": 0.15625,
+            "balanced_accuracy": 0.68701171875,
+            "auc": 0.7929325103759766
+          },
+          "vanilla": {
+            "real_acceptance": 0.5732421875,
+            "fool_rate": 0.4482421875,
+            "balanced_accuracy": 0.5625,
+            "auc": 0.5997304916381836
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.2705078125,
+            "balanced_accuracy": 0.66845703125,
+            "auc": 0.7395668029785156
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.181640625,
+            "fool_rate": 0.0439453125,
+            "balanced_accuracy": 0.56884765625,
+            "auc": 0.6750679016113281
+          },
+          "vanilla": {
+            "real_acceptance": 0.556640625,
+            "fool_rate": 0.4326171875,
+            "balanced_accuracy": 0.56201171875,
+            "auc": 0.5917453765869141
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.25,
+            "balanced_accuracy": 0.65673828125,
+            "auc": 0.7288541793823242
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.078125,
+            "fool_rate": 0.02734375,
+            "balanced_accuracy": 0.525390625,
+            "auc": 0.5504951477050781
+          },
+          "vanilla": {
+            "real_acceptance": 0.5517578125,
+            "fool_rate": 0.4384765625,
+            "balanced_accuracy": 0.556640625,
+            "auc": 0.5799045562744141
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.2197265625,
+            "balanced_accuracy": 0.64111328125,
+            "auc": 0.7163658142089844
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.1435546875,
+            "fool_rate": 0.1083984375,
+            "balanced_accuracy": 0.517578125,
+            "auc": 0.5080633163452148
+          },
+          "vanilla": {
+            "real_acceptance": 0.6025390625,
+            "fool_rate": 0.517578125,
+            "balanced_accuracy": 0.54248046875,
+            "auc": 0.5550994873046875
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.166015625,
+            "balanced_accuracy": 0.60791015625,
+            "auc": 0.6919817924499512
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.08203125,
+            "fool_rate": 0.017578125,
+            "balanced_accuracy": 0.5322265625,
+            "auc": 0.7180776596069336
+          },
+          "vanilla": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.4267578125,
+            "balanced_accuracy": 0.55029296875,
+            "auc": 0.5817985534667969
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.2099609375,
+            "balanced_accuracy": 0.65869140625,
+            "auc": 0.7374992370605469
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0244140625,
+            "fool_rate": 0.009765625,
+            "balanced_accuracy": 0.50732421875,
+            "auc": 0.5778522491455078
+          },
+          "vanilla": {
+            "real_acceptance": 0.484375,
+            "fool_rate": 0.46875,
+            "balanced_accuracy": 0.5078125,
+            "auc": 0.514984130859375
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.1484375,
+            "balanced_accuracy": 0.6005859375,
+            "auc": 0.6871147155761719
+          }
+        }
+      },
+      "44": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.9677734375,
+            "fool_rate": 0.8564453125,
+            "balanced_accuracy": 0.5556640625,
+            "auc": 0.7587547302246094
+          },
+          "vanilla": {
+            "real_acceptance": 0.5869140625,
+            "fool_rate": 0.3662109375,
+            "balanced_accuracy": 0.6103515625,
+            "auc": 0.6474809646606445
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.263671875,
+            "balanced_accuracy": 0.671875,
+            "auc": 0.7444620132446289
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.8515625,
+            "fool_rate": 0.7021484375,
+            "balanced_accuracy": 0.57470703125,
+            "auc": 0.6665964126586914
+          },
+          "vanilla": {
+            "real_acceptance": 0.5576171875,
+            "fool_rate": 0.359375,
+            "balanced_accuracy": 0.59912109375,
+            "auc": 0.6392126083374023
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2421875,
+            "balanced_accuracy": 0.66064453125,
+            "auc": 0.7337722778320312
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.5751953125,
+            "fool_rate": 0.4619140625,
+            "balanced_accuracy": 0.556640625,
+            "auc": 0.5964336395263672
+          },
+          "vanilla": {
+            "real_acceptance": 0.53125,
+            "fool_rate": 0.3623046875,
+            "balanced_accuracy": 0.58447265625,
+            "auc": 0.6219911575317383
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.2099609375,
+            "balanced_accuracy": 0.64599609375,
+            "auc": 0.7208347320556641
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.7109375,
+            "fool_rate": 0.6796875,
+            "balanced_accuracy": 0.515625,
+            "auc": 0.5272340774536133
+          },
+          "vanilla": {
+            "real_acceptance": 0.5595703125,
+            "fool_rate": 0.466796875,
+            "balanced_accuracy": 0.54638671875,
+            "auc": 0.5750923156738281
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.1611328125,
+            "balanced_accuracy": 0.6103515625,
+            "auc": 0.6882343292236328
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.3115234375,
+            "fool_rate": 0.041015625,
+            "balanced_accuracy": 0.63525390625,
+            "auc": 0.7803492546081543
+          },
+          "vanilla": {
+            "real_acceptance": 0.4619140625,
+            "fool_rate": 0.291015625,
+            "balanced_accuracy": 0.58544921875,
+            "auc": 0.625971794128418
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.2177734375,
+            "balanced_accuracy": 0.65478515625,
+            "auc": 0.7278256416320801
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0166015625,
+            "fool_rate": 0.0068359375,
+            "balanced_accuracy": 0.5048828125,
+            "auc": 0.5340709686279297
+          },
+          "vanilla": {
+            "real_acceptance": 0.2998046875,
+            "fool_rate": 0.1982421875,
+            "balanced_accuracy": 0.55078125,
+            "auc": 0.557194709777832
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.1669921875,
+            "balanced_accuracy": 0.59130859375,
+            "auc": 0.6684823036193848
+          }
+        }
+      }
+    },
+    "fixed-two": {
+      "42": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.8603515625,
+            "fool_rate": 0.5205078125,
+            "balanced_accuracy": 0.669921875,
+            "auc": 0.7836132049560547
+          },
+          "vanilla": {
+            "real_acceptance": 0.654296875,
+            "fool_rate": 0.5107421875,
+            "balanced_accuracy": 0.57177734375,
+            "auc": 0.5855617523193359
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.302734375,
+            "balanced_accuracy": 0.65234375,
+            "auc": 0.7173209190368652
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.3984375,
+            "fool_rate": 0.201171875,
+            "balanced_accuracy": 0.5986328125,
+            "auc": 0.6530237197875977
+          },
+          "vanilla": {
+            "real_acceptance": 0.6455078125,
+            "fool_rate": 0.5048828125,
+            "balanced_accuracy": 0.5703125,
+            "auc": 0.5789079666137695
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.2744140625,
+            "balanced_accuracy": 0.64453125,
+            "auc": 0.7058439254760742
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.3603515625,
+            "fool_rate": 0.220703125,
+            "balanced_accuracy": 0.56982421875,
+            "auc": 0.5818920135498047
+          },
+          "vanilla": {
+            "real_acceptance": 0.6650390625,
+            "fool_rate": 0.5654296875,
+            "balanced_accuracy": 0.5498046875,
+            "auc": 0.5665464401245117
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.232421875,
+            "balanced_accuracy": 0.634765625,
+            "auc": 0.6918296813964844
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.564453125,
+            "fool_rate": 0.5126953125,
+            "balanced_accuracy": 0.52587890625,
+            "auc": 0.545964241027832
+          },
+          "vanilla": {
+            "real_acceptance": 0.7939453125,
+            "fool_rate": 0.75390625,
+            "balanced_accuracy": 0.52001953125,
+            "auc": 0.5256433486938477
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.18359375,
+            "balanced_accuracy": 0.59912109375,
+            "auc": 0.651634693145752
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.1982421875,
+            "fool_rate": 0.044921875,
+            "balanced_accuracy": 0.57666015625,
+            "auc": 0.7147159576416016
+          },
+          "vanilla": {
+            "real_acceptance": 0.533203125,
+            "fool_rate": 0.40234375,
+            "balanced_accuracy": 0.5654296875,
+            "auc": 0.5830602645874023
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.26171875,
+            "balanced_accuracy": 0.6328125,
+            "auc": 0.6933403015136719
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0869140625,
+            "fool_rate": 0.0537109375,
+            "balanced_accuracy": 0.5166015625,
+            "auc": 0.5025796890258789
+          },
+          "vanilla": {
+            "real_acceptance": 0.2548828125,
+            "fool_rate": 0.1748046875,
+            "balanced_accuracy": 0.5400390625,
+            "auc": 0.5642967224121094
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.2041015625,
+            "balanced_accuracy": 0.57275390625,
+            "auc": 0.6236586570739746
+          }
+        }
+      },
+      "43": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.4833984375,
+            "fool_rate": 0.162109375,
+            "balanced_accuracy": 0.66064453125,
+            "auc": 0.7502937316894531
+          },
+          "vanilla": {
+            "real_acceptance": 0.5263671875,
+            "fool_rate": 0.478515625,
+            "balanced_accuracy": 0.52392578125,
+            "auc": 0.5343790054321289
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.3486328125,
+            "balanced_accuracy": 0.62939453125,
+            "auc": 0.700439453125
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.193359375,
+            "fool_rate": 0.0771484375,
+            "balanced_accuracy": 0.55810546875,
+            "auc": 0.6342382431030273
+          },
+          "vanilla": {
+            "real_acceptance": 0.529296875,
+            "fool_rate": 0.486328125,
+            "balanced_accuracy": 0.521484375,
+            "auc": 0.5325460433959961
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.3232421875,
+            "balanced_accuracy": 0.6201171875,
+            "auc": 0.6884593963623047
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.1845703125,
+            "fool_rate": 0.1171875,
+            "balanced_accuracy": 0.53369140625,
+            "auc": 0.5480308532714844
+          },
+          "vanilla": {
+            "real_acceptance": 0.552734375,
+            "fool_rate": 0.513671875,
+            "balanced_accuracy": 0.51953125,
+            "auc": 0.5285024642944336
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.2958984375,
+            "balanced_accuracy": 0.60302734375,
+            "auc": 0.6746816635131836
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.4287109375,
+            "fool_rate": 0.38671875,
+            "balanced_accuracy": 0.52099609375,
+            "auc": 0.5181312561035156
+          },
+          "vanilla": {
+            "real_acceptance": 0.673828125,
+            "fool_rate": 0.6689453125,
+            "balanced_accuracy": 0.50244140625,
+            "auc": 0.5166769027709961
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.224609375,
+            "balanced_accuracy": 0.57861328125,
+            "auc": 0.6442451477050781
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.048828125,
+            "fool_rate": 0.0166015625,
+            "balanced_accuracy": 0.51611328125,
+            "auc": 0.6184120178222656
+          },
+          "vanilla": {
+            "real_acceptance": 0.4140625,
+            "fool_rate": 0.3662109375,
+            "balanced_accuracy": 0.52392578125,
+            "auc": 0.5451030731201172
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.296875,
+            "balanced_accuracy": 0.615234375,
+            "auc": 0.6826190948486328
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.0166015625,
+            "fool_rate": 0.0166015625,
+            "balanced_accuracy": 0.5,
+            "auc": 0.5009450912475586
+          },
+          "vanilla": {
+            "real_acceptance": 0.2685546875,
+            "fool_rate": 0.2373046875,
+            "balanced_accuracy": 0.515625,
+            "auc": 0.5315303802490234
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.2314453125,
+            "balanced_accuracy": 0.55908203125,
+            "auc": 0.6144118309020996
+          }
+        }
+      },
+      "44": {
+        "none": {
+          "smallcnn": {
+            "real_acceptance": 0.642578125,
+            "fool_rate": 0.2626953125,
+            "balanced_accuracy": 0.68994140625,
+            "auc": 0.7528715133666992
+          },
+          "vanilla": {
+            "real_acceptance": 0.541015625,
+            "fool_rate": 0.34375,
+            "balanced_accuracy": 0.5986328125,
+            "auc": 0.6329374313354492
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.607421875,
+            "fool_rate": 0.27734375,
+            "balanced_accuracy": 0.6650390625,
+            "auc": 0.7381095886230469
+          }
+        },
+        "noise_0.1": {
+          "smallcnn": {
+            "real_acceptance": 0.3095703125,
+            "fool_rate": 0.1240234375,
+            "balanced_accuracy": 0.5927734375,
+            "auc": 0.6315784454345703
+          },
+          "vanilla": {
+            "real_acceptance": 0.537109375,
+            "fool_rate": 0.359375,
+            "balanced_accuracy": 0.5888671875,
+            "auc": 0.6228322982788086
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.5634765625,
+            "fool_rate": 0.255859375,
+            "balanced_accuracy": 0.65380859375,
+            "auc": 0.7282323837280273
+          }
+        },
+        "noise_0.2": {
+          "smallcnn": {
+            "real_acceptance": 0.2119140625,
+            "fool_rate": 0.12890625,
+            "balanced_accuracy": 0.54150390625,
+            "auc": 0.5529899597167969
+          },
+          "vanilla": {
+            "real_acceptance": 0.544921875,
+            "fool_rate": 0.3837890625,
+            "balanced_accuracy": 0.58056640625,
+            "auc": 0.6039896011352539
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.501953125,
+            "fool_rate": 0.240234375,
+            "balanced_accuracy": 0.630859375,
+            "auc": 0.7164812088012695
+          }
+        },
+        "noise_0.4": {
+          "smallcnn": {
+            "real_acceptance": 0.1357421875,
+            "fool_rate": 0.130859375,
+            "balanced_accuracy": 0.50244140625,
+            "auc": 0.5096597671508789
+          },
+          "vanilla": {
+            "real_acceptance": 0.61328125,
+            "fool_rate": 0.513671875,
+            "balanced_accuracy": 0.5498046875,
+            "auc": 0.5709142684936523
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.3818359375,
+            "fool_rate": 0.1787109375,
+            "balanced_accuracy": 0.6015625,
+            "auc": 0.6880483627319336
+          }
+        },
+        "blur_0.5": {
+          "smallcnn": {
+            "real_acceptance": 0.033203125,
+            "fool_rate": 0.0009765625,
+            "balanced_accuracy": 0.51611328125,
+            "auc": 0.7452688217163086
+          },
+          "vanilla": {
+            "real_acceptance": 0.3232421875,
+            "fool_rate": 0.1708984375,
+            "balanced_accuracy": 0.576171875,
+            "auc": 0.6136627197265625
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.52734375,
+            "fool_rate": 0.2451171875,
+            "balanced_accuracy": 0.64111328125,
+            "auc": 0.719904899597168
+          }
+        },
+        "blur_1.0": {
+          "smallcnn": {
+            "real_acceptance": 0.001953125,
+            "fool_rate": 0.0,
+            "balanced_accuracy": 0.5009765625,
+            "auc": 0.5692996978759766
+          },
+          "vanilla": {
+            "real_acceptance": 0.07421875,
+            "fool_rate": 0.0625,
+            "balanced_accuracy": 0.505859375,
+            "auc": 0.5478134155273438
+          },
+          "reserved_w5_critic": {
+            "real_acceptance": 0.349609375,
+            "fool_rate": 0.2021484375,
+            "balanced_accuracy": 0.57373046875,
+            "auc": 0.6583929061889648
+          }
+        }
+      }
+    }
+  },
+  "device": "cpu"
+}

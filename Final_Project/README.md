@@ -65,9 +65,49 @@ Repite las evaluaciones con los modelos guardados o genera todas las corridas en
 ## Prueba de integración y reanudación
 
 ```powershell
-& $python -m Final_Project.src.train --mode smoke --rounds 8 --out-dir Final_Project/output/check-repro
 & $python -m Final_Project.src.train --device cpu --mode dqn --rounds 12 --checkpoint-every 12 --out-dir Final_Project/output/pilot-repro
 & $python -m Final_Project.src.train --device cpu --mode dqn --rounds 24 --resume Final_Project/output/pilot-repro/checkpoint_00000012.pt
 ```
 
-`--rounds` indica el total acumulado al reanudar. Usa el último checkpoint de la corrida y el mismo backend. La prueba `smoke` usa componentes congelados de los talleres para revisar el flujo. Las corridas de entrenamiento reservan un 10 % interno para recompensas. Las particiones oficiales de validación y prueba quedan fuera de las actualizaciones del juego. Consulta la sección de implementación del informe para ver las recompensas, los hiperparámetros y el orden de las actualizaciones.
+`--rounds` indica el total acumulado al reanudar. Usa el último checkpoint de la corrida y el mismo backend. Con la misma semilla, la corrida reanudada escribe el mismo log que una corrida de 24 rondas sin interrupción (lo comprueba `pytest`). El antiguo modo `smoke` y `environment/fashion.py` se retiraron: el flujo de integración usa ahora el mismo `Game` que el entrenamiento. Las corridas de entrenamiento reservan un 10 % interno para recompensas.
+
+## Pruebas automáticas
+
+```powershell
+& $python -m pip install -r Final_Project/requirements-dev.txt
+& $python -m pytest Final_Project            # rápidas, en CPU (menos de un minuto)
+& $python -m pytest Final_Project -m slow    # reconstruye todos los agregados guardados y compara el hash de metrics.json
+```
+
+Las pruebas comprueban el enmascarado de acciones ilegales en Double DQN, `roc` y `frechet` con valores conocidos, una partida corta de cada condición (1, 2 y 4 detectores, clásico, clásico normalizado, sin GAN y agenda fija), el ida y vuelta de un checkpoint y de `rounds.jsonl`, la reanudación de 12 a 24 rondas, el cruce con cuatro detectores, la línea base W1 y los equilibrios de juegos con solución conocida. Necesitan los datos de Fashion-MNIST de W1 y W2 y los checkpoints de W2 y W5; sin ellos esas pruebas se omiten.
+
+## Código por módulo
+
+| Módulo | Contenido |
+|---|---|
+| `src/agents/roles.py` | Los tres agentes (generador, detector, evaluador) con `perceive`, `act` y `learn`. |
+| `src/agents/models.py` | Detectores (SmallCNN, strided de W5, MLP, residual y logístico con o sin estandarización), generador y autoencoder. |
+| `src/agents/policy.py` | Double DQN con buffer de repetición. |
+| `src/environment/learning.py` | `Game`: orden de la ronda, flujos aleatorios y checkpoints. |
+| `src/train.py`, `src/learning_run.py` | Línea de comandos, entrenamiento y reanudación (`--detectors 1\|2\|4`, `--detector neural\|classical\|classical-scaled`). |
+| `src/evaluate.py`, `src/medical.py` | Evaluación offline en Fashion-MNIST y experimento médico. |
+| `src/baseline_w1.py` | Línea base de W1 con scikit-learn (logística, bosque aleatorio y boosting) sobre 7 rasgos y sobre píxeles con PCA. |
+| `src/offline_probes.py`, `src/game_analysis.py` | Q-valores y robustez de los checkpoints guardados; juego empírico (Nash, explotabilidad, Pareto), calidad en el tiempo y dinámica del juego médico. |
+| `src/analyze.py`, `src/report_tables.py` | Agregados, figuras, `metrics.json` y tablas LaTeX. |
+| `src/plots.py` | Gráficas de depuración que el informe no usa. |
+
+## Experimentos añadidos (etapa `extended`)
+
+`reproduce.ps1 -Stage extended` entrena y evalúa los experimentos E1 a E3 del plan (cuatro detectores, juego médico con las semillas 43 y 44, detector clásico normalizado) y, con `-IncludeE4`, las semillas 45 a 47 de `dqn-two` y `fixed-two`. Escribe en `results/runs` y rechaza las carpetas que ya existen. También ejecuta, en CPU, la línea base de W1, la calidad de cada checkpoint, los Q-valores y la robustez. Luego reagrega: `analyze` solo añade `scaling`, `six_seeds`, `medical_generators`, `ablations_extended`, `game_analysis` y `baseline_w1` a `metrics.json` cuando existen sus corridas.
+
+```powershell
+& .\Final_Project\reproduce.ps1 -Python $python -Stage extended -Output Final_Project/output/extended
+```
+
+## Construir el informe y los cuatro documentos
+
+```powershell
+& .\Final_Project\build_report.ps1 -All
+```
+
+Compila el informe final y, desde las mismas secciones, los documentos 1 a 4 (`Final_Project/documents/`). Falla si algún PDF queda fuera del rango de páginas de la guía o si hay referencias sin resolver. Las particiones oficiales de validación y prueba quedan fuera de las actualizaciones del juego. Consulta la sección de implementación del informe para ver las recompensas, los hiperparámetros y el orden de las actualizaciones.

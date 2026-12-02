@@ -12,7 +12,7 @@ from torch import Tensor
 
 from Workshop_2.src.data import load_fashion_mnist
 
-from .fashion import SPLIT_SEED, SPLITS_PATH
+from .config import SPLIT_SEED, SPLITS_PATH
 
 
 @dataclass(frozen=True)

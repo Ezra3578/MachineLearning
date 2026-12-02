@@ -1,0 +1,1209 @@
+{
+  "dataset": "fashion",
+  "split": "test",
+  "seed": 42,
+  "examples": 1024,
+  "device": "cpu",
+  "hip": null,
+  "real_acceptance": {
+    "dqn-two-42/checkpoint_00001000/smallcnn": 0.9736328125,
+    "dqn-two-42/checkpoint_00001000/vanilla": 0.6884765625,
+    "dqn-two-42/checkpoint_00002000/smallcnn": 0.1943359375,
+    "dqn-two-42/checkpoint_00002000/vanilla": 0.4072265625,
+    "dqn-two-42/checkpoint_00003000/smallcnn": 0.236328125,
+    "dqn-two-42/checkpoint_00003000/vanilla": 0.6552734375,
+    "dqn-two-42/checkpoint_00004000/smallcnn": 0.1044921875,
+    "dqn-two-42/checkpoint_00004000/vanilla": 0.5595703125,
+    "dqn-two-42/checkpoint_00005000/smallcnn": 0.65625,
+    "dqn-two-42/checkpoint_00005000/vanilla": 0.66015625,
+    "dqn-two-42/checkpoint_00006000/smallcnn": 0.666015625,
+    "dqn-two-42/checkpoint_00006000/vanilla": 0.548828125,
+    "reserved_w5_critic": 0.607421875
+  },
+  "cross_play": [
+    {
+      "generator": "warm_start_w5",
+      "round": 0,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9619140625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6953125,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.0966796875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.3603515625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.099609375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.6552734375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.041015625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5400390625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.216796875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.6259765625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.2099609375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.521484375,
+        "reserved_w5_critic": 0.443359375
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.505859375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.49658203125,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.548828125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5234375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.568359375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.53173828125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.509765625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.7197265625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.51708984375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.72802734375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.513671875,
+        "reserved_w5_critic": 0.58203125
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.5547628402709961,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.49628639221191406,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.6170463562011719,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5282669067382812,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.6123580932617188,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.4999809265136719,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.6693792343139648,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.4969511032104492,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.8000965118408203,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5203189849853516,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8073644638061523,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.5165834426879883,
+        "reserved_w5_critic": 0.6157979965209961
+      },
+      "training_actions": {},
+      "ffd": 2.04943678817844,
+      "predicted_class_counts": [
+        76,
+        111,
+        74,
+        123,
+        113,
+        123,
+        109,
+        80,
+        113,
+        102
+      ],
+      "feature_spread": 0.5312318801879883
+    },
+    {
+      "generator": "warm_start_w5",
+      "round": 0,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9306640625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6650390625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.16796875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.2890625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.1982421875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5986328125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.099609375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.421875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.38671875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5849609375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.1240234375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.37890625,
+        "reserved_w5_critic": 0.4677734375
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.521484375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.51171875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.51318359375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.55908203125,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.51904296875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5283203125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.50244140625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.56884765625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.634765625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.53759765625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.77099609375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.5849609375,
+        "reserved_w5_critic": 0.56982421875
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.6516218185424805,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5333385467529297,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5235147476196289,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5559730529785156,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5037908554077148,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5549173355102539,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.5236120223999023,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5728387832641602,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.6761064529418945,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5523958206176758,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8546133041381836,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6192684173583984,
+        "reserved_w5_critic": 0.6082839965820312
+      },
+      "training_actions": {},
+      "ffd": 2.3044710342245054,
+      "predicted_class_counts": [
+        76,
+        93,
+        102,
+        141,
+        102,
+        102,
+        99,
+        84,
+        113,
+        112
+      ],
+      "feature_spread": 0.5276103019714355
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00001000",
+      "round": 1000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9384765625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.7529296875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.13671875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.33984375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.1787109375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.673828125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.0625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.4599609375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.2841796875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5869140625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.0947265625,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.3447265625,
+        "reserved_w5_critic": 0.2822265625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.517578125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.4677734375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.52880859375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.53369140625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.52880859375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.49072265625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.52099609375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5498046875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.68603515625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.53662109375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.78564453125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.60205078125,
+        "reserved_w5_critic": 0.66259765625
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.6186456680297852,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.43871402740478516,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5560245513916016,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5328464508056641,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.515106201171875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.46921539306640625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.6294670104980469,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5481357574462891,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.7538585662841797,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.563176155090332,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8851547241210938,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6382465362548828,
+        "reserved_w5_critic": 0.7290887832641602
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 528,
+          "replay": 472
+        },
+        "vanilla": {
+          "current": 640,
+          "replay": 360
+        },
+        "evaluator": {
+          "uniform": 141,
+          "highest_error": 859
+        },
+        "generator": {
+          "normal": 772,
+          "clipped": 228
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.42578125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.570666299668474,
+      "predicted_class_counts": [
+        103,
+        100,
+        103,
+        121,
+        76,
+        82,
+        114,
+        67,
+        113,
+        145
+      ],
+      "feature_spread": 0.48296740651130676
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00001000",
+      "round": 1000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.904296875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.7177734375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.2138671875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.2890625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.291015625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.60546875,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.142578125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.34375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.4638671875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5546875,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.0498046875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.2373046875,
+        "reserved_w5_critic": 0.2958984375
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.53466796875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.4853515625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.490234375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.55908203125,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.47265625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.52490234375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.48095703125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.60791015625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.59619140625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.552734375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.80810546875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.65576171875,
+        "reserved_w5_critic": 0.65576171875
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.7065353393554688,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.47814369201660156,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.4574880599975586,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5540409088134766,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.41461849212646484,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.523594856262207,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.4899730682373047,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.6325006484985352,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.62957763671875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5840187072753906,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.9128761291503906,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.7150945663452148,
+        "reserved_w5_critic": 0.7103390693664551
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 528,
+          "replay": 472
+        },
+        "vanilla": {
+          "current": 640,
+          "replay": 360
+        },
+        "evaluator": {
+          "uniform": 141,
+          "highest_error": 859
+        },
+        "generator": {
+          "normal": 772,
+          "clipped": 228
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.48828125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 5.766463242549364,
+      "predicted_class_counts": [
+        111,
+        82,
+        122,
+        146,
+        67,
+        63,
+        104,
+        69,
+        111,
+        149
+      ],
+      "feature_spread": 0.4735167622566223
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00002000",
+      "round": 2000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9892578125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.70703125,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.03125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.3759765625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.0185546875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.580078125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.005859375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.41796875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.0556640625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.64453125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.08203125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.5537109375,
+        "reserved_w5_critic": 0.3515625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.4921875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.49072265625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.58154296875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.515625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.60888671875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.53759765625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.54931640625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.57080078125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.80029296875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5078125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7919921875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.49755859375,
+        "reserved_w5_critic": 0.6279296875
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.4550161361694336,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.4951009750366211,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.710301399230957,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5102291107177734,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.8029155731201172,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5673809051513672,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.8253583908081055,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5799407958984375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.9206161499023438,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5144147872924805,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.9049911499023438,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.4920978546142578,
+        "reserved_w5_critic": 0.7005414962768555
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 998,
+          "replay": 1002
+        },
+        "vanilla": {
+          "current": 1216,
+          "replay": 784
+        },
+        "evaluator": {
+          "uniform": 263,
+          "highest_error": 1737
+        },
+        "generator": {
+          "normal": 1461,
+          "clipped": 539
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.23828125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.687642438125749,
+      "predicted_class_counts": [
+        85,
+        121,
+        88,
+        93,
+        69,
+        162,
+        135,
+        76,
+        112,
+        83
+      ],
+      "feature_spread": 0.48609310388565063
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00002000",
+      "round": 2000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.970703125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6708984375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.08984375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.318359375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.041015625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5224609375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.017578125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.3466796875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.1416015625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.6494140625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.048828125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.4443359375,
+        "reserved_w5_critic": 0.376953125
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.50146484375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5087890625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.55224609375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.54443359375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.59765625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.56640625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.54345703125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.6064453125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.75732421875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.50537109375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.80859375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.55224609375,
+        "reserved_w5_critic": 0.615234375
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.5586357116699219,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5306310653686523,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.6320247650146484,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.537994384765625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.7209510803222656,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.6106185913085938,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.7263383865356445,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.6384763717651367,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.8542194366455078,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5265703201293945,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.9311342239379883,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.5730905532836914,
+        "reserved_w5_critic": 0.6763916015625
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 998,
+          "replay": 1002
+        },
+        "vanilla": {
+          "current": 1216,
+          "replay": 784
+        },
+        "evaluator": {
+          "uniform": 263,
+          "highest_error": 1737
+        },
+        "generator": {
+          "normal": 1461,
+          "clipped": 539
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.26953125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.354907022534107,
+      "predicted_class_counts": [
+        75,
+        115,
+        102,
+        103,
+        72,
+        139,
+        131,
+        94,
+        108,
+        85
+      ],
+      "feature_spread": 0.4905140995979309
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00003000",
+      "round": 3000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9755859375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.72265625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.171875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.4072265625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.16796875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.689453125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.037109375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.3251953125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.2978515625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5615234375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.076171875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.2734375,
+        "reserved_w5_critic": 0.244140625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.4990234375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.48291015625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.51123046875,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5341796875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.48291015625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.53369140625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.6171875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.67919921875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.54931640625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.794921875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6376953125,
+        "reserved_w5_critic": 0.681640625
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.5362253189086914,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.4930105209350586,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5037240982055664,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.4896059036254883,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5201778411865234,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.49840450286865234,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.628448486328125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.6516199111938477,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.7430715560913086,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5856409072875977,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8982553482055664,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6902298927307129,
+        "reserved_w5_critic": 0.7503700256347656
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 1499,
+          "replay": 1501
+        },
+        "vanilla": {
+          "current": 1720,
+          "replay": 1280
+        },
+        "evaluator": {
+          "uniform": 440,
+          "highest_error": 2560
+        },
+        "generator": {
+          "normal": 1911,
+          "clipped": 1089
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.41796875,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.0736990414084175,
+      "predicted_class_counts": [
+        92,
+        125,
+        68,
+        122,
+        104,
+        84,
+        154,
+        66,
+        101,
+        108
+      ],
+      "feature_spread": 0.4941263198852539
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00003000",
+      "round": 3000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.951171875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6806640625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.2412109375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.3232421875,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.2705078125,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.6044921875,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.087890625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.26953125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.4345703125,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.521484375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.0302734375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.189453125,
+        "reserved_w5_critic": 0.291015625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.51123046875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.50390625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.4765625,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5419921875,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.48291015625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.525390625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.50830078125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.64501953125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.61083984375,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5693359375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.81787109375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6796875,
+        "reserved_w5_critic": 0.658203125
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.6383957862854004,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.535670280456543,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.42775487899780273,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.524510383605957,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.4326906204223633,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5622472763061523,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.48372650146484375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.7058000564575195,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.650545597076416,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.6068830490112305,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.9297914505004883,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.7498273849487305,
+        "reserved_w5_critic": 0.7159280776977539
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 1499,
+          "replay": 1501
+        },
+        "vanilla": {
+          "current": 1720,
+          "replay": 1280
+        },
+        "evaluator": {
+          "uniform": 440,
+          "highest_error": 2560
+        },
+        "generator": {
+          "normal": 1911,
+          "clipped": 1089
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.4453125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 5.431458660501221,
+      "predicted_class_counts": [
+        99,
+        127,
+        87,
+        128,
+        83,
+        86,
+        165,
+        63,
+        86,
+        100
+      ],
+      "feature_spread": 0.48352712392807007
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00004000",
+      "round": 4000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.970703125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6884765625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.142578125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.3427734375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.1279296875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.6396484375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.046875,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.525390625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.1513671875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.51953125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.099609375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.306640625,
+        "reserved_w5_critic": 0.310546875
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.50146484375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.52587890625,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5322265625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.55419921875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5078125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.52880859375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.51708984375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.75244140625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5703125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.783203125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.62109375,
+        "reserved_w5_critic": 0.6484375
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.5333538055419922,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.504460334777832,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5433144569396973,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5413761138916016,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5736169815063477,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.49479198455810547,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.5956239700317383,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5041179656982422,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.8340415954589844,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.606724739074707,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8807497024536133,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6745738983154297,
+        "reserved_w5_critic": 0.7146744728088379
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 1977,
+          "replay": 2023
+        },
+        "vanilla": {
+          "current": 2214,
+          "replay": 1786
+        },
+        "evaluator": {
+          "uniform": 645,
+          "highest_error": 3355
+        },
+        "generator": {
+          "normal": 2460,
+          "clipped": 1540
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.29296875,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.2027784988894155,
+      "predicted_class_counts": [
+        70,
+        114,
+        46,
+        148,
+        116,
+        124,
+        128,
+        71,
+        88,
+        119
+      ],
+      "feature_spread": 0.4841703176498413
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00004000",
+      "round": 4000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9423828125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.6572265625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.2158203125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.2705078125,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.2578125,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5791015625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.1064453125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.41015625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.3046875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.484375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.06640625,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.1943359375,
+        "reserved_w5_critic": 0.322265625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.515625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.515625,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.4892578125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.568359375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.4892578125,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5380859375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.4990234375,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.57470703125,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.67578125,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.587890625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7998046875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.67724609375,
+        "reserved_w5_critic": 0.642578125
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.6351308822631836,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5432195663452148,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.46085262298583984,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5791521072387695,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.4490394592285156,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5544576644897461,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.4482097625732422,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5730791091918945,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.7275381088256836,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.6400365829467773,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.9064121246337891,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.7587127685546875,
+        "reserved_w5_critic": 0.6892271041870117
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 1977,
+          "replay": 2023
+        },
+        "vanilla": {
+          "current": 2214,
+          "replay": 1786
+        },
+        "evaluator": {
+          "uniform": 645,
+          "highest_error": 3355
+        },
+        "generator": {
+          "normal": 2460,
+          "clipped": 1540
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.33203125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.651762263152719,
+      "predicted_class_counts": [
+        75,
+        103,
+        68,
+        169,
+        100,
+        107,
+        116,
+        95,
+        80,
+        111
+      ],
+      "feature_spread": 0.4791509509086609
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00005000",
+      "round": 5000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.962890625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.685546875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.0869140625,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.408203125,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.037109375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.626953125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.048828125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.560546875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.1103515625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.568359375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.2802734375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.3818359375,
+        "reserved_w5_critic": 0.2626953125
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.50537109375,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.50146484375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5537109375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.49951171875,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.599609375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.51416015625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.52783203125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.49951171875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.77294921875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5458984375,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.69287109375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.58349609375,
+        "reserved_w5_critic": 0.67236328125
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.44190454483032227,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.48568058013916016,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.6526021957397461,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.49265575408935547,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.7353401184082031,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.51751708984375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.7134895324707031,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5046367645263672,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.8677806854248047,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5739297866821289,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7776317596435547,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6249313354492188,
+        "reserved_w5_critic": 0.7576942443847656
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 2438,
+          "replay": 2562
+        },
+        "vanilla": {
+          "current": 2747,
+          "replay": 2253
+        },
+        "evaluator": {
+          "uniform": 777,
+          "highest_error": 4223
+        },
+        "generator": {
+          "normal": 2847,
+          "clipped": 2153
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.25,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.400960018746559,
+      "predicted_class_counts": [
+        106,
+        128,
+        100,
+        114,
+        84,
+        113,
+        117,
+        64,
+        103,
+        95
+      ],
+      "feature_spread": 0.4719615876674652
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00005000",
+      "round": 5000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.90625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.595703125,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.1533203125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.2919921875,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.091796875,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.525390625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.142578125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.4384765625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.271484375,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.533203125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.1572265625,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.2099609375,
+        "reserved_w5_critic": 0.3369140625
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.53369140625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.54638671875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5205078125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5576171875,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.572265625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.56494140625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.48095703125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.560546875,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.6923828125,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5634765625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.75439453125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.66943359375,
+        "reserved_w5_critic": 0.63525390625
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.57421875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5688610076904297,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5434684753417969,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5434203147888184,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.6117067337036133,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5967645645141602,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.5159006118774414,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5828008651733398,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.7533206939697266,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.6044197082519531,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.8455448150634766,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.7528247833251953,
+        "reserved_w5_critic": 0.6991281509399414
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 2438,
+          "replay": 2562
+        },
+        "vanilla": {
+          "current": 2747,
+          "replay": 2253
+        },
+        "evaluator": {
+          "uniform": 777,
+          "highest_error": 4223
+        },
+        "generator": {
+          "normal": 2847,
+          "clipped": 2153
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.28125,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.736621900671736,
+      "predicted_class_counts": [
+        102,
+        118,
+        127,
+        122,
+        87,
+        104,
+        112,
+        68,
+        97,
+        87
+      ],
+      "feature_spread": 0.4728953540325165
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00006000",
+      "round": 6000,
+      "action": "normal",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9775390625,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.716796875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.0908203125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.4365234375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.111328125,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.6611328125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.0341796875,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5302734375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.1826171875,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.587890625,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.333984375,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.4140625,
+        "reserved_w5_critic": 0.2294921875
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.498046875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.48583984375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5517578125,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.4853515625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5625,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.4970703125,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.53515625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5146484375,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.73681640625,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5361328125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.666015625,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.5673828125,
+        "reserved_w5_critic": 0.68896484375
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.45543384552001953,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.4834737777709961,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.6213855743408203,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.48648548126220703,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.6314964294433594,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.4899940490722656,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.6954965591430664,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5041427612304688,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.8174667358398438,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5644540786743164,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7381429672241211,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.609133243560791,
+        "reserved_w5_critic": 0.7777619361877441
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 2977,
+          "replay": 3023
+        },
+        "vanilla": {
+          "current": 3365,
+          "replay": 2635
+        },
+        "evaluator": {
+          "uniform": 912,
+          "highest_error": 5088
+        },
+        "generator": {
+          "normal": 3112,
+          "clipped": 2888
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.27734375,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 4.857379436532028,
+      "predicted_class_counts": [
+        122,
+        122,
+        82,
+        100,
+        74,
+        121,
+        140,
+        62,
+        108,
+        93
+      ],
+      "feature_spread": 0.4790773391723633
+    },
+    {
+      "generator": "dqn-two-42/checkpoint_00006000",
+      "round": 6000,
+      "action": "clipped",
+      "fool_rate": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.9501953125,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.638671875,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.15234375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.3427734375,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.193359375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5849609375,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.1103515625,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.4140625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.3486328125,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5576171875,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.21875,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.234375,
+        "reserved_w5_critic": 0.294921875
+      },
+      "balanced_accuracy": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.51171875,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.52490234375,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.52099609375,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5322265625,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.521484375,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.53515625,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.4970703125,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.57275390625,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.65380859375,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.55126953125,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7236328125,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.6572265625,
+        "reserved_w5_critic": 0.65625
+      },
+      "auc": {
+        "dqn-two-42/checkpoint_00001000/smallcnn": 0.5468311309814453,
+        "dqn-two-42/checkpoint_00001000/vanilla": 0.5383987426757812,
+        "dqn-two-42/checkpoint_00002000/smallcnn": 0.5500402450561523,
+        "dqn-two-42/checkpoint_00002000/vanilla": 0.5305976867675781,
+        "dqn-two-42/checkpoint_00003000/smallcnn": 0.5177526473999023,
+        "dqn-two-42/checkpoint_00003000/vanilla": 0.5552158355712891,
+        "dqn-two-42/checkpoint_00004000/smallcnn": 0.5251369476318359,
+        "dqn-two-42/checkpoint_00004000/vanilla": 0.5897388458251953,
+        "dqn-two-42/checkpoint_00005000/smallcnn": 0.6958494186401367,
+        "dqn-two-42/checkpoint_00005000/vanilla": 0.5893497467041016,
+        "dqn-two-42/checkpoint_00006000/smallcnn": 0.7975387573242188,
+        "dqn-two-42/checkpoint_00006000/vanilla": 0.7294940948486328,
+        "reserved_w5_critic": 0.7326984405517578
+      },
+      "training_actions": {
+        "smallcnn": {
+          "current": 2977,
+          "replay": 3023
+        },
+        "vanilla": {
+          "current": 3365,
+          "replay": 2635
+        },
+        "evaluator": {
+          "uniform": 912,
+          "highest_error": 5088
+        },
+        "generator": {
+          "normal": 3112,
+          "clipped": 2888
+        }
+      },
+      "reconstruction_audit": {
+        "precision_highest_error": 0.28515625,
+        "uniform_expected": 0.25,
+        "audited": 256
+      },
+      "ffd": 5.251610654285074,
+      "predicted_class_counts": [
+        126,
+        118,
+        94,
+        112,
+        79,
+        130,
+        133,
+        66,
+        100,
+        66
+      ],
+      "feature_spread": 0.47671273350715637
+    }
+  ],
+  "sample_rows": [
+    "real",
+    "warm_start_w5",
+    "dqn-two-42/checkpoint_00001000",
+    "dqn-two-42/checkpoint_00002000",
+    "dqn-two-42/checkpoint_00003000",
+    "dqn-two-42/checkpoint_00004000",
+    "dqn-two-42/checkpoint_00005000",
+    "dqn-two-42/checkpoint_00006000"
+  ]
+}

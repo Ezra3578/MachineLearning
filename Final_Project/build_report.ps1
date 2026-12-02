@@ -1,6 +1,23 @@
+<#
+.SYNOPSIS
+Builds the report PDF from the sibling LaTeX repository.
+
+.DESCRIPTION
+Without -All it builds the final report and writes it to -Output.
+With -All it builds the final report and the four documents of the project:
+  Final_Project/group3_final_project.pdf
+  Final_Project/documents/group3_1_system_design.pdf
+  Final_Project/documents/group3_2_experimental_results.pdf
+  Final_Project/documents/group3_3_multiagent_analysis.pdf
+  Final_Project/documents/group3_4_domain_integration.pdf
+The documents go to a documents/ folder next to -Output. The build fails if a PDF is
+outside its page range or has unresolved references (use -NoPageCheck to skip the ranges).
+#>
 param(
     [string]$Output = 'Final_Project/group3_final_project.pdf',
-    [string]$Source
+    [string]$Source,
+    [switch]$All,
+    [switch]$NoPageCheck
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,4 +37,7 @@ $builder = Join-Path $Source 'build_report.ps1'
 if (-not (Test-Path -LiteralPath $builder -PathType Leaf)) {
     throw "No se encontro el script de compilacion en $Source."
 }
-& $builder -Output $destination
+$options = @{ Output = $destination }
+if ($All) { $options.All = $true }
+if ($NoPageCheck) { $options.NoPageCheck = $true }
+& $builder @options

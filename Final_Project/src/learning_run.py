@@ -65,8 +65,8 @@ def run_training(args, repo: Path, project: Path, device: torch.device) -> None:
             "detectors": args.detectors, "generator": args.generator,
             "data_root": str(args.data_root.resolve()) if args.data_root else None,
         }
-        if args.detector == "classical" and args.detectors != 1:
-            raise ValueError("the classical control uses --detectors 1")
+        if args.detector != "neural" and args.detectors != 1:
+            raise ValueError("the classical controls use --detectors 1")
         if args.batch_size < 4 or args.batch_size % args.detectors:
             raise ValueError("--batch-size must be at least 4 and divisible by --detectors")
 

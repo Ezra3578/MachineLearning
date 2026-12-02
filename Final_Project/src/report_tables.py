@@ -8,9 +8,13 @@ from pathlib import Path
 from .analyze import ARMS, GROUPS, SEEDS, read
 
 GROUP_NAMES = {
-    "dqn-one": r"DQN $\times 1$", "dqn-two": r"DQN $\times 2$", "fixed-two": r"Fixed $\times 2$",
-    "classical-one": "Classical", "corruption-one": "No GAN", "warm_start_w5": "W5 start",
+    "dqn-one": r"DQN $\times 1$", "dqn-two": r"DQN $\times 2$", "dqn-four": r"DQN $\times 4$",
+    "fixed-two": r"Fixed $\times 2$", "classical-one": "Classical", "classical-scaled-one": "Classical, scaled",
+    "corruption-one": "No GAN", "warm_start_w5": "W5 start",
 }
+CLASSIFIER_NAMES = {"logistic": "Logistic", "random_forest": "Random forest",
+                    "hist_gradient_boosting": "HistGradientBoosting"}
+FEATURE_NAMES = {"image_features": "7 image features", "pixels_pca": "Pixels, PCA"}
 ARM_NAMES = {
     "real_only": "Real only", "real_and_synthetic": "Real + synthetic",
     "real_and_resampled_real": "Real + matched real",
@@ -133,6 +137,108 @@ def build_medical_tables(metrics: dict, runs: Path, destination: Path) -> None:
     table(destination, "confusion", ["Training pool", "Seed", "Threshold", "TP", "FP", "TN", "FN"], confusion_rows)
 
 
+def build_extended_tables(metrics: dict, destination: Path) -> None:
+    """Tables of the extended stage. Each one is written only if its data are archived."""
+    if "scaling" in metrics:
+        scaling = metrics["scaling"]
+        table(destination, "scaling", [
+            "Detectors", r"Late BA (\%)", r"Own (\%)", r"W5 (\%)", "W5 AUC", "FFD", "ms/round", "Peak MiB",
+        ], [[str(row["detectors"]), estimate(row["late_balanced_accuracy"], 1, 100),
+             estimate(row["self_fool_rate"], 1, 100), estimate(row["w5_fool_rate"], 1, 100),
+             estimate(row["w5_auc"], 3), estimate(row["ffd"], 3),
+             estimate(row["seconds_per_round"], 1, 1000), estimate(row["peak_mib"], 0)]
+            for row in scaling.values()])
+    if "ablations_extended" in metrics:
+        table(destination, "ablation_scaled", ["Condition", "Self AUC", "Common CNN AUC", "W5 AUC", "FFD"], [
+            [GROUP_NAMES[group], *[estimate(values[key], 3) for key in ("auc", "common_smallcnn_auc",
+                                                                       "reserved_auc", "ffd")]]
+            for group, values in metrics["ablations_extended"].items()
+        ])
+    if "baseline_w1" in metrics:
+        baseline = metrics["baseline_w1"]
+        columns = [("warm_start_w5/0", "W5 start"), *((f"{group}/6000", GROUP_NAMES[group] + ", 6k")
+                                                      for group in GROUPS)]
+        columns = [(key, name) for key, name in columns if key in baseline]
+        rows = []
+        for feature_set in FEATURE_NAMES:
+            for classifier in CLASSIFIER_NAMES:
+                rows.append([FEATURE_NAMES[feature_set] + ", " + CLASSIFIER_NAMES[classifier],
+                             *[estimate(baseline[key][feature_set][classifier]["test_auc"], 3) for key, _ in columns]])
+        table(destination, "baseline_w1", ["Features, classifier", *[name for _, name in columns]], rows)
+    if "six_seeds" in metrics:
+        six = metrics["six_seeds"]
+        labels = (("detector_accuracy", r"Late BA (\%)"), ("fool_rate", r"Accepted (\%)"),
+                  ("reward_evaluator", r"Audit (\%)"), ("action_generator", r"Clipped (\%)"))
+        rows = [[GROUP_NAMES[group], *[estimate(values[key], 1, 100) for key, _ in labels]]
+                for group, values in six["groups"].items()]
+        difference = six["difference_dqn_minus_fixed"]
+        rows.append(["Difference", *[
+            f"${100 * difference[key]['mean_difference']:+.1f}$ [{100 * difference[key]['ci95'][0]:+.1f}, "
+            f"{100 * difference[key]['ci95'][1]:+.1f}]" for key, _ in labels]])
+        table(destination, "six_seeds", ["Condition", *[title for _, title in labels]], rows)
+    if "medical_generators" in metrics:
+        generators = metrics["medical_generators"]
+        rows = []
+        for name, values in (*generators["generators"].items(), ("pooled", generators["pooled"])):
+            results = values["results"]
+            rows.append([name if name == "pooled" else f"Generator {name}",
+                         estimate(results["independent_realism_detector"]["auc"], 3),
+                         *[estimate(results[arm]["auc"], 4) for arm in ARMS]])
+        table(destination, "medical_generators",
+              ["Generator", "Realism AUC", "Real only", "Real + synthetic", "Real + matched real"], rows)
+
+
+def build_game_tables(metrics: dict, destination: Path) -> None:
+    """Tables of the game-theoretic and dynamic analysis (``metrics['game_analysis']``)."""
+    analysis = metrics.get("game_analysis")
+    if not analysis:
+        return
+    game = analysis.get("empirical_game")
+    if game:
+        rows = []
+        for group, values in game["within_condition"].items():
+            seeds = values["by_seed"]
+            pure = sum(len(item["pure_equilibria"]) for item in seeds)
+            rows.append([GROUP_NAMES[group], f"{sum(item['equilibria'] for item in seeds) / len(seeds):.1f}",
+                         f"{pure}/{len(seeds)}", estimate(values["final_pair_exploitability"], 3),
+                         estimate(game["pooled"]["final_pair_exploitability"][group], 3)])
+        table(destination, "empirical_game",
+              ["Condition", "Equilibria", "Pure (6k,6k)", "Exploit. 3 instants", "Exploit. 9 strategies"], rows)
+        table(destination, "pareto", ["Strategy", "Accepted", "Detector BA", "FFD", "Pareto"], [
+            [GROUP_NAMES[p["group"]] + f", {p['step'] // 1000}k", f"{100 * p['fool_rate']:.1f}",
+             f"{100 * p['balanced_accuracy']:.1f}", f"{p['ffd']:.2f}", "yes" if p["pareto"] else "no"]
+            for p in game["pareto"]])
+    quality = analysis.get("quality_time")
+    if quality:
+        steps = quality["steps"]
+        table(destination, "quality_time", ["Condition", *[f"{s // 1000}k" for s in steps]], [
+            [GROUP_NAMES[group], *[estimate(values["measures"]["ffd"][str(s)], 2) for s in steps]]
+            for group, values in quality["groups"].items()])
+    robustness = analysis.get("robustness")
+    if robustness:
+        perturbations = robustness["perturbations"]
+        short = {"dqn-one": r"$\times1$", "dqn-two": r"$\times2$", "fixed-two": "Fixed"}
+        headers = ["Perturbation", *[f"Own {short[g]}" for g in robustness["groups"]],
+                   *[f"W5 {short[g]}" for g in robustness["groups"]]]
+        rows = []
+        for perturbation in perturbations:
+            rows.append([perturbation.replace("_", " "),
+                         *[estimate(values[perturbation]["own"]["balanced_accuracy"], 1, 100)
+                           for values in robustness["groups"].values()],
+                         *[estimate(values[perturbation]["w5"]["balanced_accuracy"], 1, 100)
+                           for values in robustness["groups"].values()]])
+        table(destination, "robustness", headers, rows)
+    dynamics = analysis.get("medical_dynamics")
+    if dynamics:
+        table(destination, "medical_dynamics", ["Generator", "Rounds", "Repeats 1-300", "Repeats last 500",
+                                                 "BA 1-300", "BA last 500", "Top error last 500"], [
+            [run, str(values["rounds"]), f"{values['near_repeat_rate_first_300']:.3f}",
+             f"{values['near_repeat_rate_last_500']:.3f}", f"{100 * values['detector_accuracy_first_300']:.1f}",
+             f"{100 * values['detector_accuracy_last_500']:.1f}",
+             f"{values['top_error_rounds_last_500']}/{values['last_rounds']}"]
+            for run, values in dynamics["runs"].items()])
+
+
 def build_macros(metrics: dict, destination: Path) -> None:
     training = metrics["training"]["dqn-two"]
     first = training["first_1000"]["detector_accuracy"]["mean"]
@@ -142,7 +248,16 @@ def build_macros(metrics: dict, destination: Path) -> None:
     last_ffd = test["dqn-two/6000/normal"]["ffd"]["mean"]
     medical = {key: r["auc"]["mean"] for key, r in metrics["medical"]["results"].items()}
     controls = metrics["ablations"]
+    late = {group: metrics["training"][group]["last_1000"]["detector_accuracy"]["mean"]
+            for group in ("dqn-two", "fixed-two")}
+    final_ffd = [test[f"{group}/6000/normal"]["ffd"]["mean"] for group in GROUPS]
     macros = {
+        # Numbers quoted by the conclusions and the lessons learned.
+        "LateBaDqnTwo": f"{100 * late['dqn-two']:.1f}",
+        "LateBaFixedTwo": f"{100 * late['fixed-two']:.1f}",
+        "FfdWarmStart": f"{initial_ffd:.3f}",
+        "FfdFinalMin": f"{min(final_ffd):.3f}",
+        "FfdFinalMax": f"{max(final_ffd):.3f}",
         "FashionAbstract": (
             f"With two learned detectors, online balanced accuracy rose from {100 * first:.1f}\\% to "
             f"{100 * last:.1f}\\%. Later detectors rejected more outputs from early generators. Later generators "
@@ -183,6 +298,8 @@ def main() -> None:
     args.destination.mkdir(parents=True, exist_ok=True)
     build_fashion_tables(metrics, args.destination)
     build_medical_tables(metrics, args.runs, args.destination)
+    build_extended_tables(metrics, args.destination)
+    build_game_tables(metrics, args.destination)
     build_macros(metrics, args.destination)
 
 

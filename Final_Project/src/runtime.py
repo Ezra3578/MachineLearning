@@ -1,6 +1,11 @@
-"""Device selection shared by training and evaluation entry points."""
+"""Paths and device selection shared by training and evaluation entry points."""
+
+from pathlib import Path
 
 import torch
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = PROJECT_ROOT.parent
 
 
 def select_device(index: int, backend: str = "auto") -> torch.device:

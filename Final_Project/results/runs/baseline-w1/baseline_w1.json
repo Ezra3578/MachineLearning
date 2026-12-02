@@ -1,0 +1,1856 @@
+{
+  "seed": 42,
+  "train_examples": 4096,
+  "examples": 1024,
+  "pca_components": 50,
+  "generators": {
+    "warm_start_w5": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5288972854614258,
+            "balanced_accuracy": 0.5126953125
+          },
+          "test": {
+            "auc": 0.5153360366821289,
+            "balanced_accuracy": 0.50634765625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.6862964630126953,
+            "balanced_accuracy": 0.63623046875
+          },
+          "test": {
+            "auc": 0.701256275177002,
+            "balanced_accuracy": 0.6455078125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.6910495758056641,
+            "balanced_accuracy": 0.62451171875
+          },
+          "test": {
+            "auc": 0.7104535102844238,
+            "balanced_accuracy": 0.6416015625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.6229496002197266,
+            "balanced_accuracy": 0.6005859375
+          },
+          "test": {
+            "auc": 0.6439104080200195,
+            "balanced_accuracy": 0.59765625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7563958168029785,
+            "balanced_accuracy": 0.69140625
+          },
+          "test": {
+            "auc": 0.7587704658508301,
+            "balanced_accuracy": 0.68505859375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7397947311401367,
+            "balanced_accuracy": 0.68798828125
+          },
+          "test": {
+            "auc": 0.7360668182373047,
+            "balanced_accuracy": 0.66455078125
+          }
+        }
+      }
+    },
+    "dqn-one-42/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6488246917724609,
+            "balanced_accuracy": 0.60595703125
+          },
+          "test": {
+            "auc": 0.6749486923217773,
+            "balanced_accuracy": 0.62890625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7961883544921875,
+            "balanced_accuracy": 0.72900390625
+          },
+          "test": {
+            "auc": 0.7906103134155273,
+            "balanced_accuracy": 0.716796875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7949151992797852,
+            "balanced_accuracy": 0.71728515625
+          },
+          "test": {
+            "auc": 0.7989993095397949,
+            "balanced_accuracy": 0.7158203125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7807979583740234,
+            "balanced_accuracy": 0.712890625
+          },
+          "test": {
+            "auc": 0.7797784805297852,
+            "balanced_accuracy": 0.70703125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8988380432128906,
+            "balanced_accuracy": 0.818359375
+          },
+          "test": {
+            "auc": 0.8986725807189941,
+            "balanced_accuracy": 0.8173828125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8992414474487305,
+            "balanced_accuracy": 0.8232421875
+          },
+          "test": {
+            "auc": 0.8994741439819336,
+            "balanced_accuracy": 0.82177734375
+          }
+        }
+      }
+    },
+    "dqn-one-42/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5947303771972656,
+            "balanced_accuracy": 0.57177734375
+          },
+          "test": {
+            "auc": 0.5699605941772461,
+            "balanced_accuracy": 0.5517578125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7647943496704102,
+            "balanced_accuracy": 0.6923828125
+          },
+          "test": {
+            "auc": 0.7404384613037109,
+            "balanced_accuracy": 0.6767578125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7636232376098633,
+            "balanced_accuracy": 0.6953125
+          },
+          "test": {
+            "auc": 0.7502551078796387,
+            "balanced_accuracy": 0.68212890625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8670854568481445,
+            "balanced_accuracy": 0.78857421875
+          },
+          "test": {
+            "auc": 0.8619556427001953,
+            "balanced_accuracy": 0.77978515625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9252910614013672,
+            "balanced_accuracy": 0.85009765625
+          },
+          "test": {
+            "auc": 0.9146146774291992,
+            "balanced_accuracy": 0.8310546875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.934666633605957,
+            "balanced_accuracy": 0.85009765625
+          },
+          "test": {
+            "auc": 0.92523193359375,
+            "balanced_accuracy": 0.85546875
+          }
+        }
+      }
+    },
+    "dqn-one-42/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6171388626098633,
+            "balanced_accuracy": 0.587890625
+          },
+          "test": {
+            "auc": 0.6209506988525391,
+            "balanced_accuracy": 0.59521484375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.767369270324707,
+            "balanced_accuracy": 0.68701171875
+          },
+          "test": {
+            "auc": 0.7770895957946777,
+            "balanced_accuracy": 0.6982421875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7794156074523926,
+            "balanced_accuracy": 0.70068359375
+          },
+          "test": {
+            "auc": 0.780982494354248,
+            "balanced_accuracy": 0.70068359375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.801304817199707,
+            "balanced_accuracy": 0.70556640625
+          },
+          "test": {
+            "auc": 0.8022422790527344,
+            "balanced_accuracy": 0.7236328125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9247212409973145,
+            "balanced_accuracy": 0.84716796875
+          },
+          "test": {
+            "auc": 0.9341411590576172,
+            "balanced_accuracy": 0.85498046875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9342403411865234,
+            "balanced_accuracy": 0.85888671875
+          },
+          "test": {
+            "auc": 0.9427976608276367,
+            "balanced_accuracy": 0.86962890625
+          }
+        }
+      }
+    },
+    "dqn-two-42/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.7539215087890625,
+            "balanced_accuracy": 0.685546875
+          },
+          "test": {
+            "auc": 0.7707729339599609,
+            "balanced_accuracy": 0.70703125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.860806941986084,
+            "balanced_accuracy": 0.7724609375
+          },
+          "test": {
+            "auc": 0.8563942909240723,
+            "balanced_accuracy": 0.7685546875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8667840957641602,
+            "balanced_accuracy": 0.78564453125
+          },
+          "test": {
+            "auc": 0.8618655204772949,
+            "balanced_accuracy": 0.78125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.808650016784668,
+            "balanced_accuracy": 0.7353515625
+          },
+          "test": {
+            "auc": 0.800788402557373,
+            "balanced_accuracy": 0.7265625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9093761444091797,
+            "balanced_accuracy": 0.833984375
+          },
+          "test": {
+            "auc": 0.9131956100463867,
+            "balanced_accuracy": 0.83203125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9320316314697266,
+            "balanced_accuracy": 0.8515625
+          },
+          "test": {
+            "auc": 0.9273862838745117,
+            "balanced_accuracy": 0.84619140625
+          }
+        }
+      }
+    },
+    "dqn-two-42/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6936988830566406,
+            "balanced_accuracy": 0.638671875
+          },
+          "test": {
+            "auc": 0.6957483291625977,
+            "balanced_accuracy": 0.6474609375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8183460235595703,
+            "balanced_accuracy": 0.73876953125
+          },
+          "test": {
+            "auc": 0.8100700378417969,
+            "balanced_accuracy": 0.72998046875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8223834037780762,
+            "balanced_accuracy": 0.751953125
+          },
+          "test": {
+            "auc": 0.8139009475708008,
+            "balanced_accuracy": 0.73583984375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7438983917236328,
+            "balanced_accuracy": 0.68115234375
+          },
+          "test": {
+            "auc": 0.7669782638549805,
+            "balanced_accuracy": 0.6962890625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9213809967041016,
+            "balanced_accuracy": 0.8466796875
+          },
+          "test": {
+            "auc": 0.92169189453125,
+            "balanced_accuracy": 0.8408203125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9162492752075195,
+            "balanced_accuracy": 0.83935546875
+          },
+          "test": {
+            "auc": 0.9195451736450195,
+            "balanced_accuracy": 0.84765625
+          }
+        }
+      }
+    },
+    "dqn-two-42/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6134214401245117,
+            "balanced_accuracy": 0.5869140625
+          },
+          "test": {
+            "auc": 0.6233129501342773,
+            "balanced_accuracy": 0.59228515625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7845520973205566,
+            "balanced_accuracy": 0.716796875
+          },
+          "test": {
+            "auc": 0.782926082611084,
+            "balanced_accuracy": 0.70556640625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7798223495483398,
+            "balanced_accuracy": 0.70947265625
+          },
+          "test": {
+            "auc": 0.784996509552002,
+            "balanced_accuracy": 0.7021484375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7568545341491699,
+            "balanced_accuracy": 0.69287109375
+          },
+          "test": {
+            "auc": 0.7757863998413086,
+            "balanced_accuracy": 0.69677734375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8898487091064453,
+            "balanced_accuracy": 0.8046875
+          },
+          "test": {
+            "auc": 0.9076347351074219,
+            "balanced_accuracy": 0.82470703125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8995962142944336,
+            "balanced_accuracy": 0.82470703125
+          },
+          "test": {
+            "auc": 0.9157495498657227,
+            "balanced_accuracy": 0.8330078125
+          }
+        }
+      }
+    },
+    "fixed-two-42/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.599370002746582,
+            "balanced_accuracy": 0.5751953125
+          },
+          "test": {
+            "auc": 0.6053695678710938,
+            "balanced_accuracy": 0.58935546875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.802283763885498,
+            "balanced_accuracy": 0.7255859375
+          },
+          "test": {
+            "auc": 0.8197436332702637,
+            "balanced_accuracy": 0.7392578125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8195886611938477,
+            "balanced_accuracy": 0.72900390625
+          },
+          "test": {
+            "auc": 0.8344545364379883,
+            "balanced_accuracy": 0.74609375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.9541101455688477,
+            "balanced_accuracy": 0.8798828125
+          },
+          "test": {
+            "auc": 0.9584026336669922,
+            "balanced_accuracy": 0.890625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9638142585754395,
+            "balanced_accuracy": 0.89306640625
+          },
+          "test": {
+            "auc": 0.9689006805419922,
+            "balanced_accuracy": 0.91357421875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9696054458618164,
+            "balanced_accuracy": 0.90185546875
+          },
+          "test": {
+            "auc": 0.9744482040405273,
+            "balanced_accuracy": 0.91943359375
+          }
+        }
+      }
+    },
+    "fixed-two-42/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.7541341781616211,
+            "balanced_accuracy": 0.68359375
+          },
+          "test": {
+            "auc": 0.7493810653686523,
+            "balanced_accuracy": 0.689453125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8317933082580566,
+            "balanced_accuracy": 0.755859375
+          },
+          "test": {
+            "auc": 0.8334460258483887,
+            "balanced_accuracy": 0.7529296875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8355960845947266,
+            "balanced_accuracy": 0.75341796875
+          },
+          "test": {
+            "auc": 0.8392705917358398,
+            "balanced_accuracy": 0.763671875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8495502471923828,
+            "balanced_accuracy": 0.77001953125
+          },
+          "test": {
+            "auc": 0.8593606948852539,
+            "balanced_accuracy": 0.7841796875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9327178001403809,
+            "balanced_accuracy": 0.8623046875
+          },
+          "test": {
+            "auc": 0.9365510940551758,
+            "balanced_accuracy": 0.865234375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9499053955078125,
+            "balanced_accuracy": 0.87841796875
+          },
+          "test": {
+            "auc": 0.9471979141235352,
+            "balanced_accuracy": 0.875
+          }
+        }
+      }
+    },
+    "fixed-two-42/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6252651214599609,
+            "balanced_accuracy": 0.58154296875
+          },
+          "test": {
+            "auc": 0.6077594757080078,
+            "balanced_accuracy": 0.5712890625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7575721740722656,
+            "balanced_accuracy": 0.69140625
+          },
+          "test": {
+            "auc": 0.752936840057373,
+            "balanced_accuracy": 0.69091796875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7554936408996582,
+            "balanced_accuracy": 0.6826171875
+          },
+          "test": {
+            "auc": 0.7554888725280762,
+            "balanced_accuracy": 0.6943359375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7592229843139648,
+            "balanced_accuracy": 0.693359375
+          },
+          "test": {
+            "auc": 0.7482481002807617,
+            "balanced_accuracy": 0.69287109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9086036682128906,
+            "balanced_accuracy": 0.8310546875
+          },
+          "test": {
+            "auc": 0.8966374397277832,
+            "balanced_accuracy": 0.81298828125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9128236770629883,
+            "balanced_accuracy": 0.8330078125
+          },
+          "test": {
+            "auc": 0.9084892272949219,
+            "balanced_accuracy": 0.8232421875
+          }
+        }
+      }
+    },
+    "dqn-one-43/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6322031021118164,
+            "balanced_accuracy": 0.59521484375
+          },
+          "test": {
+            "auc": 0.6295166015625,
+            "balanced_accuracy": 0.59912109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7985754013061523,
+            "balanced_accuracy": 0.72265625
+          },
+          "test": {
+            "auc": 0.7919692993164062,
+            "balanced_accuracy": 0.71630859375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8056817054748535,
+            "balanced_accuracy": 0.72265625
+          },
+          "test": {
+            "auc": 0.8108153343200684,
+            "balanced_accuracy": 0.724609375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8328676223754883,
+            "balanced_accuracy": 0.75830078125
+          },
+          "test": {
+            "auc": 0.8659801483154297,
+            "balanced_accuracy": 0.77880859375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9011163711547852,
+            "balanced_accuracy": 0.82275390625
+          },
+          "test": {
+            "auc": 0.9199442863464355,
+            "balanced_accuracy": 0.8369140625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.905186653137207,
+            "balanced_accuracy": 0.82421875
+          },
+          "test": {
+            "auc": 0.9328813552856445,
+            "balanced_accuracy": 0.85107421875
+          }
+        }
+      }
+    },
+    "dqn-one-43/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.7525453567504883,
+            "balanced_accuracy": 0.68505859375
+          },
+          "test": {
+            "auc": 0.7619552612304688,
+            "balanced_accuracy": 0.7001953125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8351106643676758,
+            "balanced_accuracy": 0.76025390625
+          },
+          "test": {
+            "auc": 0.8405184745788574,
+            "balanced_accuracy": 0.76171875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8445310592651367,
+            "balanced_accuracy": 0.75830078125
+          },
+          "test": {
+            "auc": 0.8419837951660156,
+            "balanced_accuracy": 0.76513671875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7687845230102539,
+            "balanced_accuracy": 0.6923828125
+          },
+          "test": {
+            "auc": 0.7666983604431152,
+            "balanced_accuracy": 0.70166015625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8842554092407227,
+            "balanced_accuracy": 0.80517578125
+          },
+          "test": {
+            "auc": 0.8873248100280762,
+            "balanced_accuracy": 0.80419921875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9024152755737305,
+            "balanced_accuracy": 0.818359375
+          },
+          "test": {
+            "auc": 0.9056615829467773,
+            "balanced_accuracy": 0.81689453125
+          }
+        }
+      }
+    },
+    "dqn-one-43/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6353635787963867,
+            "balanced_accuracy": 0.6015625
+          },
+          "test": {
+            "auc": 0.6294240951538086,
+            "balanced_accuracy": 0.58544921875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7767696380615234,
+            "balanced_accuracy": 0.70849609375
+          },
+          "test": {
+            "auc": 0.7710676193237305,
+            "balanced_accuracy": 0.70556640625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7814273834228516,
+            "balanced_accuracy": 0.701171875
+          },
+          "test": {
+            "auc": 0.7802290916442871,
+            "balanced_accuracy": 0.70556640625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8255023956298828,
+            "balanced_accuracy": 0.73681640625
+          },
+          "test": {
+            "auc": 0.8172836303710938,
+            "balanced_accuracy": 0.7333984375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9195694923400879,
+            "balanced_accuracy": 0.8447265625
+          },
+          "test": {
+            "auc": 0.9035701751708984,
+            "balanced_accuracy": 0.8291015625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9287910461425781,
+            "balanced_accuracy": 0.84912109375
+          },
+          "test": {
+            "auc": 0.9148750305175781,
+            "balanced_accuracy": 0.83984375
+          }
+        }
+      }
+    },
+    "dqn-two-43/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6024389266967773,
+            "balanced_accuracy": 0.56298828125
+          },
+          "test": {
+            "auc": 0.5884313583374023,
+            "balanced_accuracy": 0.5537109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8129525184631348,
+            "balanced_accuracy": 0.73828125
+          },
+          "test": {
+            "auc": 0.7959823608398438,
+            "balanced_accuracy": 0.71484375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8188848495483398,
+            "balanced_accuracy": 0.73974609375
+          },
+          "test": {
+            "auc": 0.8022379875183105,
+            "balanced_accuracy": 0.712890625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.923060417175293,
+            "balanced_accuracy": 0.84716796875
+          },
+          "test": {
+            "auc": 0.9240846633911133,
+            "balanced_accuracy": 0.8515625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9599065780639648,
+            "balanced_accuracy": 0.8935546875
+          },
+          "test": {
+            "auc": 0.952458381652832,
+            "balanced_accuracy": 0.88671875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9643478393554688,
+            "balanced_accuracy": 0.900390625
+          },
+          "test": {
+            "auc": 0.9611215591430664,
+            "balanced_accuracy": 0.89892578125
+          }
+        }
+      }
+    },
+    "dqn-two-43/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5895214080810547,
+            "balanced_accuracy": 0.5595703125
+          },
+          "test": {
+            "auc": 0.6173095703125,
+            "balanced_accuracy": 0.58154296875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8764524459838867,
+            "balanced_accuracy": 0.7939453125
+          },
+          "test": {
+            "auc": 0.8662071228027344,
+            "balanced_accuracy": 0.7802734375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8881635665893555,
+            "balanced_accuracy": 0.79638671875
+          },
+          "test": {
+            "auc": 0.8761706352233887,
+            "balanced_accuracy": 0.78857421875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8543930053710938,
+            "balanced_accuracy": 0.7841796875
+          },
+          "test": {
+            "auc": 0.8518738746643066,
+            "balanced_accuracy": 0.78369140625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9554057121276855,
+            "balanced_accuracy": 0.88818359375
+          },
+          "test": {
+            "auc": 0.9537701606750488,
+            "balanced_accuracy": 0.8828125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9626617431640625,
+            "balanced_accuracy": 0.89111328125
+          },
+          "test": {
+            "auc": 0.9590606689453125,
+            "balanced_accuracy": 0.89501953125
+          }
+        }
+      }
+    },
+    "dqn-two-43/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6618137359619141,
+            "balanced_accuracy": 0.61767578125
+          },
+          "test": {
+            "auc": 0.6611189842224121,
+            "balanced_accuracy": 0.62109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7877292633056641,
+            "balanced_accuracy": 0.71923828125
+          },
+          "test": {
+            "auc": 0.7767548561096191,
+            "balanced_accuracy": 0.70361328125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7986507415771484,
+            "balanced_accuracy": 0.724609375
+          },
+          "test": {
+            "auc": 0.7929296493530273,
+            "balanced_accuracy": 0.7158203125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7923927307128906,
+            "balanced_accuracy": 0.71484375
+          },
+          "test": {
+            "auc": 0.780247688293457,
+            "balanced_accuracy": 0.70654296875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.894780158996582,
+            "balanced_accuracy": 0.8056640625
+          },
+          "test": {
+            "auc": 0.8919816017150879,
+            "balanced_accuracy": 0.8203125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9149875640869141,
+            "balanced_accuracy": 0.83251953125
+          },
+          "test": {
+            "auc": 0.908818244934082,
+            "balanced_accuracy": 0.82421875
+          }
+        }
+      }
+    },
+    "fixed-two-43/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6553182601928711,
+            "balanced_accuracy": 0.6142578125
+          },
+          "test": {
+            "auc": 0.6311159133911133,
+            "balanced_accuracy": 0.59912109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8192963600158691,
+            "balanced_accuracy": 0.74462890625
+          },
+          "test": {
+            "auc": 0.8157863616943359,
+            "balanced_accuracy": 0.740234375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8265361785888672,
+            "balanced_accuracy": 0.740234375
+          },
+          "test": {
+            "auc": 0.8200817108154297,
+            "balanced_accuracy": 0.72705078125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.9817409515380859,
+            "balanced_accuracy": 0.92919921875
+          },
+          "test": {
+            "auc": 0.9827203750610352,
+            "balanced_accuracy": 0.94091796875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9820785522460938,
+            "balanced_accuracy": 0.92431640625
+          },
+          "test": {
+            "auc": 0.9817056655883789,
+            "balanced_accuracy": 0.92919921875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9885845184326172,
+            "balanced_accuracy": 0.94677734375
+          },
+          "test": {
+            "auc": 0.9858722686767578,
+            "balanced_accuracy": 0.9365234375
+          }
+        }
+      }
+    },
+    "fixed-two-43/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.8132305145263672,
+            "balanced_accuracy": 0.74755859375
+          },
+          "test": {
+            "auc": 0.8346624374389648,
+            "balanced_accuracy": 0.7705078125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9044179916381836,
+            "balanced_accuracy": 0.818359375
+          },
+          "test": {
+            "auc": 0.9174628257751465,
+            "balanced_accuracy": 0.83203125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9076118469238281,
+            "balanced_accuracy": 0.81640625
+          },
+          "test": {
+            "auc": 0.9212031364440918,
+            "balanced_accuracy": 0.8359375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.850651741027832,
+            "balanced_accuracy": 0.7705078125
+          },
+          "test": {
+            "auc": 0.8580760955810547,
+            "balanced_accuracy": 0.76904296875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9433226585388184,
+            "balanced_accuracy": 0.87060546875
+          },
+          "test": {
+            "auc": 0.9402837753295898,
+            "balanced_accuracy": 0.865234375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9566125869750977,
+            "balanced_accuracy": 0.88525390625
+          },
+          "test": {
+            "auc": 0.9533348083496094,
+            "balanced_accuracy": 0.892578125
+          }
+        }
+      }
+    },
+    "fixed-two-43/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6995987892150879,
+            "balanced_accuracy": 0.6591796875
+          },
+          "test": {
+            "auc": 0.6662063598632812,
+            "balanced_accuracy": 0.62939453125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8167233467102051,
+            "balanced_accuracy": 0.751953125
+          },
+          "test": {
+            "auc": 0.8096294403076172,
+            "balanced_accuracy": 0.72998046875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8283901214599609,
+            "balanced_accuracy": 0.75732421875
+          },
+          "test": {
+            "auc": 0.8203210830688477,
+            "balanced_accuracy": 0.73779296875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.9096670150756836,
+            "balanced_accuracy": 0.8291015625
+          },
+          "test": {
+            "auc": 0.9054174423217773,
+            "balanced_accuracy": 0.814453125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9372401237487793,
+            "balanced_accuracy": 0.86083984375
+          },
+          "test": {
+            "auc": 0.9357213973999023,
+            "balanced_accuracy": 0.85595703125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9513788223266602,
+            "balanced_accuracy": 0.875
+          },
+          "test": {
+            "auc": 0.9483795166015625,
+            "balanced_accuracy": 0.87158203125
+          }
+        }
+      }
+    },
+    "dqn-one-44/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.7024364471435547,
+            "balanced_accuracy": 0.64599609375
+          },
+          "test": {
+            "auc": 0.7022347450256348,
+            "balanced_accuracy": 0.64404296875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8168210983276367,
+            "balanced_accuracy": 0.7412109375
+          },
+          "test": {
+            "auc": 0.8146710395812988,
+            "balanced_accuracy": 0.732421875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.820091724395752,
+            "balanced_accuracy": 0.74169921875
+          },
+          "test": {
+            "auc": 0.8306941986083984,
+            "balanced_accuracy": 0.75
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7897844314575195,
+            "balanced_accuracy": 0.73095703125
+          },
+          "test": {
+            "auc": 0.7908449172973633,
+            "balanced_accuracy": 0.7216796875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.909451961517334,
+            "balanced_accuracy": 0.83544921875
+          },
+          "test": {
+            "auc": 0.9163875579833984,
+            "balanced_accuracy": 0.8427734375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9128751754760742,
+            "balanced_accuracy": 0.8359375
+          },
+          "test": {
+            "auc": 0.9222354888916016,
+            "balanced_accuracy": 0.83544921875
+          }
+        }
+      }
+    },
+    "dqn-one-44/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.658625602722168,
+            "balanced_accuracy": 0.62548828125
+          },
+          "test": {
+            "auc": 0.6924300193786621,
+            "balanced_accuracy": 0.650390625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8314666748046875,
+            "balanced_accuracy": 0.748046875
+          },
+          "test": {
+            "auc": 0.8222761154174805,
+            "balanced_accuracy": 0.7431640625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8438191413879395,
+            "balanced_accuracy": 0.75244140625
+          },
+          "test": {
+            "auc": 0.8282089233398438,
+            "balanced_accuracy": 0.73876953125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8460979461669922,
+            "balanced_accuracy": 0.77099609375
+          },
+          "test": {
+            "auc": 0.8353776931762695,
+            "balanced_accuracy": 0.75927734375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9286084175109863,
+            "balanced_accuracy": 0.859375
+          },
+          "test": {
+            "auc": 0.9353890419006348,
+            "balanced_accuracy": 0.859375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9474143981933594,
+            "balanced_accuracy": 0.869140625
+          },
+          "test": {
+            "auc": 0.9519863128662109,
+            "balanced_accuracy": 0.8916015625
+          }
+        }
+      }
+    },
+    "dqn-one-44/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6344618797302246,
+            "balanced_accuracy": 0.59326171875
+          },
+          "test": {
+            "auc": 0.6511650085449219,
+            "balanced_accuracy": 0.6220703125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7688570022583008,
+            "balanced_accuracy": 0.6982421875
+          },
+          "test": {
+            "auc": 0.7877597808837891,
+            "balanced_accuracy": 0.71875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7698984146118164,
+            "balanced_accuracy": 0.6826171875
+          },
+          "test": {
+            "auc": 0.7938995361328125,
+            "balanced_accuracy": 0.71533203125
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8203678131103516,
+            "balanced_accuracy": 0.7431640625
+          },
+          "test": {
+            "auc": 0.7817659378051758,
+            "balanced_accuracy": 0.69970703125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9222426414489746,
+            "balanced_accuracy": 0.84765625
+          },
+          "test": {
+            "auc": 0.9120416641235352,
+            "balanced_accuracy": 0.837890625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9363842010498047,
+            "balanced_accuracy": 0.8583984375
+          },
+          "test": {
+            "auc": 0.9228591918945312,
+            "balanced_accuracy": 0.84619140625
+          }
+        }
+      }
+    },
+    "dqn-two-44/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.7230863571166992,
+            "balanced_accuracy": 0.6689453125
+          },
+          "test": {
+            "auc": 0.7323904037475586,
+            "balanced_accuracy": 0.6787109375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8470907211303711,
+            "balanced_accuracy": 0.765625
+          },
+          "test": {
+            "auc": 0.8454203605651855,
+            "balanced_accuracy": 0.76318359375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8610210418701172,
+            "balanced_accuracy": 0.7666015625
+          },
+          "test": {
+            "auc": 0.855381965637207,
+            "balanced_accuracy": 0.77294921875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.9904155731201172,
+            "balanced_accuracy": 0.955078125
+          },
+          "test": {
+            "auc": 0.9899749755859375,
+            "balanced_accuracy": 0.9443359375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9829468727111816,
+            "balanced_accuracy": 0.93505859375
+          },
+          "test": {
+            "auc": 0.9825530052185059,
+            "balanced_accuracy": 0.92822265625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9894180297851562,
+            "balanced_accuracy": 0.94677734375
+          },
+          "test": {
+            "auc": 0.9887866973876953,
+            "balanced_accuracy": 0.94873046875
+          }
+        }
+      }
+    },
+    "dqn-two-44/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.6662836074829102,
+            "balanced_accuracy": 0.60400390625
+          },
+          "test": {
+            "auc": 0.6954259872436523,
+            "balanced_accuracy": 0.62939453125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8327674865722656,
+            "balanced_accuracy": 0.75048828125
+          },
+          "test": {
+            "auc": 0.8229784965515137,
+            "balanced_accuracy": 0.73876953125
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8358092308044434,
+            "balanced_accuracy": 0.75048828125
+          },
+          "test": {
+            "auc": 0.8294034004211426,
+            "balanced_accuracy": 0.74169921875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.7965278625488281,
+            "balanced_accuracy": 0.72412109375
+          },
+          "test": {
+            "auc": 0.8037271499633789,
+            "balanced_accuracy": 0.7314453125
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9277997016906738,
+            "balanced_accuracy": 0.84716796875
+          },
+          "test": {
+            "auc": 0.9190993309020996,
+            "balanced_accuracy": 0.84619140625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9303913116455078,
+            "balanced_accuracy": 0.8515625
+          },
+          "test": {
+            "auc": 0.9254665374755859,
+            "balanced_accuracy": 0.84716796875
+          }
+        }
+      }
+    },
+    "dqn-two-44/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5179553031921387,
+            "balanced_accuracy": 0.5146484375
+          },
+          "test": {
+            "auc": 0.503082275390625,
+            "balanced_accuracy": 0.50146484375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7364645004272461,
+            "balanced_accuracy": 0.66650390625
+          },
+          "test": {
+            "auc": 0.7313699722290039,
+            "balanced_accuracy": 0.66796875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7460193634033203,
+            "balanced_accuracy": 0.67333984375
+          },
+          "test": {
+            "auc": 0.7633061408996582,
+            "balanced_accuracy": 0.697265625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.6902847290039062,
+            "balanced_accuracy": 0.64990234375
+          },
+          "test": {
+            "auc": 0.6995854377746582,
+            "balanced_accuracy": 0.64208984375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.8883447647094727,
+            "balanced_accuracy": 0.80419921875
+          },
+          "test": {
+            "auc": 0.8838424682617188,
+            "balanced_accuracy": 0.7998046875
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8865089416503906,
+            "balanced_accuracy": 0.80322265625
+          },
+          "test": {
+            "auc": 0.8877840042114258,
+            "balanced_accuracy": 0.8056640625
+          }
+        }
+      }
+    },
+    "fixed-two-44/checkpoint_00001000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5523152351379395,
+            "balanced_accuracy": 0.52783203125
+          },
+          "test": {
+            "auc": 0.5713200569152832,
+            "balanced_accuracy": 0.5498046875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7893881797790527,
+            "balanced_accuracy": 0.7138671875
+          },
+          "test": {
+            "auc": 0.7706050872802734,
+            "balanced_accuracy": 0.69775390625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.7834968566894531,
+            "balanced_accuracy": 0.70068359375
+          },
+          "test": {
+            "auc": 0.7758846282958984,
+            "balanced_accuracy": 0.69482421875
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.9114103317260742,
+            "balanced_accuracy": 0.83251953125
+          },
+          "test": {
+            "auc": 0.9150905609130859,
+            "balanced_accuracy": 0.841796875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9469790458679199,
+            "balanced_accuracy": 0.87890625
+          },
+          "test": {
+            "auc": 0.9473381042480469,
+            "balanced_accuracy": 0.8681640625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.952113151550293,
+            "balanced_accuracy": 0.88134765625
+          },
+          "test": {
+            "auc": 0.9518146514892578,
+            "balanced_accuracy": 0.8798828125
+          }
+        }
+      }
+    },
+    "fixed-two-44/checkpoint_00003000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5914688110351562,
+            "balanced_accuracy": 0.5556640625
+          },
+          "test": {
+            "auc": 0.6022419929504395,
+            "balanced_accuracy": 0.568359375
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.825749397277832,
+            "balanced_accuracy": 0.7470703125
+          },
+          "test": {
+            "auc": 0.8162498474121094,
+            "balanced_accuracy": 0.73974609375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8382439613342285,
+            "balanced_accuracy": 0.7568359375
+          },
+          "test": {
+            "auc": 0.820401668548584,
+            "balanced_accuracy": 0.7353515625
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8610105514526367,
+            "balanced_accuracy": 0.7822265625
+          },
+          "test": {
+            "auc": 0.8760395050048828,
+            "balanced_accuracy": 0.794921875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9276714324951172,
+            "balanced_accuracy": 0.84716796875
+          },
+          "test": {
+            "auc": 0.9309401512145996,
+            "balanced_accuracy": 0.84765625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9308652877807617,
+            "balanced_accuracy": 0.85009765625
+          },
+          "test": {
+            "auc": 0.9410638809204102,
+            "balanced_accuracy": 0.8740234375
+          }
+        }
+      }
+    },
+    "fixed-two-44/checkpoint_00006000": {
+      "image_features": {
+        "logistic": {
+          "val": {
+            "auc": 0.5959396362304688,
+            "balanced_accuracy": 0.56640625
+          },
+          "test": {
+            "auc": 0.597836971282959,
+            "balanced_accuracy": 0.5556640625
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.7874875068664551,
+            "balanced_accuracy": 0.7080078125
+          },
+          "test": {
+            "auc": 0.779853343963623,
+            "balanced_accuracy": 0.69677734375
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.8029155731201172,
+            "balanced_accuracy": 0.72314453125
+          },
+          "test": {
+            "auc": 0.7851772308349609,
+            "balanced_accuracy": 0.70458984375
+          }
+        }
+      },
+      "pixels_pca": {
+        "logistic": {
+          "val": {
+            "auc": 0.8424911499023438,
+            "balanced_accuracy": 0.75390625
+          },
+          "test": {
+            "auc": 0.8358602523803711,
+            "balanced_accuracy": 0.75732421875
+          }
+        },
+        "random_forest": {
+          "val": {
+            "auc": 0.9152622222900391,
+            "balanced_accuracy": 0.83984375
+          },
+          "test": {
+            "auc": 0.9152946472167969,
+            "balanced_accuracy": 0.8291015625
+          }
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "auc": 0.9273977279663086,
+            "balanced_accuracy": 0.84619140625
+          },
+          "test": {
+            "auc": 0.926936149597168,
+            "balanced_accuracy": 0.85009765625
+          }
+        }
+      }
+    }
+  }
+}

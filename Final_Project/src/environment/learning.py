@@ -1,4 +1,9 @@
-"""One adversarial learning round with separate update and reward batches."""
+"""One adversarial learning round with separate update and reward batches.
+
+``Game`` owns the data, the random streams and the order of the round. The
+generator, the detectors and the evaluator are ``Agent`` objects (see
+``agents/roles.py``) that hold their model, optimizer and policy.
+"""
 
 from __future__ import annotations
 
@@ -8,13 +13,15 @@ import torch
 from torch import Tensor
 from torch.nn import functional as F
 
-from ..agents.models import detector_loss, generate, load_models, make_detectors
+from ..agents.models import ClassicalDetector, load_models, make_detectors
 from ..agents.policy import Policy
+from ..agents.roles import DetectorAgent, EvaluatorAgent, GeneratorAgent, pairwise_disagreement
+from ..metrics import balanced_accuracy
 from .data import DomainData
 
 STATE_KEYS = ("fool_rate", "near_repeat_rate", "detector_accuracy", "detector_disagreement",
               "audit_error", "latent_spread", "replay_available")
-ACTIONS = {"generator": ("normal", "clipped"), "evaluator": ("uniform", "highest_error")}
+ACTIONS = {"generator": GeneratorAgent.actions, "evaluator": EvaluatorAgent.actions}
 
 
 class Game:
@@ -27,67 +34,51 @@ class Game:
             name: torch.Generator(device=device).manual_seed((seed + offset) % 2**64)
             for offset, name in enumerate(("train", "probe", "latent", "audit"))
         }
-        self.generator, self.autoencoder = load_models(
+        # The order of these three calls fixes the global random numbers used at initialization.
+        generator, autoencoder = load_models(
             repo, config["dataset"], config["generator"], device, warm_start=warm_start
         )
-        self.detectors = make_detectors(config["detector"], config["detectors"], device)
-        self.models = {**self.detectors, "autoencoder": self.autoencoder}
-        if self.generator is not None:
-            self.models["generator"] = self.generator
-        self.optimizers = {
-            name: torch.optim.Adam(model.parameters(), lr=2e-4, betas=(0.5, 0.999))
-            for name, model in self.models.items()
-        }
-        self.action_names = {name: ("current", "replay") for name in self.detectors}
-        self.action_names["evaluator"] = ACTIONS["evaluator"]
-        if self.generator is not None:
-            self.action_names["generator"] = ACTIONS["generator"]
-        self.policies = {
-            name: Policy(len(STATE_KEYS), len(actions), device, (seed + 100 + i) % 2**64)
-            for i, (name, actions) in enumerate(self.action_names.items())
-        } if config["mode"] == "dqn" else {}
+        detectors = make_detectors(config["detector"], config["detectors"], device)
+        for model in detectors.values():
+            if isinstance(model, ClassicalDetector) and model.scaled:
+                model.fit_scaler(data.train.images)  # real training images only
+        self.generator_agent = GeneratorAgent(generator)
+        self.detector_agents = {name: DetectorAgent(name, model) for name, model in detectors.items()}
+        self.evaluator_agent = EvaluatorAgent(autoencoder)
+        # Roles that choose actions, in the order detectors, evaluator, generator.
+        self.agents = {**self.detector_agents, "evaluator": self.evaluator_agent}
+        if self.generator_agent.active:
+            self.agents["generator"] = self.generator_agent
+
+        self.generator, self.autoencoder, self.detectors = generator, autoencoder, detectors
+        self.models = {**detectors, "autoencoder": autoencoder}
+        if generator is not None:
+            self.models["generator"] = generator
+        self.optimizers = {name: agent.optimizer for name, agent in self.detector_agents.items()}
+        self.optimizers["autoencoder"] = self.evaluator_agent.optimizer
+        if generator is not None:
+            self.optimizers["generator"] = self.generator_agent.optimizer
+
+        self.action_names = {name: agent.actions for name, agent in self.agents.items()}
+        self.policies: dict[str, Policy] = {}
+        if config["mode"] == "dqn":
+            for i, (name, agent) in enumerate(self.agents.items()):
+                agent.policy = Policy(len(STATE_KEYS), len(agent.actions), device, (seed + 100 + i) % 2**64)
+                self.policies[name] = agent.policy
         self.previous_fake: Tensor | None = None
         self.observation = torch.zeros(len(STATE_KEYS), device=device)
         self.round = 0
 
     def choose_actions(self) -> dict[str, int]:
-        if not self.policies:
-            # The fixed control alternates both options under the same update budget.
-            return {name: self.round % 2 for name in self.action_names}
-        return {
-            name: policy.select(self.observation, 1 if name in self.detectors and self.round == 0 else 2)
-            for name, policy in self.policies.items()
-        }
-
-    def optimize(self, name: str, loss: Tensor) -> float:
-        optimizer = self.optimizers[name]
-        optimizer.zero_grad(set_to_none=True)
-        loss.backward()
-        optimizer.step()
-        return float(loss.item())
+        actions = {}
+        for name, agent in self.agents.items():
+            agent.perceive(self.observation)
+            actions[name] = agent.act(self.round)
+        return actions
 
     @torch.no_grad()
     def detector_scores(self, real: Tensor, fake: Tensor) -> dict[str, tuple[Tensor, Tensor]]:
-        return {
-            name: tuple(model.eval()(torch.cat((real, fake))).flatten().split((len(real), len(fake))))
-            for name, model in self.detectors.items()
-        }
-
-    def audit(self, fake: Tensor, action: int) -> tuple[float, float, float]:
-        size = len(fake)
-        budget = max(1, size // 4)
-        rng = self.rngs["audit"]
-        occluded = torch.randperm(size, device=self.device, generator=rng)[:budget]
-        uniform = torch.randperm(size, device=self.device, generator=rng)[:budget]
-        candidates = (fake + 1) / 2
-        candidates[occluded, :, 7:21, 7:21] = 0
-        mask = torch.zeros(size, dtype=torch.bool, device=self.device)
-        mask[occluded] = True
-        with torch.no_grad():
-            reconstruction, latent = self.autoencoder.eval()(candidates)
-            errors = (reconstruction - candidates).square().flatten(1).mean(1)
-            selected = errors.topk(budget).indices if action else uniform
-            return mask[selected].float().mean().item(), errors.mean().item(), latent.std(dim=0).mean().item()
+        return {name: agent.scores(real, fake) for name, agent in self.detector_agents.items()}
 
     def step(self) -> tuple[dict, Tensor]:
         # Policies see the last completed round and first-round replay is masked.
@@ -95,74 +86,56 @@ class Game:
         count = self.config["batch_size"]
         train = self.data.train.sample(count, self.rngs["train"])
         probe = self.data.probe.sample(count, self.rngs["probe"])
-        width = self.generator.z_dim if self.generator is not None else 100
-        latent, probe_latent = torch.randn(
-            2, count, width, device=self.device, generator=self.rngs["latent"]
-        ).unbind()
-        if actions.get("generator", 0):
-            latent.clamp_(-1, 1)
-            probe_latent.clamp_(-1, 1)
+        latent, probe_latent = self.generator_agent.sample_latents(
+            count, self.rngs["latent"], actions.get("generator", 0), self.device
+        )
 
         with torch.no_grad():
-            if self.generator is not None:
-                self.generator.eval()
-            fake = generate(self.generator, latent, train.labels, train.images)
-            probe_fake = generate(self.generator, probe_latent, probe.labels, probe.images)
+            fake = self.generator_agent.generate(latent, train.labels, train.images)
+            probe_fake = self.generator_agent.generate(probe_latent, probe.labels, probe.images)
         before = self.detector_scores(probe.images, probe_fake)
 
         losses = {}
-        portion = count // len(self.detectors)
-        for offset, (name, detector) in enumerate(self.detectors.items()):
+        portion = count // len(self.detector_agents)
+        for offset, (name, agent) in enumerate(self.detector_agents.items()):
             part = slice(offset * portion, (offset + 1) * portion)
             source = self.previous_fake if actions[name] else fake
             assert source is not None
-            losses[name] = self.optimize(name, detector_loss(detector.train(), train.images[part], source[part]))
+            losses[name] = agent.update(train.images[part], source[part])
         after = self.detector_scores(probe.images, probe_fake)
         detector_acc = torch.stack([balanced_accuracy(*scores) for scores in after.values()])
-        rewards = {
-            name: float((balanced_accuracy(*after[name]) - balanced_accuracy(*scores)).item())
-            for name, scores in before.items()
-        }
+        rewards = {name: DetectorAgent.reward(scores, after[name]) for name, scores in before.items()}
 
-        if self.generator is not None:
-            # Preserve gradients through the detectors' inputs for the generator update.
-            for model in self.detectors.values():
-                model.requires_grad_(False)
-            try:
-                new_fake = generate(self.generator.train(), latent, train.labels, train.images)
-                objective = torch.stack([F.softplus(-model(new_fake)).mean() for model in self.detectors.values()])
-                losses["generator"] = self.optimize("generator", objective.mean())
-            finally:
-                for model in self.detectors.values():
-                    model.requires_grad_(True)
+        if self.generator_agent.active:
+            losses["generator"] = self.generator_agent.update(
+                self.detectors.values(), latent, train.labels, train.images
+            )
 
-        clean = (train.images + 1) / 2
-        reconstruction, _ = self.autoencoder.train()(clean)
-        losses["autoencoder"] = self.optimize("autoencoder", F.mse_loss(reconstruction, clean))
+        losses["autoencoder"] = self.evaluator_agent.train_autoencoder((train.images + 1) / 2)
 
         with torch.no_grad():
-            if self.generator is not None:
-                self.generator.eval()
-            generated = generate(self.generator, probe_latent, probe.labels, probe.images)
+            generated = self.generator_agent.generate(probe_latent, probe.labels, probe.images)
             scores = self.detector_scores(probe.images, generated)
             fooled = torch.stack([fake_logits >= 0 for _, fake_logits in scores.values()])
             fool_rate = fooled.float().mean().item()
-            disagreement = (fooled[0] != fooled[-1]).float().mean().item()
+            disagreement = pairwise_disagreement(fooled)
             flat = generated.flatten(1)
             squared_norm = flat.square().sum(dim=1)
             distances = (squared_norm[:, None] + squared_norm[None, :] - 2 * (flat @ flat.T)) / flat.shape[1]
             distances.fill_diagonal_(torch.inf)
             repeats = (distances.amin(dim=1) <= 0.01).float().mean().item()
-        audit_reward, audit_error, latent_spread = self.audit(generated, actions["evaluator"])
+        audit_reward, audit_error, latent_spread = self.evaluator_agent.audit(
+            generated, actions["evaluator"], self.rngs["audit"]
+        )
         rewards["evaluator"] = audit_reward
-        if self.generator is not None:
-            rewards["generator"] = fool_rate - repeats
+        if self.generator_agent.active:
+            rewards["generator"] = GeneratorAgent.reward(fool_rate, repeats)
         metrics = dict(zip(STATE_KEYS, (fool_rate, repeats, detector_acc.mean().item(),
                                       disagreement, audit_error, latent_spread, 1.0)))
         next_observation = self.observation.new_tensor(list(metrics.values()))
         policy_losses = {
-            name: policy.update(self.observation, actions[name], rewards[name], next_observation, 2)
-            for name, policy in self.policies.items()
+            name: agent.learn(actions[name], rewards[name], next_observation)
+            for name, agent in self.agents.items() if agent.policy is not None
         }
         self.round += 1
         self.observation = next_observation
@@ -204,7 +177,3 @@ class Game:
             torch.set_rng_state(state["cpu_rng"].cpu())
         if self.device.type == "cuda":
             torch.cuda.set_rng_state(state["cuda_rng"].cpu(), self.device)
-
-
-def balanced_accuracy(real_logits: Tensor, fake_logits: Tensor) -> Tensor:
-    return ((real_logits >= 0).float().mean() + (fake_logits < 0).float().mean()) / 2

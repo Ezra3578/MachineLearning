@@ -18,10 +18,10 @@ from Workshop_5.src.gan import Critic, Generator, load_generator_checkpoint
 
 from .agents.models import generate, make_detectors
 from .environment.data import load_domain
-from .environment.fashion import CHECKPOINTS
+from .environment.config import CHECKPOINTS
 from .metrics import frechet, roc
 from .runtime import device_name, select_device
-from .train import PROJECT_ROOT, REPO_ROOT
+from .runtime import PROJECT_ROOT, REPO_ROOT
 
 
 def generator_from_checkpoint(state: dict, device: torch.device) -> Generator | None:
