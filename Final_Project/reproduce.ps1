@@ -11,6 +11,9 @@ Stages:
             medical game with two more generators, the scaled classical detector and the
             Workshop 1 baseline) into Final_Project/results/runs, then aggregate. Output folders
             must not exist. Add -IncludeE4 to run seeds 45-47 of dqn-two and fixed-two as well.
+            Add -Resume to skip the folders that are already complete, so the stage can run again
+            on the archived tree. An incomplete folder stops the run: delete it first.
+            The stage adds to the archived main runs in Final_Project/results/runs.
 #>
 param(
     [string]$Python = 'python',
@@ -20,7 +23,8 @@ param(
     [string]$Device = 'auto',
     [string]$Output = 'Final_Project/output/reproduction',
     [string]$DataRoot = 'Workshop_6/data',
-    [switch]$IncludeE4
+    [switch]$IncludeE4,
+    [switch]$Resume
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,6 +42,16 @@ function Invoke-Project([string]$Module, [string[]]$Options) {
     if ($LASTEXITCODE -ne 0) { throw "Failed: Final_Project.src.$Module $Options" }
 }
 
+# Like Invoke-Project for one output folder. With -Resume, a folder that holds its marker file is
+# skipped and a folder without it stops the run. Without -Resume it behaves as Invoke-Project.
+function Invoke-Step([string]$Folder, [string]$Marker, [string]$Module, [string[]]$Options) {
+    if ($Resume) {
+        if (Test-Path -LiteralPath "$Folder/$Marker") { Write-Host "[skipped] $Folder"; return }
+        if (Test-Path -LiteralPath $Folder) { throw "Incomplete folder: $Folder. Delete it and run again." }
+    }
+    Invoke-Project $Module $Options
+}
+
 function Checkpoints([string]$Root, [string]$Group, [int]$Seed, [int[]]$Rounds) {
     foreach ($round in $Rounds) { "$Root/experiments/$Group-$Seed/checkpoint_$($round.ToString('D8')).pt" }
 }
@@ -49,39 +63,39 @@ $runRoot = $saved
 if ($Stage -eq 'extended') {
     # E1: scalability, 1/2/4 detectors. E1b: offline evaluation of the 4-detector runs.
     foreach ($seed in $seeds) {
-        Invoke-Project 'train' @(
+        Invoke-Step "$saved/experiments/dqn-four-$seed" 'summary.json' 'train' @(
             '--mode', 'dqn', '--detectors', 4, '--rounds', 6000, '--checkpoint-every', 1000, '--seed', $seed,
             '--out-dir', "$saved/experiments/dqn-four-$seed", '--device', $Device)
     }
     foreach ($split in 'val', 'test') {
         foreach ($seed in $seeds) {
-            Invoke-Project 'evaluate' ((Checkpoints $saved 'dqn-four' $seed 1000, 3000, 6000) + @(
+            Invoke-Step "$saved/fashion-$split-four-$seed" 'cross_play.json' 'evaluate' ((Checkpoints $saved 'dqn-four' $seed 1000, 3000, 6000) + @(
                 '--split', $split, '--seed', 42, '--examples', 1024,
                 '--out-dir', "$saved/fashion-$split-four-$seed", '--device', $Device))
         }
     }
     # E2: medical game with two more generators. E2b: classifiers for each new generator.
     foreach ($generator in 43, 44) {
-        Invoke-Project 'train' @(
+        Invoke-Step "$saved/pneumonia-$generator" 'summary.json' 'train' @(
             '--dataset', 'pneumonia', '--mode', 'dqn', '--rounds', 3000, '--checkpoint-every', 500,
             '--seed', $generator, '--data-root', $DataRoot, '--out-dir', "$saved/pneumonia-$generator",
             '--device', $Device)
         foreach ($seed in $seeds) {
-            Invoke-Project 'medical' @(
+            Invoke-Step "$saved/medical-gen$generator-$seed" 'test_scores.npz' 'medical' @(
                 "$saved/pneumonia-$generator/checkpoint_00003000.pt", '--epochs', 8, '--seed', $seed,
                 '--data-root', $DataRoot, '--out-dir', "$saved/medical-gen$generator-$seed", '--device', $Device)
         }
     }
     # E3: classical detector on standardized features, evaluated beside the original and the neural game.
     foreach ($seed in $seeds) {
-        Invoke-Project 'train' @(
+        Invoke-Step "$saved/experiments/classical-scaled-one-$seed" 'summary.json' 'train' @(
             '--mode', 'dqn', '--detectors', 1, '--detector', 'classical-scaled', '--rounds', 1000,
             '--checkpoint-every', 1000, '--seed', $seed,
             '--out-dir', "$saved/experiments/classical-scaled-one-$seed", '--device', $Device)
         $paths = foreach ($group in 'dqn-one', 'classical-one', 'classical-scaled-one') {
             Checkpoints $saved $group $seed 1000
         }
-        Invoke-Project 'evaluate' ($paths + @(
+        Invoke-Step "$saved/ablation-extended-test-$seed" 'cross_play.json' 'evaluate' ($paths + @(
             '--split', 'test', '--seed', 42, '--examples', 1024,
             '--out-dir', "$saved/ablation-extended-test-$seed", '--device', $Device))
     }
@@ -89,7 +103,7 @@ if ($Stage -eq 'extended') {
     if ($IncludeE4) {
         foreach ($seed in 45, 46, 47) {
             foreach ($condition in $conditions[1..2]) {
-                Invoke-Project 'train' @(
+                Invoke-Step "$saved/experiments/$($condition.Name)-$seed" 'summary.json' 'train' @(
                     '--mode', $condition.Mode, '--detectors', $condition.Detectors, '--rounds', $condition.Rounds,
                     '--checkpoint-every', 1000, '--seed', $seed,
                     '--out-dir', "$saved/experiments/$($condition.Name)-$seed", '--device', $Device)

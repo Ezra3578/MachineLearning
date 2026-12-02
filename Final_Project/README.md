@@ -116,7 +116,7 @@ Las pruebas comprueban el enmascarado de acciones ilegales en Double DQN, `roc` 
 
 ## Experimentos añadidos (etapa `extended`)
 
-`reproduce.ps1 -Stage extended` entrena y evalúa los experimentos E1 a E3 del plan (cuatro detectores, juego médico con las semillas 43 y 44, detector clásico normalizado) y, con `-IncludeE4`, las semillas 45 a 47 de `dqn-two` y `fixed-two`. Escribe en `results/runs` y rechaza las carpetas que ya existen. También ejecuta, en CPU, la línea base de W1, la calidad de cada checkpoint, los Q-valores y la robustez. Luego reagrega: `analyze` solo añade `scaling`, `six_seeds`, `medical_generators`, `ablations_extended`, `game_analysis` y `baseline_w1` a `metrics.json` cuando existen sus corridas.
+`reproduce.ps1 -Stage extended` entrena y evalúa los experimentos E1 a E3 del plan (cuatro detectores, juego médico con las semillas 43 y 44, detector clásico normalizado) y, con `-IncludeE4`, las semillas 45 a 47 de `dqn-two` y `fixed-two`. Escribe en `results/runs` y rechaza las carpetas que ya existen. Añade experimentos sobre las corridas principales archivadas, que deben estar en `results/runs`. Con `-Resume` omite las carpetas completas y se puede ejecutar sobre el árbol actual sin reentrenar nada; una carpeta incompleta detiene la ejecución y hay que borrarla antes. También ejecuta, en CPU, la línea base de W1, la calidad de cada checkpoint, los Q-valores y la robustez. Luego reagrega: `analyze` solo añade `scaling`, `six_seeds`, `medical_generators`, `ablations_extended`, `game_analysis` y `baseline_w1` a `metrics.json` cuando existen sus corridas.
 
 ```powershell
 & .\Final_Project\reproduce.ps1 -Python $python -Stage extended -Output Final_Project/output/extended
