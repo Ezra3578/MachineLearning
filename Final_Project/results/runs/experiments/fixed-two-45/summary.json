@@ -1,0 +1,28 @@
+{
+  "config": {
+    "dataset": "fashion",
+    "mode": "fixed",
+    "seed": 45,
+    "batch_size": 32,
+    "detector": "neural",
+    "detectors": 2,
+    "generator": "gan",
+    "data_root": null
+  },
+  "rounds": 6000,
+  "checkpoint": "checkpoint_00006000.pt",
+  "device": "cuda:0",
+  "gpu": "AMD Radeon RX 6600",
+  "torch": "2.15.0+rocm10.3.0a20261201",
+  "hip": "7.18.26481",
+  "elapsed_this_session_seconds": 245.0691,
+  "seconds_per_round": 0.04070028916666667,
+  "mean_rewards": {
+    "smallcnn": 0.006315104166666667,
+    "vanilla": 0.0074453125,
+    "evaluator": 0.2953125,
+    "generator": 0.4605625
+  },
+  "policy_updates": {},
+  "peak_reserved_mib": 388.0
+}

@@ -4,7 +4,7 @@ $python = '.\Workshop_2\.venv-rocm\Scripts\python.exe'
 $saved  = 'Final_Project/results/runs'
 $data   = 'Workshop_6/data'
 $seeds  = 42, 43, 44
-$IncludeE4 = $false          # cambia a $true para E4 (semillas 45 a 47)
+$IncludeE4 = $true          # cambia a $true para E4 (semillas 45 a 47)
 
 function Run([string]$Module, [string[]]$Options) {
     & $python -m "Final_Project.src.$Module" @Options

@@ -1,0 +1,33 @@
+{
+  "config": {
+    "dataset": "pneumonia",
+    "mode": "dqn",
+    "seed": 43,
+    "batch_size": 32,
+    "detector": "neural",
+    "detectors": 2,
+    "generator": "gan",
+    "data_root": "C:\\Users\\santi\\Documents\\personal\\ud\\sem 10\\ML\\Git_ML\\MachineLearning\\Workshop_6\\data"
+  },
+  "rounds": 3000,
+  "checkpoint": "checkpoint_00003000.pt",
+  "device": "cuda:0",
+  "gpu": "AMD Radeon RX 6600",
+  "torch": "2.15.0+rocm10.3.0a20261201",
+  "hip": "7.18.26481",
+  "elapsed_this_session_seconds": 148.8063,
+  "seconds_per_round": 0.04937778733333333,
+  "mean_rewards": {
+    "smallcnn": 0.02084375,
+    "vanilla": 0.0504375,
+    "evaluator": 0.947625,
+    "generator": 0.04367708333333333
+  },
+  "policy_updates": {
+    "smallcnn": 2993,
+    "vanilla": 2993,
+    "evaluator": 2993,
+    "generator": 2993
+  },
+  "peak_reserved_mib": 124.0
+}
