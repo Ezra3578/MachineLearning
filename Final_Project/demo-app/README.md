@@ -20,7 +20,7 @@ Abre [localhost:8000/demo-app/](http://127.0.0.1:8000/demo-app/). El servidor ex
 
 ## Leer las gráficas históricas
 
-**Evolución del entrenamiento** muestra la exactitud balanceada, la aceptación de imágenes sintéticas, la precisión de auditoría y las pérdidas disponibles del run activo. Puedes alternar entre los valores por ronda y la media móvil de 250 rondas. El marcador vertical sigue la ronda del visor. Haz clic en una gráfica o usa las flechas cuando tenga el foco para cambiar la ronda seleccionada.
+**Evolución del entrenamiento** compara la exactitud balanceada con la tasa de engaño y muestra las recompensas por agente, el desacuerdo entre detectores y las pérdidas de Double DQN cuando están disponibles. Puedes alternar entre los valores por ronda y una media móvil cuya ventana se ajusta al run. Las curvas avanzan hasta la ronda del visor. Haz clic en una gráfica o usa las flechas cuando tenga el foco para cambiar la ronda seleccionada.
 
 ## Actualizar el catálogo
 

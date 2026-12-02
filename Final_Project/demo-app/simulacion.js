@@ -322,7 +322,10 @@ async function loadCatalog() {
       if (group.children.length) runSelect.append(group);
     }
     runSelect.disabled = false;
-    if (!state.request) await openArchived(catalog.get('experiments/dqn-two-42'));
+    if (!state.request) {
+      await openArchived(catalog.get('experiments/dqn-two-42'));
+      if (location.hash === '#history') requestAnimationFrame(() => find('history').scrollIntoView());
+    }
   } catch {
     report('No se pudo leer el catálogo. Puedes abrir la carpeta de un run desde tu equipo.', true);
   }

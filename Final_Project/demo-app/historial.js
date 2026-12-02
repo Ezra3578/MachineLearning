@@ -1,33 +1,23 @@
 'use strict';
 
-const HISTORY_WINDOW = 250;
-const HISTORY_METRICS = [
-  { title: 'Exactitud balanceada', description: 'Promedio de aciertos para reales y sintéticas.', color: '#23715c', ratio: true,
-    read: (row) => row.metrics.detector_accuracy },
-  { title: 'Sintéticas aceptadas', description: 'Fracción de imágenes sintéticas que los detectores toman por reales.', color: '#315e9a', ratio: true,
-    read: (row) => row.metrics.fool_rate },
-  { title: 'Precisión de auditoría', description: 'Fracción de imágenes auditadas cuyo centro estaba oculto.', color: '#92551e', ratio: true,
-    read: (row) => row.rewards.evaluator },
-  { title: 'Pérdida del generador', description: 'Pérdida de DCGAN al entrenar contra los detectores.', color: '#1c786e',
-    read: (row) => row.model_losses?.generator },
-  { title: 'Pérdida de los detectores', description: 'Media de las pérdidas disponibles de los detectores de esta ronda.', color: '#635199',
-    read: (row) => {
-      const values = Object.keys(DETECTOR_NAMES).map((key) => row.model_losses?.[key]).filter(Number.isFinite);
-      return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-    } },
-  { title: 'Pérdida de ConvAE', description: 'Error de reconstrucción del autoencoder en imágenes reales de entrenamiento.', color: '#ab4a60',
-    read: (row) => row.model_losses?.autoencoder },
-];
+const colorsByAgent = {
+  generator: '#ff8790', evaluator: '#f3c568', smallcnn: '#70dcb2',
+  vanilla: '#88adff', mlp: '#c9a0ff', residual: '#6bdae6',
+  classical: '#88adff', classical_scaled: '#88adff',
+};
+const historyPercent = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 1 });
+const historyNumber = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 4 });
+const historyRound = new Intl.NumberFormat('es-CO');
 
-function historyAverage(rows, values) {
+function historyAverage(rows, values, window) {
   let start = 0;
   let total = 0;
   let count = 0;
   return rows.map((row, index) => {
-    while (start < index && row.round - rows[start].round >= HISTORY_WINDOW) {
-      const oldValue = values[start++];
-      if (Number.isFinite(oldValue)) {
-        total -= oldValue;
+    while (start < index && row.round - rows[start].round >= window) {
+      const value = values[start++];
+      if (Number.isFinite(value)) {
+        total -= value;
         count -= 1;
         if (!count) total = 0;
       }
@@ -40,10 +30,45 @@ function historyAverage(rows, values) {
   });
 }
 
-const historyPercent = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 1 });
-const historyNumber = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 4 });
-const historyRound = new Intl.NumberFormat('es-CO');
-const historyValue = (metric, value) => metric.ratio ? historyPercent.format(value) : historyNumber.format(value);
+function historyGroups(rows) {
+  const detectors = Object.keys(DETECTOR_NAMES).filter((key) => rows.some((row) => Object.hasOwn(row.actions, key)));
+  const agents = [...detectors, 'generator', 'evaluator'];
+  const label = { ...DETECTOR_NAMES, generator: 'Generador', evaluator: 'Evaluador' };
+  const byAgent = (field) => agents.map((agent) => ({
+    name: label[agent], color: colorsByAgent[agent], read: (row) => row[field]?.[agent],
+  }));
+  return [
+    { title: 'Detectores frente al generador', description: 'Exactitud balanceada y tasa de engaño en el mismo eje.', ratio: true, series: [
+      { name: 'Exactitud balanceada', color: '#70dcb2', read: (row) => row.metrics.detector_accuracy },
+      { name: 'Tasa de engaño', color: '#ff8790', read: (row) => row.metrics.fool_rate },
+    ] },
+    { title: 'Recompensa por agente', description: 'Señal que recibió cada agente al cerrar la ronda.', series: byAgent('rewards'),
+      empty: 'El registro no contiene recompensas por agente.' },
+    { title: 'Desacuerdo entre detectores', description: 'Fracción de decisiones en que los detectores discrepan.', ratio: true,
+      series: detectors.length > 1 ? [{ name: 'Desacuerdo', color: '#f3c568', read: (row) => row.metrics.detector_disagreement }] : [],
+      empty: 'Este run tiene un solo detector. El desacuerdo requiere dos o más.' },
+    { title: 'Aprendizaje de la política (RL)', description: 'Pérdida de Double DQN por agente desde su primera actualización.', series: byAgent('policy_losses'),
+      empty: 'Este registro no contiene actualizaciones de Double DQN.' },
+  ];
+}
+
+function historyScale(series, ratio) {
+  if (ratio) return { min: 0, max: 1, ticks: [0, .25, .5, .75, 1] };
+  let min = 0;
+  let max = 0;
+  for (const values of series) for (const value of values) {
+    if (!Number.isFinite(value)) continue;
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  if (min === max) max = 1;
+  const magnitude = 10 ** Math.floor(Math.log10((max - min) / 4));
+  const multiple = [1, 2, 2.5, 5, 10].find((value) => value * magnitude >= (max - min) / 4);
+  const step = magnitude * multiple;
+  const lower = Math.floor(min / step);
+  const upper = Math.ceil(max / step);
+  return { min: lower * step, max: upper * step, ticks: Array.from({ length: upper - lower + 1 }, (_, i) => (lower + i) * step) };
+}
 
 class RoundHistory {
   constructor(section, onSelect) {
@@ -62,55 +87,77 @@ class RoundHistory {
   setRows(rows) {
     this.rows = rows;
     this.index = 0;
-    this.charts = HISTORY_METRICS.flatMap((metric) => {
-      const raw = rows.map(metric.read);
-      if (!raw.some(Number.isFinite)) return [];
-      return [this.createChart(metric, raw, historyAverage(rows, raw))];
-    });
+    this.window = Math.max(5, Math.round(rows.length / 60));
+    this.charts = historyGroups(rows).map((group) => this.createChart(group));
     this.grid.replaceChildren(...this.charts.map(({ figure }) => figure));
     this.section.hidden = false;
+    this.updateNote();
     this.draw();
+  }
+
+  updateNote() {
+    const mode = this.mode === 'average' ? `Media móvil de ${this.window} rondas.` : 'Valores registrados por ronda.';
+    this.note.textContent = `${mode} Las curvas avanzan hasta la ronda seleccionada. Haz clic en una gráfica para cambiarla.`;
   }
 
   setMode(mode) {
     if (mode === this.mode) return;
     this.mode = mode;
     for (const button of this.buttons) button.setAttribute('aria-pressed', button.dataset.historyMode === mode);
-    this.note.textContent = mode === 'average'
-      ? `Media de las rondas registradas dentro de las últimas ${HISTORY_WINDOW}. Haz clic en una gráfica para cambiar la ronda del visor.`
-      : 'Valores registrados en cada ronda. Haz clic en una gráfica para cambiar la ronda del visor.';
+    this.updateNote();
     this.draw();
   }
 
-  createChart(metric, raw, average) {
+  createChart(group) {
     const figure = document.createElement('figure');
     figure.className = 'history-chart';
-    figure.style.setProperty('--series', metric.color);
     const title = document.createElement('h3');
-    title.textContent = metric.title;
+    title.textContent = group.title;
     const description = document.createElement('p');
-    description.textContent = metric.description;
+    description.textContent = group.description;
+    const round = document.createElement('output');
+    round.setAttribute('aria-live', 'off');
+    const caption = document.createElement('figcaption');
+    caption.append(title, round);
+    figure.append(caption, description);
+
+    const legend = document.createElement('ul');
+    legend.className = 'history-legend';
+    const series = group.series.flatMap((item) => {
+      const raw = this.rows.map(item.read);
+      if (!raw.some(Number.isFinite)) return [];
+      const entry = document.createElement('li');
+      entry.style.setProperty('--series', item.color);
+      const value = document.createElement('output');
+      value.setAttribute('aria-live', 'off');
+      entry.append(item.name, value);
+      legend.append(entry);
+      return [{ ...item, raw, average: historyAverage(this.rows, raw, this.window), value }];
+    });
+    if (!series.length) {
+      const empty = document.createElement('div');
+      empty.className = 'history-empty';
+      const message = document.createElement('p');
+      message.textContent = group.empty;
+      empty.append(message);
+      figure.append(empty);
+      return { figure };
+    }
+
     const panel = document.createElement('div');
     panel.className = 'history-plot';
     const canvas = document.createElement('canvas');
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `${metric.title} por ronda. Usa las flechas para cambiar la ronda.`);
+    canvas.setAttribute('aria-label', `${group.title} por ronda. Usa las flechas para cambiar de ronda.`);
     canvas.tabIndex = 0;
-    const cursor = document.createElement('span');
-    cursor.className = 'history-cursor';
-    const marker = document.createElement('span');
-    marker.className = 'history-point';
-    const selected = document.createElement('output');
-    selected.setAttribute('aria-live', 'off');
-    const caption = document.createElement('figcaption');
-    caption.append(title, selected);
-    panel.append(canvas, cursor, marker);
-    figure.append(caption, description, panel);
-    const chart = { metric, raw, average, figure, canvas, cursor, marker, selected };
-    canvas.addEventListener('click', (event) => {
-      const bounds = canvas.getBoundingClientRect();
-      const { first, last, left, width } = chart.plot;
-      const fraction = Math.max(0, Math.min(1, (event.clientX - bounds.left - left) / width));
+    panel.append(canvas);
+    figure.append(legend, panel);
+    const chart = { figure, canvas, round, group, series };
+    canvas.addEventListener('click', ({ clientX }) => {
+      if (!chart.plot) return;
+      const { first, last, left, right } = chart.plot;
+      const position = clientX - canvas.getBoundingClientRect().left;
+      const fraction = Math.max(0, Math.min(1, (position - left) / (right - left)));
       this.onSelect(this.nearest(first + fraction * (last - first)));
     });
     canvas.addEventListener('keydown', (event) => {
@@ -135,91 +182,102 @@ class RoundHistory {
   }
 
   draw() {
-    for (const chart of this.charts) this.drawChart(chart);
+    for (const chart of this.charts) if (chart.canvas) this.prepare(chart);
     this.select(this.index, true);
   }
 
-  drawChart(chart) {
-    const { canvas, metric } = chart;
-    const series = chart[this.mode];
+  prepare(chart) {
+    const { canvas, series, group } = chart;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (width < 90 || !height) return;
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const left = 49;
-    const top = 10;
-    const plotWidth = width - left - 14;
-    const plotHeight = height - top - 31;
-    const bottom = top + plotHeight;
-    const first = this.rows[0].round;
-    const last = this.rows.at(-1).round;
-    const max = chart.raw.reduce((highest, value) => Number.isFinite(value) ? Math.max(highest, value) : highest, 0);
-    const step = 10 ** Math.floor(Math.log10((max || 1) / 4));
-    const upper = metric.ratio ? 1 : Math.ceil((max || 1) / (4 * step)) * 4 * step;
-    const x = (round) => first === last ? left + plotWidth / 2 : left + ((round - first) / (last - first)) * plotWidth;
-    const y = (value) => bottom - (value / upper) * plotHeight;
-    chart.plot = { x, y, first, last, left, top, bottom, width: plotWidth };
-
-    ctx.font = '11px Segoe UI, sans-serif';
-    ctx.fillStyle = '#4d6173';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    for (let tick = 0; tick <= 4; tick += 1) {
-      const value = (tick / 4) * upper;
-      ctx.strokeStyle = '#e1e8ee';
-      ctx.beginPath();
-      ctx.moveTo(left, y(value));
-      ctx.lineTo(left + plotWidth, y(value));
-      ctx.stroke();
-      ctx.fillText(historyValue(metric, value), left - 6, y(value));
+    const density = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    const left = 52, top = 10, right = width - 12, bottom = height - 28;
+    const first = this.rows[0].round, last = this.rows.at(-1).round;
+    const scale = historyScale(series.map((item) => item[this.mode]), group.ratio);
+    const x = (round) => first === last ? (left + right) / 2 : left + ((round - first) / (last - first)) * (right - left);
+    const y = (value) => bottom - ((value - scale.min) / (scale.max - scale.min)) * (bottom - top);
+    chart.plot = { x, y, first, last, left, right, top, bottom, scale, width, height, density };
+    for (const item of series) {
+      const values = item[this.mode];
+      item.path = new Path2D();
+      item.dots = new Path2D();
+      values.forEach((value, index) => {
+        if (!Number.isFinite(value)) return;
+        const round = this.rows[index].round;
+        const before = Number.isFinite(values[index - 1]) && this.rows[index - 1].round === round - 1;
+        const after = Number.isFinite(values[index + 1]) && this.rows[index + 1].round === round + 1;
+        if (before) item.path.lineTo(x(round), y(value));
+        else item.path.moveTo(x(round), y(value));
+        if (!before && !after) item.dots.rect(x(round) - 2, y(value) - 2, 4, 4);
+      });
     }
-    ctx.textBaseline = 'top';
-    const ticks = [...new Set([first, Math.round((first + last) / 2), last])];
-    for (const round of ticks) {
-      ctx.textAlign = ticks.length === 1 ? 'center' : round === first ? 'left' : round === last ? 'right' : 'center';
-      ctx.fillText(historyRound.format(round), x(round), bottom + 5);
-    }
-    ctx.textAlign = 'center';
-    ctx.fillText('Ronda', left + plotWidth / 2, bottom + 19);
-
-    ctx.strokeStyle = metric.color;
-    ctx.fillStyle = metric.color;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    series.forEach((value, index) => {
-      if (!Number.isFinite(value)) return;
-      const round = this.rows[index].round;
-      if (Number.isFinite(series[index - 1]) && round - this.rows[index - 1].round === 1) ctx.lineTo(x(round), y(value));
-      else ctx.moveTo(x(round), y(value));
-    });
-    ctx.stroke();
-    series.forEach((value, index) => {
-      if (!Number.isFinite(value)) return;
-      const round = this.rows[index].round;
-      const leftConnected = Number.isFinite(series[index - 1]) && round - this.rows[index - 1].round === 1;
-      const rightConnected = Number.isFinite(series[index + 1]) && this.rows[index + 1].round - round === 1;
-      if (!leftConnected && !rightConnected) ctx.fillRect(x(round) - 2, y(value) - 2, 4, 4);
-    });
   }
 
   select(index, force = false) {
     if (!this.rows || (!force && index === this.index)) return;
     this.index = index;
     const { round } = this.rows[index];
-    for (const chart of this.charts) {
-      if (!chart.plot) continue;
-      const { x, y, top, bottom } = chart.plot;
-      const value = chart[this.mode][index];
-      const left = `${x(round)}px`;
-      Object.assign(chart.cursor.style, { left, top: `${top}px`, height: `${bottom - top}px` });
-      chart.marker.hidden = !Number.isFinite(value);
-      if (!chart.marker.hidden) Object.assign(chart.marker.style, { left, top: `${y(value)}px` });
-      const label = Number.isFinite(value) ? historyValue(chart.metric, value) : 'Sin dato';
-      chart.selected.textContent = `Ronda ${historyRound.format(round)} · ${label}`;
+    for (const chart of this.charts) if (chart.plot) this.paint(chart, round);
+  }
+
+  paint(chart, round) {
+    const { canvas, plot, group, series } = chart;
+    const { x, y, first, last, top, bottom, left, right, width, height, density, scale } = plot;
+    const format = group.ratio ? historyPercent : historyNumber;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = '11px Segoe UI, sans-serif';
+    ctx.fillStyle = '#adb7d6';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (const value of scale.ticks) {
+      ctx.strokeStyle = value === 0 && scale.min < 0 ? '#7383a9' : '#30395a';
+      ctx.beginPath();
+      ctx.moveTo(left, y(value));
+      ctx.lineTo(right, y(value));
+      ctx.stroke();
+      ctx.fillText(format.format(value), left - 6, y(value));
+    }
+
+    ctx.textBaseline = 'top';
+    const ticks = [...new Set([first, Math.round((first + last) / 2), last])];
+    for (const tick of ticks) {
+      ctx.textAlign = ticks.length === 1 ? 'center' : tick === first ? 'left' : tick === last ? 'right' : 'center';
+      ctx.fillText(historyRound.format(tick), x(tick), bottom + 5);
+    }
+    const activeX = x(round);
+    ctx.strokeStyle = '#91a0bf';
+    ctx.beginPath();
+    ctx.moveTo(activeX, top);
+    ctx.lineTo(activeX, bottom);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left - 2, top - 3, activeX - left + 3, bottom - top + 6);
+    ctx.clip();
+    ctx.lineWidth = 1.7;
+    for (const item of series) {
+      ctx.strokeStyle = item.color;
+      ctx.fillStyle = item.color;
+      ctx.stroke(item.path);
+      ctx.fill(item.dots);
+    }
+    ctx.restore();
+
+    chart.round.textContent = `Ronda ${historyRound.format(round)}`;
+    for (const item of series) {
+      const value = item[this.mode][this.index];
+      item.value.textContent = Number.isFinite(value) ? format.format(value) : '—';
+      if (!Number.isFinite(value)) continue;
+      ctx.fillStyle = item.color;
+      ctx.beginPath();
+      ctx.arc(activeX, y(value), 3.2, 0, 2 * Math.PI);
+      ctx.fill();
     }
   }
 }
