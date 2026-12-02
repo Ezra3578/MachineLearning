@@ -9,9 +9,7 @@ Universidad Distrital Francisco José de Caldas, 2026-III.
 
 The system learns to generate images, to tell them from real images and to prioritize a reconstruction audit. On Fashion-MNIST, nine 6,000-round runs with one or two detectors and Double DQN or fixed policies are compared, with extensions that use four detectors and six seeds. Generators and detectors from different stages are crossed. PneumoniaMNIST tests how distinguishable the generated radiographs are and what happens when they are added to the training data of a pneumonia classifier.
 
-[Final report](group3_final_project.pdf) · [Aggregate results](results/figures/metrics.json) · [Figures](results/figures/) · [Runs and checkpoints](results/runs/) · [LaTeX repository of the report](https://github.com/Jhojan98/tex-team3-machine-learning) · Video (5 to 10 min): **pending, the link will be added here when it is published**
-
-The four documents that make up the report are in [`documents/`](documents/): [1. System design](documents/group3_1_system_design.pdf), [2. Experimental results and analysis](documents/group3_2_experimental_results.pdf), [3. Multi-agent analysis](documents/group3_3_multiagent_analysis.pdf) and [4. Domain integration and validation](documents/group3_4_domain_integration.pdf). All five PDFs are built from the same LaTeX sections, so they agree. The LaTeX source and the instructions to build the PDFs are in the repository linked above.
+The four documents that make up the report are in [`documents/`](documents/): [1. System design](documents/group3_1_system_design.pdf), [2. Experimental results and analysis](documents/group3_2_experimental_results.pdf), [3. Multi-agent analysis](documents/group3_3_multiagent_analysis.pdf) and [4. Domain integration and validation](documents/group3_4_domain_integration.pdf). All five PDFs are built from the same LaTeX sections, so they agree.
 
 ## Results
 
