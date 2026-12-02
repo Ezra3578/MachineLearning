@@ -66,12 +66,14 @@ def test_tables_are_built_from_the_saved_metrics(tmp_path):
     report_tables.build_fashion_tables(metrics, tmp_path)
     report_tables.build_medical_tables(metrics, runs, tmp_path)
     report_tables.build_extended_tables(metrics, tmp_path)
+    report_tables.build_game_tables(metrics, tmp_path)
     report_tables.build_macros(metrics, tmp_path)
     names = {path.stem for path in tmp_path.glob("*.tex")}
     assert {"windows", "actions", "audit", "quality", "external", "ablation", "recovery", "medical"} <= names
     macros = (tmp_path / "macros.tex").read_text(encoding="utf-8")
     assert r"\newcommand{\LateBaDqnTwo}{61.5}" in macros and r"\newcommand{\LateBaFixedTwo}{61.4}" in macros
-    assert "scaling" not in names  # the extended tables appear only when their runs are archived
+    # The extended tables exist because the extended runs are archived with the saved metrics.
+    assert {"scaling", "six_seeds", "medical_generators", "baseline_w1", "empirical_game", "robustness"} <= names
 
 
 @pytest.mark.slow

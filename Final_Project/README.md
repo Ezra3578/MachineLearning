@@ -2,11 +2,14 @@
 
 El sistema aprende a generar imágenes, distinguirlas de imágenes reales y priorizar una auditoría de reconstrucción. En Fashion-MNIST se comparan nueve corridas de 6.000 rondas con uno o dos discriminadores y políticas Double DQN o fijas. Se cruzan generadores y detectores de distintas etapas. PneumoniaMNIST pone a prueba la distinguibilidad de las radiografías generadas y su efecto al entrenar un clasificador de neumonía.
 
-[Informe final](group3_final_project.pdf) · [Resultados agregados](results/figures/metrics.json) · [Figuras](results/figures/) · [Corridas y checkpoints](results/runs/) · [Repositorio del artículo](https://github.com/Jhojan98/tex-team3-machine-learning)
+[Informe final](group3_final_project.pdf) · [Resultados agregados](results/figures/metrics.json) · [Figuras](results/figures/) · [Corridas y checkpoints](results/runs/) · [Repositorio del artículo](https://github.com/Jhojan98/tex-team3-machine-learning) · Video (5 a 10 min): **pendiente, se enlazará aquí cuando se publique**
+
+Los cuatro documentos que forman el informe, en [`documents/`](documents/): [1. Diseño del sistema](documents/group3_1_system_design.pdf), [2. Resultados experimentales y análisis](documents/group3_2_experimental_results.pdf), [3. Análisis multiagente](documents/group3_3_multiagent_analysis.pdf) y [4. Integración y validación en el dominio](documents/group3_4_domain_integration.pdf).
 
 ## Resultados
 
 - **Fashion-MNIST.** La exactitud balanceada de los dos discriminadores con DQN aumentó del 50,6 % al 61,5 % entre las primeras y las últimas 1.000 rondas. Los generadores tardíos recuperaron parte de la tasa de engaño ante detectores congelados. La distancia de Fréchet aumentó de 2,065 en el generador inicial de W5 a 4,689 en la condición de dos detectores con DQN. La precisión de auditoría también cayó, del 32,4 % al 27,5 % en esa condición.
+- **Experimentos añadidos.** Con 1, 2 y 4 detectores, la exactitud balanceada tardía baja de 72,5 % a 61,5 % y a 53,8 %, y la distancia de Fréchet baja de 5,55 a 4,69 y a 3,92. Con seis semillas, DQN×2 y Fixed×2 no se distinguen (diferencia de +0,2 puntos, intervalo del 95 % de −2,1 a +2,5). Con tres generadores médicos, el cambio medio del AUC al añadir sintéticos es −0,0070 (−0,0132, −0,0051 y −0,0027 por generador). El detalle está en `results/figures/metrics.json` y en los documentos 2 a 4.
 - **PneumoniaMNIST.** El detector independiente alcanzó 1,000 de ROC-AUC redondeada. Con el mismo presupuesto de entrenamiento, el AUC del clasificador fue 0,9757 con datos reales, 0,9625 al agregar sintéticos y 0,9698 al agregar remuestreo real con las mismas proporciones por clase. Las tres semillas de clasificación comparten el mismo generador médico entrenado.
 
 ## Reproducir tablas y figuras a partir de las corridas guardadas
@@ -38,7 +41,7 @@ Instala un par compatible de PyTorch y torchvision según el equipo. `--device a
 & $python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ```
 
-Las corridas del informe usaron Windows, Radeon RX 6600 (`gfx1032`), Python 3.11.9, PyTorch `2.16.0a0+rocm10.3.0a20261116`, torchvision `0.30.0a0+rocm10.3.0a20261116`, NumPy 2.2.6, scikit-learn 1.9.1 y Matplotlib 3.11.2. Con el entorno ROCm del equipo se puede definir `$python = '.\Workshop_2\.venv-rocm\Scripts\python.exe'`. La [guía de TheRock](https://github.com/ROCm/TheRock/blob/main/RELEASES.md#installing-pytorch) describe la instalación en un equipo compatible y su [matriz de GPU](https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md#amd-radeon---windows) enumera el soporte de `gfx1032`. Las compilaciones nocturnas pueden rotar. Cambiar de backend puede cambiar el muestreo, los resultados numéricos y los tiempos.
+Las corridas del informe usaron Windows, Radeon RX 6600 (`gfx1032`), Python 3.11.9, PyTorch `2.16.0a0+rocm10.3.0a20261116` y torchvision `0.30.0a0+rocm10.3.0a20261116` en la primera entrega, y PyTorch `2.15.0+rocm10.3.0a20261201` y torchvision `0.29.2+rocm10.3.0a20261201` en el entorno de [`requirements-rocm-freeze.txt`](requirements-rocm-freeze.txt), NumPy 2.2.6, scikit-learn 1.9.1 y Matplotlib 3.11.2. Con el entorno ROCm del equipo se puede definir `$python = '.\Workshop_2\.venv-rocm\Scripts\python.exe'`. La [guía de TheRock](https://github.com/ROCm/TheRock/blob/main/RELEASES.md#installing-pytorch) describe la instalación en un equipo compatible y su [matriz de GPU](https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md#amd-radeon---windows) enumera el soporte de `gfx1032`. Las compilaciones nocturnas pueden rotar. Cambiar de backend puede cambiar el muestreo, los resultados numéricos y los tiempos.
 
 Fashion-MNIST se lee de los IDX de W1 con los índices estratificados 70/15/15 de W2. Los pesos de referencia de W2, W4 y W5 están versionados. Para el dominio médico, descarga el archivo de 28 × 28 en la carpeta esperada y verifica su huella. También puedes indicar otra carpeta con `-DataRoot`. [Distribución oficial en Zenodo](https://zenodo.org/records/10519652)
 
@@ -61,6 +64,21 @@ Repite las evaluaciones con los modelos guardados o genera todas las corridas en
 ```
 
 `evaluate` repite los cruces de Fashion-MNIST para lotes de 1.024 imágenes reales, entrena los clasificadores médicos de cada semilla y calcula diferencias de AUC con bootstrap pareado. `full` también entrena las tres condiciones principales y dos ablaciones a semillas 42, 43 y 44, y el juego médico a semilla 42. En la RX 6600, una corrida principal tardó unos cinco minutos, y el bloque completo requiere cerca de una hora. Usa `-Device cpu` para comprobaciones cortas si no hay GPU.
+
+## Tiempos de reproducción en CPU
+
+Medidos en un portátil con 4 hilos de CPU (sin GPU): unos 0,5 s por ronda con 1, 2 o 4 detectores. Una corrida de 6.000 rondas tarda unos 50 min.
+
+| Qué | Tiempo aproximado en CPU |
+|---|---|
+| `-Stage saved` (figuras, `metrics.json` y tablas desde las corridas guardadas) | 30 s a 1 min |
+| `pytest Final_Project` / `-m slow` | 30 s / 1 min |
+| Calidad por checkpoint (9 corridas), Q-valores, robustez y línea base W1 | 9 + 0,2 + 1 + 4 min |
+| `-Stage evaluate` | decenas de minutos |
+| `-Stage full` (63.000 rondas) | unas 9 h |
+| `-Stage extended` (E1 a E3, 27.000 rondas, más evaluaciones) | unas 4 h |
+
+En la RX 6600 una corrida principal tardó unos 5 minutos. Las versiones exactas del entorno ROCm del equipo están en [`requirements-rocm-freeze.txt`](requirements-rocm-freeze.txt).
 
 ## Prueba de integración y reanudación
 

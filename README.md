@@ -26,4 +26,4 @@ Code, checkpoints, training logs, and reports for the Machine Learning course pr
 
 ## Final project
 
-Team 3 trained generator, discriminator, and evaluator agents on Fashion-MNIST and tested whether synthetic PneumoniaMNIST images improve a pneumonia classifier. The final project includes the report, 15 Fashion-MNIST training runs, medical experiments, checkpoints, logs, and reproduction commands. [Project README](Final_Project/README.md) · [Final report](Final_Project/group3_final_project.pdf)
+Team 3 trained generator, discriminator, and evaluator agents on Fashion-MNIST and tested whether synthetic PneumoniaMNIST images improve a pneumonia classifier. The final project includes the report and four companion documents, 15 Fashion-MNIST training runs plus runs with four detectors, six seeds and a standardized classical detector, three medical generators with nine pneumonia classifiers, checkpoints, logs, automatic tests, and reproduction commands. [Project README](Final_Project/README.md) · [Final report](Final_Project/group3_final_project.pdf) · [Companion documents](Final_Project/documents/) · Video: pending (link to be added)
