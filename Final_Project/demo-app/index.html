@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="estilos.css">
   <script src="origen.js" defer></script>
   <script src="carga-registro.js" defer></script>
+  <script src="historial.js" defer></script>
   <script src="simulacion.js" defer></script>
 </head>
 <body>
@@ -109,6 +110,18 @@
         <div><dt>Precisión de auditoría</dt><dd id="audit-precision"></dd></div>
         <div><dt>Tiempo registrado</dt><dd id="duration"></dd></div>
       </dl>
+    </section>
+
+    <section class="history" id="history" aria-labelledby="history-title" hidden>
+      <div class="history-header">
+        <h2 id="history-title">Evolución del entrenamiento</h2>
+        <div class="history-modes" aria-label="Vista de las métricas" role="group">
+          <button type="button" data-history-mode="average" aria-pressed="true">Media móvil</button>
+          <button type="button" data-history-mode="raw" aria-pressed="false">Por ronda</button>
+        </div>
+      </div>
+      <p id="history-note">Media de las últimas 250 rondas. Haz clic en una gráfica para cambiar la ronda del visor.</p>
+      <div id="history-charts" class="history-charts"></div>
     </section>
 
     <footer>

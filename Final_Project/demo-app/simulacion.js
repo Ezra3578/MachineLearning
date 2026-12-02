@@ -26,6 +26,7 @@ const roundRange = find('round-range');
 const canvases = [find('real-image'), find('generated-image')];
 const monitors = document.querySelector('.monitors');
 const sampleControls = document.querySelector('.sample-controls');
+const history = new RoundHistory(find('history'), (index) => selectIndex(index));
 
 function describeRound(row, run) {
   const { actions, metrics, rewards, model_losses: losses, policy_losses: policies } = row;
@@ -199,6 +200,7 @@ function render() {
   find('audit-precision').textContent = percent(row.rewards.evaluator);
   find('duration').textContent = row.seconds < 1 ? `${decimal(row.seconds * 1000)} ms` : `${decimal(row.seconds)} s`;
   find('announcement').textContent = `Ronda ${row.round}, paso ${step + 1}. ${title}.`;
+  history.select(index);
   void renderImages();
 }
 
@@ -240,6 +242,7 @@ function showRun(run) {
   monitors.hidden = true;
   sampleControls.hidden = true;
   state.run = run;
+  history.setRows(run.rows);
   state.step = 0;
   roundInput.min = run.rows[0].round;
   roundInput.max = run.rows.at(-1).round;
