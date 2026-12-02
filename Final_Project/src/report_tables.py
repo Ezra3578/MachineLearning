@@ -431,7 +431,7 @@ def build_macros(metrics: dict, destination: Path) -> None:
         ),
         "MedicalAbstract": (
             f"The independent detector reached test ROC-AUC {medical['independent_realism_detector']:.3f}. "
-            f"Pneumonia classifier AUC averaged {medical['real_only']:.4f} with real data, "
+            f"For the first generator, pneumonia classifier AUC averaged {medical['real_only']:.4f} with real data, "
             f"{medical['real_and_synthetic']:.4f} with synthetics, and "
             f"{medical['real_and_resampled_real']:.4f} with matched resampling."
         ),

@@ -11,7 +11,6 @@ from pathlib import Path
 
 import torch
 from torch import Tensor
-from torch.nn import functional as F
 
 from ..agents.models import ClassicalDetector, load_models, make_detectors
 from ..agents.policy import Policy
