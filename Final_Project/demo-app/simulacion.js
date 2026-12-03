@@ -3,10 +3,8 @@
 const find = (id) => document.getElementById(id);
 const archive = new URL(window.DEMO_ARCHIVE_BASE, location.href);
 const repository = 'https://github.com/Ezra3578/MachineLearning';
-const percentages = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 1 });
-const decimals = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 4 });
-const percent = (value) => percentages.format(value);
-const decimal = (value) => Number.isFinite(value) ? decimals.format(value) : 'Sin dato registrado';
+const percent = (value) => demoNumber(value, 'percent');
+const decimal = (value) => Number.isFinite(value) ? demoNumber(value, 'decimal') : 'Sin dato registrado';
 const labels = {
   normal: 'Ruido normal', clipped: 'Ruido recortado',
   current: 'Sintéticas de esta ronda', replay: 'Sintéticas de la ronda anterior',
@@ -17,7 +15,7 @@ const headings = [
   'Elegir las acciones', 'Generar imágenes', 'Ajustar los detectores', 'Ajustar el generador',
   'Entrenar el autoencoder', 'Volver a medir el probe', 'Auditar las sintéticas', 'Cerrar la ronda',
 ];
-const state = { run: null, index: 0, step: 0, sample: 0, timer: null, request: 0, drawing: 0 };
+const state = { run: null, index: 0, step: 0, sample: 0, timer: null, request: 0, drawing: 0, feedback: null };
 const catalog = new Map();
 const imageCache = new Map();
 const runSelect = find('run-select');
@@ -32,13 +30,15 @@ function describeRound(row, run) {
   const { actions, metrics, rewards, model_losses: losses, policy_losses: policies } = row;
   const detectors = Object.entries(DETECTOR_NAMES).filter(([key]) => Object.hasOwn(actions, key));
   const detectorActions = detectors.map(([key, name]) => [name, labels[actions[key]]]);
-  const detectorNames = detectors.map(([, name]) => name).join(' + ');
+  const detectorNames = detectors.map(([, name]) => t(name)).join(' + ');
   const usesGan = Object.hasOwn(actions, 'generator');
   const fixed = run.mode === 'fixed';
   const policy = fixed ? 'Fixed schedule' : run.mode === 'dqn' ? 'Double DQN' : 'Selección de acciones';
   const batch = run.batchSize;
   const auditCount = Number.isSafeInteger(batch) && batch > 0 ? Math.max(1, Math.floor(batch / 4)) : null;
-  const auditResult = auditCount ? `${Math.round(rewards.evaluator * auditCount)} de ${auditCount} imágenes` : percent(rewards.evaluator);
+  const auditResult = auditCount
+    ? t('{count} de {total} imágenes', { count: Math.round(rewards.evaluator * auditCount), total: auditCount })
+    : percent(rewards.evaluator);
   return [
     ['policy', policy, 'Elegir las acciones', fixed
       ? 'La regla fija alterna las acciones disponibles de los agentes.'
@@ -90,13 +90,15 @@ function makeButton(text, onClick) {
 
 const stepButtons = headings.map((heading, index) => {
   const item = document.createElement('li');
-  const button = makeButton(heading, () => setStep(index));
+  const button = makeButton('', () => setStep(index));
   button.className = 'step-button';
   const number = document.createElement('span');
   number.className = 'step-number';
   number.setAttribute('aria-hidden', 'true');
   number.textContent = index + 1;
-  button.prepend(number);
+  const label = document.createElement('span');
+  localizeText(label, heading);
+  button.append(number, label);
   item.append(button);
   find('steps').append(item);
   return button;
@@ -107,8 +109,8 @@ function renderEvidence(items) {
     const group = document.createElement('div');
     const term = document.createElement('dt');
     const detail = document.createElement('dd');
-    term.textContent = label;
-    detail.textContent = value;
+    term.textContent = t(label);
+    detail.textContent = t(value);
     group.append(term, detail);
     return group;
   }));
@@ -126,8 +128,8 @@ function imageFor(checkpoint) {
 function imageNotice(message) {
   monitors.hidden = true;
   sampleControls.hidden = true;
-  find('sample-badge').textContent = 'Sin muestra';
-  find('sample-note').textContent = message;
+  find('sample-badge').textContent = t('Sin muestra');
+  find('sample-note').textContent = t(message);
 }
 
 async function renderImages() {
@@ -149,27 +151,27 @@ async function renderImages() {
     monitors.hidden = false;
     sampleControls.hidden = false;
     find('sample-previous').disabled = find('sample-next').disabled = count === 1;
-    find('sample-badge').textContent = `Mosaico de la ronda ${checkpoint.round}`;
-    find('sample-status').textContent = `Ejemplo ${state.sample + 1} de ${count}`;
+    find('sample-badge').textContent = t('Mosaico de la ronda {round}', { round: checkpoint.round });
+    find('sample-status').textContent = t('Ejemplo {index} de {count}', { index: state.sample + 1, count });
     const isAudit = state.step === 6;
-    const label = isAudit ? 'Oclusión ilustrativa' : Object.hasOwn(row.actions, 'generator') ? 'Imagen generada por DCGAN' : 'Imagen transformada';
+    const label = t(isAudit ? 'Oclusión ilustrativa' : Object.hasOwn(row.actions, 'generator') ? 'Imagen generada por DCGAN' : 'Imagen transformada');
     const dot = document.createElement('span');
     dot.className = 'dot';
     dot.setAttribute('aria-hidden', 'true');
     find('generated-caption').replaceChildren(dot, label);
-    canvases[0].setAttribute('aria-label', 'Ejemplo real del mosaico de este run');
+    canvases[0].setAttribute('aria-label', t('Ejemplo real del mosaico de este run'));
     canvases[1].setAttribute('aria-label', label);
     find('occlusion').hidden = !isAudit;
-    const provenance = checkpoint.round === row.round ? `Muestras de ${run.name} guardadas en esta ronda.`
-      : `Ronda ${row.round} sin mosaico. Se muestran ejemplos de ${run.name}, ronda ${checkpoint.round}.`;
-    find('sample-note').textContent = isAudit ? `${provenance} El recuadro ilustra la oclusión del centro.` : provenance;
+    const provenance = checkpoint.round === row.round ? t('Muestras de {run} guardadas en esta ronda.', { run: run.name })
+      : t('Ronda {round} sin mosaico. Se muestran ejemplos de {run}, ronda {checkpoint}.', { round: row.round, run: run.name, checkpoint: checkpoint.round });
+    find('sample-note').textContent = isAudit ? `${provenance} ${t('El recuadro ilustra la oclusión del centro.')}` : provenance;
     canvases.forEach((canvas, index) => {
       const context = canvas.getContext('2d');
       context.clearRect(0, 0, 28, 28);
       context.drawImage(image, 2 + state.sample * 30, 2 + index * 30, 28, 28, 0, 0, 28, 28);
     });
   } catch {
-    if (request === state.drawing) imageNotice(`No se pudo abrir ${checkpoint.file} como mosaico de este run.`);
+    if (request === state.drawing) imageNotice(t('No se pudo abrir {file} como mosaico de este run.', { file: checkpoint.file }));
   }
 }
 
@@ -178,9 +180,10 @@ function render(announce = true) {
   const row = run.rows[index];
   const [family, model, title, description, evidence] = describeRound(row, run)[step];
   roundRange.value = index + 1;
-  roundRange.setAttribute('aria-valuetext', `Ronda ${row.round}`);
+  const roundLabel = t('Ronda {round}', { round: row.round });
+  roundRange.setAttribute('aria-valuetext', roundLabel);
   roundInput.value = row.round;
-  find('step-counter').textContent = `${step + 1} de ${headings.length}`;
+  find('step-counter').textContent = t('{step} de {total}', { step: step + 1, total: headings.length });
   stepButtons.forEach((button, buttonIndex) => {
     if (buttonIndex === step) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
@@ -188,18 +191,18 @@ function render(announce = true) {
   find('previous').disabled = step === 0;
   find('next').disabled = step === headings.length - 1;
   find('play').setAttribute('aria-pressed', state.timer !== null);
-  find('play').textContent = state.timer === null ? 'Reproducir' : 'Pausar';
-  find('step-model').textContent = model;
-  find('step-title').textContent = title;
-  find('step-description').textContent = description;
+  find('play').textContent = t(state.timer === null ? 'Reproducir' : 'Pausar');
+  find('step-model').textContent = t(model);
+  find('step-title').textContent = t(title);
+  find('step-description').textContent = t(description);
   find('step-description').closest('section').dataset.family = family;
   renderEvidence(evidence);
-  find('metrics-round').textContent = `Ronda ${row.round}`;
+  find('metrics-round').textContent = roundLabel;
   find('accuracy').textContent = percent(row.metrics.detector_accuracy);
   find('fooled').textContent = percent(row.metrics.fool_rate);
   find('audit-precision').textContent = percent(row.rewards.evaluator);
   find('duration').textContent = row.seconds < 1 ? `${decimal(row.seconds * 1000)} ms` : `${decimal(row.seconds)} s`;
-  if (announce) find('announcement').textContent = `Ronda ${row.round}, paso ${step + 1}. ${title}.`;
+  if (announce) find('announcement').textContent = t('Ronda {round}, paso {step}. {title}.', { round: row.round, step: step + 1, title: t(title) });
   history.select(index);
   void renderImages();
 }
@@ -222,7 +225,7 @@ function selectRound(round) {
   const index = state.run.rows.findIndex((row) => row.round === round);
   if (index >= 0) selectIndex(index);
   else {
-    find('round-feedback').textContent = 'Esa ronda no aparece en el registro. Usa el deslizador para ver las disponibles.';
+    find('round-feedback').textContent = t('Esa ronda no aparece en el registro. Usa el deslizador para ver las disponibles.');
     roundInput.focus();
   }
 }
@@ -250,33 +253,40 @@ function showRun(run) {
   roundInput.max = run.rows.at(-1).round;
   roundRange.max = run.rows.length;
   roundRange.disabled = run.rows.length === 1;
-  find('round-total').textContent = run.rows.length === 1 ? '1 registrada' : `${run.rows.length} registradas`;
   find('data-name').textContent = `${run.name}${datasets[run.dataset] ? ` · ${datasets[run.dataset]}` : ''}`;
   find('data-active').hidden = false;
   runSelect.value = run.id ?? '';
   const link = find('source-link');
   link.href = run.id ? `${repository}/tree/demoApp/Final_Project/results/runs/${run.id}` : `${repository}/tree/demoApp/Final_Project/demo-app`;
-  link.textContent = run.id ? 'Ver los archivos del run' : 'Ver el código en GitHub';
+  localizeText(link, run.id ? 'Ver los archivos del run' : 'Ver el código en GitHub');
   const buttons = run.samples.filter(({ round }) => run.rows.some((row) => row.round === round)).map(({ round }) => {
     const button = makeButton(String(round), () => selectRound(round));
-    button.setAttribute('aria-label', `Saltar al checkpoint de la ronda ${round}`);
+    button.dataset.round = round;
     return button;
   });
   find('checkpoints').replaceChildren(...buttons);
+  localizeRoundControls();
   find('checkpoints').hidden = buttons.length === 0;
   for (const selector of ['.round-control', '.workbench', '.metrics']) document.querySelector(selector).hidden = false;
   selectIndex(run.id ? run.rows.length - 1 : 0);
 }
 
 function report(message, error = false) {
+  state.feedback = { message, error };
+  renderReport();
+}
+
+function renderReport() {
+  if (!state.feedback) return;
+  const { message, error } = state.feedback;
   const status = find('import-feedback');
-  status.textContent = message;
+  status.textContent = typeof message === 'function' ? message() : t(message);
   status.dataset.error = String(error);
 }
 
 async function resource(url) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`No se pudo leer ${new URL(url, location.href).pathname.split('/').at(-1)}.`);
+  if (!response.ok) throw new DemoMessage('No se pudo leer {file}.', { file: new URL(url, location.href).pathname.split('/').at(-1) });
   return response;
 }
 
@@ -294,11 +304,11 @@ async function openRun(load) {
     }
     showRun(run);
     const imageCount = run.samples.length;
-    report(`${run.rows.length} rondas · ${imageCount} ${imageCount === 1 ? 'mosaico' : 'mosaicos'}`);
+    report(() => `${t(run.rows.length === 1 ? '1 ronda' : '{count} rondas', { count: demoNumber(run.rows.length) })} · ${t(imageCount === 1 ? '1 mosaico' : '{count} mosaicos', { count: demoNumber(imageCount) })}`);
   } catch (error) {
     if (request !== state.request) return;
     runSelect.value = state.run?.id ?? '';
-    report(error.message, true);
+    report(error instanceof DemoMessage ? () => t(error.key, error.values) : 'No se pudo abrir el registro.', true);
   }
 }
 
@@ -314,7 +324,9 @@ function openArchived(run) {
 async function loadCatalog() {
   try {
     const items = await (await resource('catalogo.json')).json();
-    runSelect.replaceChildren(new Option('Selecciona un run', ''));
+    const placeholder = new Option('', '');
+    localizeText(placeholder, 'Selecciona un run');
+    runSelect.replaceChildren(placeholder);
     for (const [dataset, label] of Object.entries(datasets)) {
       const group = document.createElement('optgroup');
       group.label = label;
@@ -354,7 +366,7 @@ find('run-folder').addEventListener('change', (event) => {
   if (!files.length) return;
   void openRun(async () => {
     const logs = files.filter(({ name }) => /^rounds\.jsonl?$/i.test(name));
-    if (logs.length !== 1) throw new Error('Selecciona una carpeta con un solo rounds.jsonl o rounds.json.');
+    if (logs.length !== 1) throw new DemoMessage('Selecciona una carpeta con un solo rounds.jsonl o rounds.json.');
     const [log] = logs;
     const parent = log.webkitRelativePath.slice(0, log.webkitRelativePath.lastIndexOf('/') + 1);
     const summary = files.find((file) => file.webkitRelativePath === `${parent}summary.json`);
@@ -394,5 +406,22 @@ for (const [id, offset] of [['sample-previous', -1], ['sample-next', 1]]) {
     void renderImages();
   });
 }
+
+function localizeRoundControls() {
+  const total = state.run.rows.length;
+  find('round-total').textContent = t(total === 1 ? '1 registrada' : '{count} registradas', { count: demoNumber(total) });
+  for (const button of find('checkpoints').children) {
+    button.setAttribute('aria-label', t('Saltar al checkpoint de la ronda {round}', { round: button.dataset.round }));
+  }
+}
+
+document.addEventListener('demo-preferences', () => {
+  renderReport();
+  if (!state.run) return;
+  if (find('round-feedback').textContent) find('round-feedback').textContent = t('Esa ronda no aparece en el registro. Usa el deslizador para ver las disponibles.');
+  localizeRoundControls();
+  history.refreshPreferences();
+  render(false);
+});
 
 void loadCatalog();

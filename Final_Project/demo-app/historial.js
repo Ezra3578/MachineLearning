@@ -5,9 +5,10 @@ const colorsByAgent = {
   vanilla: '#315e9a', mlp: '#7051a6', residual: '#116979',
   classical: '#315e9a', classical_scaled: '#315e9a',
 };
-const historyPercent = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 1 });
-const historyNumber = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 4 });
-const historyRound = new Intl.NumberFormat('es-CO');
+const darkSeriesColors = {
+  '#a93754': '#ff9bb1', '#8d571a': '#f5c578', '#23715c': '#8de1bd',
+  '#315e9a': '#9dbfff', '#7051a6': '#d2baff', '#116979': '#80dce9',
+};
 
 function historyAverage(rows, values, window) {
   let start = 0;
@@ -76,6 +77,7 @@ class RoundHistory {
     this.grid = section.querySelector('#history-charts');
     this.note = section.querySelector('#history-note');
     this.playButton = section.querySelector('#history-play');
+    this.playButton.textContent = t('Reproducir rondas');
     this.speed = section.querySelector('#history-speed');
     this.onSelect = onSelect;
     this.mode = 'average';
@@ -110,7 +112,7 @@ class RoundHistory {
     let position = this.index === last ? 0 : this.index;
     this.onSelect(position, true);
     let previousTick = performance.now();
-    this.playButton.textContent = 'Pausar rondas';
+    this.playButton.textContent = t('Pausar rondas');
     this.timer = setInterval(() => {
       const now = performance.now();
       position = Math.min(last, position + (now - previousTick) * Number(this.speed.value) / 1000);
@@ -125,12 +127,24 @@ class RoundHistory {
     if (this.timer === null) return;
     clearInterval(this.timer);
     this.timer = null;
-    this.playButton.textContent = 'Reproducir rondas';
+    this.playButton.textContent = t('Reproducir rondas');
   }
 
   updateNote() {
-    const mode = this.mode === 'average' ? `Media móvil de ${this.window} rondas.` : 'Valores registrados por ronda.';
-    this.note.textContent = `${mode} Las curvas avanzan hasta la ronda seleccionada. Haz clic en una gráfica para cambiarla.`;
+    const mode = this.mode === 'average' ? t('Media móvil de {count} rondas.', { count: this.window }) : t('Valores registrados por ronda.');
+    this.note.textContent = `${mode} ${t('Las curvas avanzan hasta la ronda seleccionada. Haz clic en una gráfica para cambiarla.')}`;
+  }
+
+  refreshPreferences() {
+    this.playButton.textContent = t(this.timer === null ? 'Reproducir rondas' : 'Pausar rondas');
+    if (!this.rows) return;
+    this.updateNote();
+    for (const chart of this.charts) if (chart.canvas) this.labelChart(chart);
+    this.draw();
+  }
+
+  labelChart({ canvas, group }) {
+    canvas.setAttribute('aria-label', t('{title} por ronda. Usa las flechas para cambiar de ronda.', { title: t(group.title) }));
   }
 
   setMode(mode) {
@@ -145,9 +159,9 @@ class RoundHistory {
     const figure = document.createElement('figure');
     figure.className = 'history-chart';
     const title = document.createElement('h3');
-    title.textContent = group.title;
+    localizeText(title, group.title);
     const description = document.createElement('p');
-    description.textContent = group.description;
+    localizeText(description, group.description);
     const round = document.createElement('output');
     round.setAttribute('aria-live', 'off');
     const caption = document.createElement('figcaption');
@@ -160,18 +174,19 @@ class RoundHistory {
       const raw = this.rows.map(item.read);
       if (!raw.some(Number.isFinite)) return [];
       const entry = document.createElement('li');
-      entry.style.setProperty('--series', item.color);
+      const name = document.createElement('span');
+      localizeText(name, item.name);
       const value = document.createElement('output');
       value.setAttribute('aria-live', 'off');
-      entry.append(item.name, value);
+      entry.append(name, value);
       legend.append(entry);
-      return [{ ...item, raw, average: historyAverage(this.rows, raw, this.window), value }];
+      return [{ ...item, raw, average: historyAverage(this.rows, raw, this.window), value, entry }];
     });
     if (!series.length) {
       const empty = document.createElement('div');
       empty.className = 'history-empty';
       const message = document.createElement('p');
-      message.textContent = group.empty;
+      localizeText(message, group.empty);
       empty.append(message);
       figure.append(empty);
       return { figure };
@@ -181,11 +196,11 @@ class RoundHistory {
     panel.className = 'history-plot';
     const canvas = document.createElement('canvas');
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `${group.title} por ronda. Usa las flechas para cambiar de ronda.`);
     canvas.tabIndex = 0;
     panel.append(canvas);
     figure.append(legend, panel);
     const chart = { figure, canvas, round, group, series };
+    this.labelChart(chart);
     canvas.addEventListener('click', ({ clientX }) => {
       if (!chart.plot) return;
       const { first, last, left, right } = chart.plot;
@@ -215,6 +230,8 @@ class RoundHistory {
   }
 
   draw() {
+    const style = getComputedStyle(this.section);
+    this.ink = ['--muted', '--chart-grid', '--chart-zero', '--chart-cursor'].map((key) => style.getPropertyValue(key).trim());
     for (const chart of this.charts) if (chart.canvas) this.prepare(chart);
     this.select(this.index, true);
   }
@@ -234,6 +251,8 @@ class RoundHistory {
     const y = (value) => bottom - ((value - scale.min) / (scale.max - scale.min)) * (bottom - top);
     chart.plot = { x, y, first, last, left, right, top, bottom, scale, width, height, density };
     for (const item of series) {
+      item.displayColor = demoTheme === 'dark' ? darkSeriesColors[item.color] : item.color;
+      item.entry.style.setProperty('--series', item.displayColor);
       const values = item[this.mode];
       item.path = new Path2D();
       item.dots = new Path2D();
@@ -259,31 +278,32 @@ class RoundHistory {
   paint(chart, round) {
     const { canvas, plot, group, series } = chart;
     const { x, y, first, last, top, bottom, left, right, width, height, density, scale } = plot;
-    const format = group.ratio ? historyPercent : historyNumber;
+    const format = (value) => demoNumber(value, group.ratio ? 'percent' : 'chart');
     const ctx = canvas.getContext('2d');
     ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ctx.font = '11px Segoe UI, sans-serif';
-    ctx.fillStyle = '#4d6173';
+    const [muted, grid, zero, cursor] = this.ink;
+    ctx.fillStyle = muted;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     for (const value of scale.ticks) {
-      ctx.strokeStyle = value === 0 && scale.min < 0 ? '#9eafbd' : '#e1e8ee';
+      ctx.strokeStyle = value === 0 && scale.min < 0 ? zero : grid;
       ctx.beginPath();
       ctx.moveTo(left, y(value));
       ctx.lineTo(right, y(value));
       ctx.stroke();
-      ctx.fillText(format.format(value), left - 6, y(value));
+      ctx.fillText(format(value), left - 6, y(value));
     }
 
     ctx.textBaseline = 'top';
     const ticks = [...new Set([first, Math.round((first + last) / 2), last])];
     for (const tick of ticks) {
       ctx.textAlign = ticks.length === 1 ? 'center' : tick === first ? 'left' : tick === last ? 'right' : 'center';
-      ctx.fillText(historyRound.format(tick), x(tick), bottom + 5);
+      ctx.fillText(demoNumber(tick), x(tick), bottom + 5);
     }
     const activeX = x(round);
-    ctx.strokeStyle = '#8898a7';
+    ctx.strokeStyle = cursor;
     ctx.beginPath();
     ctx.moveTo(activeX, top);
     ctx.lineTo(activeX, bottom);
@@ -295,19 +315,19 @@ class RoundHistory {
     ctx.clip();
     ctx.lineWidth = 1.7;
     for (const item of series) {
-      ctx.strokeStyle = item.color;
-      ctx.fillStyle = item.color;
+      ctx.strokeStyle = item.displayColor;
+      ctx.fillStyle = item.displayColor;
       ctx.stroke(item.path);
       ctx.fill(item.dots);
     }
     ctx.restore();
 
-    chart.round.textContent = `Ronda ${historyRound.format(round)}`;
+    chart.round.textContent = t('Ronda {round}', { round: demoNumber(round) });
     for (const item of series) {
       const value = item[this.mode][this.index];
-      item.value.textContent = Number.isFinite(value) ? format.format(value) : '—';
+      item.value.textContent = Number.isFinite(value) ? format(value) : '—';
       if (!Number.isFinite(value)) continue;
-      ctx.fillStyle = item.color;
+      ctx.fillStyle = item.displayColor;
       ctx.beginPath();
       ctx.arc(activeX, y(value), 3.2, 0, 2 * Math.PI);
       ctx.fill();

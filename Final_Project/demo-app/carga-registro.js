@@ -8,7 +8,7 @@ const DETECTOR_NAMES = {
 
 function parseRoundLog(source) {
   const text = source.trim();
-  if (!text) throw new Error('El archivo está vacío.');
+  if (!text) throw new DemoMessage('El archivo está vacío.');
 
   let payload;
   try {
@@ -19,13 +19,13 @@ function parseRoundLog(source) {
       try {
         return [JSON.parse(line)];
       } catch {
-        throw new Error(`JSON inválido en la línea ${index + 1}.`);
+        throw new DemoMessage('JSON inválido en la línea {line}.', { line: index + 1 });
       }
     });
   }
 
   const rows = Array.isArray(payload) ? payload : (payload?.rows ?? payload?.rounds ?? [payload]);
-  if (!Array.isArray(rows) || !rows.length) throw new Error('El archivo debe contener al menos una ronda.');
+  if (!Array.isArray(rows) || !rows.length) throw new DemoMessage('El archivo debe contener al menos una ronda.');
 
   const numericFields = [
     ['metrics', ['detector_accuracy', 'fool_rate', 'near_repeat_rate', 'detector_disagreement', 'audit_error']],
@@ -34,26 +34,26 @@ function parseRoundLog(source) {
   const seen = new Set();
 
   for (const [index, row] of rows.entries()) {
-    if (!Number.isSafeInteger(row?.round) || row.round < 1) throw new Error(`Falta un número de ronda válido en el registro ${index + 1}.`);
-    if (seen.has(row.round)) throw new Error(`La ronda ${row.round} aparece más de una vez.`);
+    if (!Number.isSafeInteger(row?.round) || row.round < 1) throw new DemoMessage('Falta un número de ronda válido en el registro {index}.', { index: index + 1 });
+    if (seen.has(row.round)) throw new DemoMessage('La ronda {round} aparece más de una vez.', { round: row.round });
     seen.add(row.round);
     if (!['uniform', 'highest_error'].includes(row.actions?.evaluator)) {
-      throw new Error(`Ronda ${row.round}: revisa la acción del evaluador.`);
+      throw new DemoMessage('Ronda {round}: revisa la acción del evaluador.', { round: row.round });
     }
     const detectors = Object.keys(DETECTOR_NAMES).filter((key) => Object.hasOwn(row.actions, key));
     if (!detectors.length || !detectors.every((key) => ['current', 'replay'].includes(row.actions[key]))) {
-      throw new Error(`Ronda ${row.round}: faltan las acciones de los detectores.`);
+      throw new DemoMessage('Ronda {round}: faltan las acciones de los detectores.', { round: row.round });
     }
     if (Object.hasOwn(row.actions, 'generator') && !['normal', 'clipped'].includes(row.actions.generator)) {
-      throw new Error(`Ronda ${row.round}: revisa la acción del generador.`);
+      throw new DemoMessage('Ronda {round}: revisa la acción del generador.', { round: row.round });
     }
     for (const [group, keys] of numericFields) {
       const missing = keys.find((key) => !Number.isFinite(row[group]?.[key]));
-      if (missing) throw new Error(`Ronda ${row.round}: se esperaba un número en ${group}.${missing}.`);
+      if (missing) throw new DemoMessage('Ronda {round}: se esperaba un número en {field}.', { round: row.round, field: `${group}.${missing}` });
     }
     const policyLoss = row.policy_losses?.generator;
     if (!Number.isFinite(row.seconds) || row.seconds < 0 || (policyLoss != null && !Number.isFinite(policyLoss))) {
-      throw new Error(`Ronda ${row.round}: revisa seconds y policy_losses.generator.`);
+      throw new DemoMessage('Ronda {round}: revisa seconds y policy_losses.generator.', { round: row.round });
     }
   }
 

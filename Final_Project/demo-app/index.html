@@ -6,6 +6,7 @@
   <meta name="description" content="Explora una ronda del experimento Fashion-MNIST con datos reales y muestras guardadas del generador DCGAN.">
   <title>Anatomía de una ronda</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="preferencias.js" defer></script>
   <script src="origen.js" defer></script>
   <script src="carga-registro.js" defer></script>
   <script src="historial.js" defer></script>
@@ -14,70 +15,80 @@
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <span class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Laboratorio visual</span>
-      <span class="run-name">Simulación DCGAN</span>
+      <span class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-i18n="Laboratorio visual">Laboratorio visual</span></span>
+      <details class="preferences" id="preferences">
+        <summary data-i18n="Accesibilidad">Accesibilidad</summary>
+        <div class="preferences-panel">
+          <label for="language-control" data-i18n="Idioma">Idioma</label>
+          <select id="language-control">
+            <option value="es" lang="es">Español</option>
+            <option value="en" lang="en">English</option>
+          </select>
+          <button type="button" id="theme-control" class="minor">Activar modo oscuro</button>
+        </div>
+      </details>
     </div>
   </header>
 
   <main class="shell">
     <div class="intro">
-      <h1>Anatomía de una ronda</h1>
-      <p>Elige un run y recorre sus ocho pasos. Compara las imágenes reales y sintéticas guardadas durante el entrenamiento.</p>
+      <h1 data-i18n="Anatomía de una ronda">Anatomía de una ronda</h1>
+      <p data-i18n="intro">Elige un run y recorre sus ocho pasos. Compara las imágenes reales y sintéticas guardadas durante el entrenamiento.</p>
     </div>
 
-    <section class="data-control" aria-label="Registro de origen">
+    <section class="data-control" aria-label="Registro de origen" data-i18n-label="Registro de origen">
       <div class="data-toolbar">
         <div class="data-source">
-          <label for="run-select">Run archivado</label>
-          <select id="run-select" disabled><option value="">Cargando catálogo…</option></select>
+          <label for="run-select" data-i18n="Run archivado">Run archivado</label>
+          <select id="run-select" disabled><option value="" data-i18n="Cargando catálogo…">Cargando catálogo…</option></select>
         </div>
         <div class="data-buttons">
           <input id="data-file" type="file" accept=".json,.jsonl,application/json,application/x-ndjson" hidden>
           <input id="run-folder" type="file" webkitdirectory multiple hidden>
-          <button type="button" class="minor" id="load-data" aria-describedby="data-help">Cargar JSON</button>
-          <button type="button" class="minor" id="load-folder" aria-describedby="data-help">Abrir carpeta</button>
+          <button type="button" class="minor" id="load-data" aria-describedby="data-help" data-i18n="Cargar JSON">Cargar JSON</button>
+          <button type="button" class="minor" id="load-folder" aria-describedby="data-help" data-i18n="Abrir carpeta">Abrir carpeta</button>
         </div>
       </div>
-      <p id="data-help">Abre una carpeta para cargar juntos su <code>rounds.jsonl</code> y sus <code>samples_*.png</code>.</p>
-      <p id="data-active" hidden>Registro activo <code id="data-name"></code></p>
+      <p id="data-help" data-i18n="dataHelp">Abre una carpeta para cargar juntos su rounds.jsonl y sus samples_*.png.</p>
+      <p id="data-active" hidden><span data-i18n="Registro activo">Registro activo</span> <code id="data-name"></code></p>
       <p id="import-feedback" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="round-control" aria-label="Selección de ronda" hidden>
+    <section class="round-control" aria-label="Selección de ronda" data-i18n-label="Selección de ronda" hidden>
       <form class="round-number" id="round-form" novalidate>
-        <label for="round-input">Ronda</label>
+        <label for="round-input" data-i18n="Ronda">Ronda</label>
         <input id="round-input" type="number" min="1" max="6000" step="1" value="6000" inputmode="numeric">
         <span class="round-total" id="round-total">de 6000</span>
-        <button type="submit" class="go-round">Ir</button>
+        <button type="submit" class="go-round" data-i18n="Ir">Ir</button>
       </form>
       <div class="timeline">
-        <label class="sr-only" for="round-range">Explorar las rondas del registro</label>
+        <label class="sr-only" for="round-range" data-i18n="Explorar las rondas del registro">Explorar las rondas del registro</label>
         <input id="round-range" type="range" min="1" max="6000" step="1" value="6000">
-        <div class="checkpoints" id="checkpoints" aria-label="Saltar a un checkpoint"></div>
+        <div class="checkpoints" id="checkpoints" aria-label="Saltar a un checkpoint" data-i18n-label="Saltar a un checkpoint"></div>
       </div>
       <p id="round-feedback" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="workbench" aria-label="Simulación paso a paso" hidden>
-      <nav class="steps" aria-label="Pasos de la ronda">
-        <div class="steps-header"><h2>La ronda</h2><span id="step-counter"></span></div>
+    <section class="workbench" aria-label="Simulación paso a paso" data-i18n-label="Simulación paso a paso" hidden>
+      <nav class="steps" aria-label="Pasos de la ronda" data-i18n-label="Pasos de la ronda">
+        <div class="steps-header"><h2 data-i18n="La ronda">La ronda</h2><span id="step-counter"></span></div>
         <ol id="steps"></ol>
         <div class="transport">
-          <button type="button" class="minor" id="previous">Anterior</button>
+          <button type="button" class="minor" id="previous" data-i18n="Anterior">Anterior</button>
           <button type="button" class="minor" id="play" aria-pressed="false">Reproducir</button>
-          <button type="button" class="primary" id="next">Siguiente</button>
+          <button type="button" class="primary" id="next" data-i18n="Siguiente">Siguiente</button>
         </div>
       </nav>
 
       <div class="specimen">
         <div class="specimen-header">
-          <h2>Visor de imágenes</h2>
+          <h2 data-i18n="Visor de imágenes">Visor de imágenes</h2>
           <span class="checkpoint-label" id="sample-badge"></span>
         </div>
         <div class="monitors">
           <figure>
             <div class="screen"><canvas id="real-image" width="28" height="28" role="img" aria-label="Ejemplo guardado de una prenda real de Fashion-MNIST"></canvas></div>
-            <figcaption><span class="dot real-dot" aria-hidden="true"></span> Imagen real</figcaption>
+            <figcaption><span class="dot real-dot" aria-hidden="true"></span><span data-i18n="Imagen real">Imagen real</span></figcaption>
           </figure>
           <figure>
             <div class="screen"><canvas id="generated-image" width="28" height="28" role="img" aria-label="Ejemplo de una prenda generada"></canvas><span id="occlusion" aria-hidden="true" hidden></span></div>
@@ -87,8 +98,8 @@
         <div class="sample-controls">
           <span id="sample-status">Ejemplo 1 de 8</span>
           <div>
-            <button type="button" class="ghost" id="sample-previous" aria-label="Ejemplo anterior">Anterior</button>
-            <button type="button" class="ghost" id="sample-next" aria-label="Ejemplo siguiente">Siguiente</button>
+            <button type="button" class="ghost" id="sample-previous" aria-label="Ejemplo anterior" data-i18n-label="Ejemplo anterior" data-i18n="Anterior">Anterior</button>
+            <button type="button" class="ghost" id="sample-next" aria-label="Ejemplo siguiente" data-i18n-label="Ejemplo siguiente" data-i18n="Siguiente">Siguiente</button>
           </div>
         </div>
         <p class="sample-source" id="sample-note"></p>
@@ -103,31 +114,31 @@
     </section>
 
     <section class="metrics" aria-labelledby="metrics-title" hidden>
-      <div class="metrics-heading"><h2 id="metrics-title">Registro de la ronda</h2><span id="metrics-round"></span></div>
+      <div class="metrics-heading"><h2 id="metrics-title" data-i18n="Registro de la ronda">Registro de la ronda</h2><span id="metrics-round"></span></div>
       <dl>
-        <div><dt>Exactitud balanceada</dt><dd id="accuracy"></dd></div>
-        <div><dt>Sintéticas aceptadas</dt><dd id="fooled"></dd></div>
-        <div><dt>Precisión de auditoría</dt><dd id="audit-precision"></dd></div>
-        <div><dt>Tiempo registrado</dt><dd id="duration"></dd></div>
+        <div><dt data-i18n="Exactitud balanceada">Exactitud balanceada</dt><dd id="accuracy"></dd></div>
+        <div><dt data-i18n="Sintéticas aceptadas">Sintéticas aceptadas</dt><dd id="fooled"></dd></div>
+        <div><dt data-i18n="Precisión de auditoría">Precisión de auditoría</dt><dd id="audit-precision"></dd></div>
+        <div><dt data-i18n="Tiempo registrado">Tiempo registrado</dt><dd id="duration"></dd></div>
       </dl>
     </section>
 
     <section class="history" id="history" aria-labelledby="history-title" hidden>
       <div class="history-header">
-        <h2 id="history-title">Evolución del entrenamiento</h2>
-        <div class="history-modes" aria-label="Vista de las métricas" role="group">
-          <button type="button" data-history-mode="average" aria-pressed="true">Media móvil</button>
-          <button type="button" data-history-mode="raw" aria-pressed="false">Por ronda</button>
+        <h2 id="history-title" data-i18n="Evolución del entrenamiento">Evolución del entrenamiento</h2>
+        <div class="history-modes" aria-label="Vista de las métricas" data-i18n-label="Vista de las métricas" role="group">
+          <button type="button" data-history-mode="average" aria-pressed="true" data-i18n="Media móvil">Media móvil</button>
+          <button type="button" data-history-mode="raw" aria-pressed="false" data-i18n="Por ronda">Por ronda</button>
         </div>
       </div>
-      <div class="history-playback" aria-label="Reproducción por rondas" role="group">
+      <div class="history-playback" aria-label="Reproducción por rondas" data-i18n-label="Reproducción por rondas" role="group">
         <button type="button" id="history-play" class="primary">Reproducir rondas</button>
-        <label for="history-speed">Velocidad</label>
+        <label for="history-speed" data-i18n="Velocidad">Velocidad</label>
         <select id="history-speed">
-          <option value="15">Lenta</option>
-          <option value="60" selected>Normal</option>
-          <option value="240">Rápida</option>
-          <option value="600">Muy rápida</option>
+          <option value="15" data-i18n="Lenta">Lenta</option>
+          <option value="60" data-i18n="Normal" selected>Normal</option>
+          <option value="240" data-i18n="Rápida">Rápida</option>
+          <option value="600" data-i18n="Muy rápida">Muy rápida</option>
         </select>
       </div>
       <p id="history-note"></p>
@@ -135,8 +146,8 @@
     </section>
 
     <footer>
-      <p>Las imágenes son muestras de <code>probe</code> guardadas durante el entrenamiento.</p>
-      <a id="source-link" href="https://github.com/Ezra3578/MachineLearning/tree/demoApp/Final_Project/demo-app" target="_blank" rel="noopener">Ver el código en GitHub</a>
+      <p data-i18n="footerNote">Las imágenes son muestras de probe guardadas durante el entrenamiento.</p>
+      <a id="source-link" href="https://github.com/Ezra3578/MachineLearning/tree/demoApp/Final_Project/demo-app" target="_blank" rel="noopener" data-i18n="Ver el código en GitHub">Ver el código en GitHub</a>
     </footer>
     <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
     <noscript>Activa JavaScript para recorrer la simulación.</noscript>
