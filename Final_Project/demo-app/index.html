@@ -120,6 +120,16 @@
           <button type="button" data-history-mode="raw" aria-pressed="false">Por ronda</button>
         </div>
       </div>
+      <div class="history-playback" aria-label="Reproducción por rondas" role="group">
+        <button type="button" id="history-play" class="primary">Reproducir rondas</button>
+        <label for="history-speed">Velocidad</label>
+        <select id="history-speed">
+          <option value="15">Lenta</option>
+          <option value="60" selected>Normal</option>
+          <option value="240">Rápida</option>
+          <option value="600">Muy rápida</option>
+        </select>
+      </div>
       <p id="history-note"></p>
       <div id="history-charts" class="history-charts"></div>
     </section>

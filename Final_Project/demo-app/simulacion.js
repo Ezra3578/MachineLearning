@@ -26,7 +26,7 @@ const roundRange = find('round-range');
 const canvases = [find('real-image'), find('generated-image')];
 const monitors = document.querySelector('.monitors');
 const sampleControls = document.querySelector('.sample-controls');
-const history = new RoundHistory(find('history'), (index) => selectIndex(index));
+const history = new RoundHistory(find('history'), (index, fromPlayback) => selectIndex(index, fromPlayback));
 
 function describeRound(row, run) {
   const { actions, metrics, rewards, model_losses: losses, policy_losses: policies } = row;
@@ -173,7 +173,7 @@ async function renderImages() {
   }
 }
 
-function render() {
+function render(announce = true) {
   const { run, index, step } = state;
   const row = run.rows[index];
   const [family, model, title, description, evidence] = describeRound(row, run)[step];
@@ -199,7 +199,7 @@ function render() {
   find('fooled').textContent = percent(row.metrics.fool_rate);
   find('audit-precision').textContent = percent(row.rewards.evaluator);
   find('duration').textContent = row.seconds < 1 ? `${decimal(row.seconds * 1000)} ms` : `${decimal(row.seconds)} s`;
-  find('announcement').textContent = `Ronda ${row.round}, paso ${step + 1}. ${title}.`;
+  if (announce) find('announcement').textContent = `Ronda ${row.round}, paso ${step + 1}. ${title}.`;
   history.select(index);
   void renderImages();
 }
@@ -209,12 +209,13 @@ function stopPlaying() {
   state.timer = null;
 }
 
-function selectIndex(index) {
+function selectIndex(index, fromPlayback = false) {
+  if (!fromPlayback) history.pause();
   state.index = index;
   state.sample = 0;
   find('round-feedback').textContent = '';
   stopPlaying();
-  render();
+  render(!fromPlayback);
 }
 
 function selectRound(round) {
@@ -227,6 +228,7 @@ function selectRound(round) {
 }
 
 function setStep(index) {
+  history.pause();
   stopPlaying();
   state.step = Math.min(headings.length - 1, Math.max(0, index));
   render();
@@ -281,6 +283,7 @@ async function resource(url) {
 async function openRun(load) {
   const request = ++state.request;
   report('Leyendo el registro…');
+  history.pause();
   stopPlaying();
   if (state.run) render();
   try {
@@ -373,6 +376,7 @@ roundRange.addEventListener('input', () => selectIndex(Number(roundRange.value) 
 find('previous').addEventListener('click', () => setStep(state.step - 1));
 find('next').addEventListener('click', () => setStep(state.step + 1));
 find('play').addEventListener('click', () => {
+  history.pause();
   if (state.timer !== null) stopPlaying();
   else {
     if (state.step === headings.length - 1) state.step = 0;

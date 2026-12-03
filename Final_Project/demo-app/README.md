@@ -22,6 +22,8 @@ Abre [localhost:8000/demo-app/](http://127.0.0.1:8000/demo-app/). El servidor ex
 
 **Evolución del entrenamiento** compara la exactitud balanceada con la tasa de engaño y muestra las recompensas por agente, el desacuerdo entre detectores y las pérdidas de Double DQN cuando están disponibles. Puedes alternar entre los valores por ronda y una media móvil cuya ventana se ajusta al run. Las curvas avanzan hasta la ronda del visor. Haz clic en una gráfica o usa las flechas cuando tenga el foco para cambiar la ronda seleccionada.
 
+**Reproducir rondas** recorre el historial desde la ronda actual. Si estás al final, vuelve a la primera. Puedes pausar o cambiar la velocidad durante la reproducción. El botón **Reproducir** del visor sigue recorriendo los ocho pasos de una sola ronda.
+
 ## Actualizar el catálogo
 
 Si agregas resultados a `Final_Project/results/runs/`, actualiza el menú desde la raíz del repositorio:

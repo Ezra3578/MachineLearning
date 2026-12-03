@@ -1,9 +1,9 @@
 'use strict';
 
 const colorsByAgent = {
-  generator: '#ff8790', evaluator: '#f3c568', smallcnn: '#70dcb2',
-  vanilla: '#88adff', mlp: '#c9a0ff', residual: '#6bdae6',
-  classical: '#88adff', classical_scaled: '#88adff',
+  generator: '#a93754', evaluator: '#8d571a', smallcnn: '#23715c',
+  vanilla: '#315e9a', mlp: '#7051a6', residual: '#116979',
+  classical: '#315e9a', classical_scaled: '#315e9a',
 };
 const historyPercent = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 1 });
 const historyNumber = new Intl.NumberFormat('es-CO', { maximumSignificantDigits: 4 });
@@ -39,13 +39,13 @@ function historyGroups(rows) {
   }));
   return [
     { title: 'Detectores frente al generador', description: 'Exactitud balanceada y tasa de engaño en el mismo eje.', ratio: true, series: [
-      { name: 'Exactitud balanceada', color: '#70dcb2', read: (row) => row.metrics.detector_accuracy },
-      { name: 'Tasa de engaño', color: '#ff8790', read: (row) => row.metrics.fool_rate },
+      { name: 'Exactitud balanceada', color: colorsByAgent.smallcnn, read: (row) => row.metrics.detector_accuracy },
+      { name: 'Tasa de engaño', color: colorsByAgent.generator, read: (row) => row.metrics.fool_rate },
     ] },
     { title: 'Recompensa por agente', description: 'Señal que recibió cada agente al cerrar la ronda.', series: byAgent('rewards'),
       empty: 'El registro no contiene recompensas por agente.' },
     { title: 'Desacuerdo entre detectores', description: 'Fracción de decisiones en que los detectores discrepan.', ratio: true,
-      series: detectors.length > 1 ? [{ name: 'Desacuerdo', color: '#f3c568', read: (row) => row.metrics.detector_disagreement }] : [],
+      series: detectors.length > 1 ? [{ name: 'Desacuerdo', color: colorsByAgent.evaluator, read: (row) => row.metrics.detector_disagreement }] : [],
       empty: 'Este run tiene un solo detector. El desacuerdo requiere dos o más.' },
     { title: 'Aprendizaje de la política (RL)', description: 'Pérdida de Double DQN por agente desde su primera actualización.', series: byAgent('policy_losses'),
       empty: 'Este registro no contiene actualizaciones de Double DQN.' },
@@ -75,24 +75,57 @@ class RoundHistory {
     this.section = section;
     this.grid = section.querySelector('#history-charts');
     this.note = section.querySelector('#history-note');
+    this.playButton = section.querySelector('#history-play');
+    this.speed = section.querySelector('#history-speed');
     this.onSelect = onSelect;
     this.mode = 'average';
     this.charts = [];
+    this.timer = null;
     this.buttons = [...section.querySelectorAll('[data-history-mode]')];
     for (const button of this.buttons) button.addEventListener('click', () => this.setMode(button.dataset.historyMode));
+    this.playButton.addEventListener('click', () => {
+      if (this.timer === null) this.play();
+      else this.pause();
+    });
     this.resize = new ResizeObserver(() => this.draw());
     this.resize.observe(this.grid);
   }
 
   setRows(rows) {
+    this.pause();
     this.rows = rows;
     this.index = 0;
+    this.playButton.disabled = this.speed.disabled = rows.length < 2;
     this.window = Math.max(5, Math.round(rows.length / 60));
     this.charts = historyGroups(rows).map((group) => this.createChart(group));
     this.grid.replaceChildren(...this.charts.map(({ figure }) => figure));
     this.section.hidden = false;
     this.updateNote();
     this.draw();
+  }
+
+  play() {
+    if (this.rows.length < 2) return;
+    const last = this.rows.length - 1;
+    let position = this.index === last ? 0 : this.index;
+    this.onSelect(position, true);
+    let previousTick = performance.now();
+    this.playButton.textContent = 'Pausar rondas';
+    this.timer = setInterval(() => {
+      const now = performance.now();
+      position = Math.min(last, position + (now - previousTick) * Number(this.speed.value) / 1000);
+      previousTick = now;
+      const next = Math.floor(position);
+      if (next !== this.index) this.onSelect(next, true);
+      if (next === last) this.pause();
+    }, 50);
+  }
+
+  pause() {
+    if (this.timer === null) return;
+    clearInterval(this.timer);
+    this.timer = null;
+    this.playButton.textContent = 'Reproducir rondas';
   }
 
   updateNote() {
@@ -231,11 +264,11 @@ class RoundHistory {
     ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ctx.font = '11px Segoe UI, sans-serif';
-    ctx.fillStyle = '#adb7d6';
+    ctx.fillStyle = '#4d6173';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     for (const value of scale.ticks) {
-      ctx.strokeStyle = value === 0 && scale.min < 0 ? '#7383a9' : '#30395a';
+      ctx.strokeStyle = value === 0 && scale.min < 0 ? '#9eafbd' : '#e1e8ee';
       ctx.beginPath();
       ctx.moveTo(left, y(value));
       ctx.lineTo(right, y(value));
@@ -250,7 +283,7 @@ class RoundHistory {
       ctx.fillText(historyRound.format(tick), x(tick), bottom + 5);
     }
     const activeX = x(round);
-    ctx.strokeStyle = '#91a0bf';
+    ctx.strokeStyle = '#8898a7';
     ctx.beginPath();
     ctx.moveTo(activeX, top);
     ctx.lineTo(activeX, bottom);
